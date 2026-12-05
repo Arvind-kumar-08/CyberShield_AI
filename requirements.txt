@@ -1,0 +1,19 @@
+# API Framework
+fastapi
+uvicorn[standard]
+
+# Database and ORM
+sqlmodel
+sqlalchemy
+psycopg[binary]
+pgvector
+
+# Database Migrations
+alembic
+
+# Configuration Management
+pydantic-settings
+python-dotenv
+
+# Redis
+redis

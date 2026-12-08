@@ -1,0 +1,9 @@
+How it works?
+
+There are many ways a cybercriminal can use an email to trigger an attack on your system or collect your important personal information. You may have heard about phishing, vishing, etc. You can read about these online but here let's try to understand in a very simple way how email frauds can happen
+
+A cybercriminal sitting anywhere in the world can send you an email from a fake account which looks like a genuine account. For example, you may receive a mail from your gaming portal or social media platform where spelling of service provider or email id will be slightly changed - customersupport@gammingportal.com. Have you noticed that spelling of "gaming" is incorrect? These emails contain links which would direct you to another page where you would be asked to enter passwords/ credential for technological upgrade, compliance or other fake reasons (which may sound genuine). And finally you end up giving your credentials to cybercriminals.
+
+Another way commonly used by cyber criminals is sending an email with a document (word or excel file) with malware (dangerous program that can impact your computer) attached to it. The title of the email or document can be very appealing to you such as tips to win famous online game or tips to receive free coins for a famous online game or any other appealing title. If you open such document the malware may get installed to your computer or mobile. This malwares could send important credentials from your computer like password, login id, etc., to the cyber criminals on regular intervals.
+
+19

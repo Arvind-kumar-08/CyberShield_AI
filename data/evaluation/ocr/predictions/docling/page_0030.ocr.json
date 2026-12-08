@@ -1,0 +1,25 @@
+{
+  "source_file": "CyberSafety.pdf",
+  "source_content_hash": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+  "pipeline_version": "docling-v1",
+  "experiment": {
+    "device": "cpu",
+    "ocr_backend": "rapidocr",
+    "inference_backend": "onnxruntime",
+    "docling_version": "2.157.0",
+    "docling_core_version": "2.110.0",
+    "num_threads": 4,
+    "full_page_ocr": true,
+    "table_structure": true
+  },
+  "pipeline_elapsed_ms": 10556.03,
+  "result": {
+    "page_number": 30,
+    "engine_name": "docling",
+    "engine_version": "2.157.0",
+    "language": "en",
+    "device": "cpu",
+    "extracted_text": "where your sensitive information like bank account details, card details, card verification value (CVV), expiry date, etc., is asked. Once you share these details, your account can be compromised.\n\nCard security value\n\nSignature panel\n\nMagnetic stripe\n\nCard\n\nsecurity\n\ncode\n\nHologram\n\nVISA\n\nCard Number\n\n4000 1239 5578 9010\n\nVISA\n\nBrand mark\n\nBIN\n\nExpiration date\n\nUltraviolet \"V\"\n\nCardholder name\n\n(on Visa cards only)\n\nSource : Visa\n\nCyberc riminals may fake his/her identity and call you posing as a bank employee and try to obtain credit card or bank details such as account number, personal identification number (PIN), CVV, expiry date, date of birth, etc. Once such details are given, the account can be compromised.\n\nDo you know your debit/credit card PIN is unique 4 number which is required to access your card on X ATM or for other online transactions? You can change your PIN number easily. It is a good practice to change your PIN periodically.\n\nUsually, our mobile number is linked with our bank account. Cyber criminals may also call you, posing as an employee of mobile service provider and inform you that your mobile number will be disconnected if you don't update your Subscriber Identification Module (SIM). For updating the SIM, they will send you a link or ask you to send an SMS from your number to service provider. Actually, they are attempting to make you send an SMS to your mobile service provider to block the existing SIM and issue a\n\n24",
+    "processing_time_ms": 10556.03
+  }
+}

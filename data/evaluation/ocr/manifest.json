@@ -1,0 +1,46 @@
+{
+  "dataset_version": "1.0",
+  "source_file": "CyberSafety.pdf",
+  "source_content_hash": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+  "cases": [
+    {
+      "page_number": 7,
+      "content_type": "general_text",
+      "reference": "ground_truth/cyber_safety_page_07.txt",
+      "critical_fields": [
+        "cyber safety and security",
+        "WHAT ARE CYBER CRIMES?"
+      ]
+    },
+    {
+      "page_number": 25,
+      "content_type": "email_fraud",
+      "reference": "ground_truth/cyber_safety_page_25.txt",
+      "critical_fields": [
+        "customersupport@gammingportal.com",
+        "malware"
+      ]
+    },
+    {
+      "page_number": 30,
+      "content_type": "diagram_and_text",
+      "reference": "ground_truth/cyber_safety_page_30.txt",
+      "critical_fields": [
+        "PIN",
+        "CVV",
+        "Magnetic stripe",
+        "Cardholder name"
+      ]
+    },
+    {
+      "page_number": 32,
+      "content_type": "screenshot_and_text",
+      "reference": "ground_truth/cyber_safety_page_32.txt",
+      "critical_fields": [
+        "HTTPS",
+        "OTP",
+        "CVV"
+      ]
+    }
+  ]
+}

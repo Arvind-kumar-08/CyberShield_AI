@@ -1,0 +1,25 @@
+{
+  "source_file": "CyberSafety.pdf",
+  "source_content_hash": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+  "pipeline_version": "docling-v1",
+  "experiment": {
+    "device": "cpu",
+    "ocr_backend": "rapidocr",
+    "inference_backend": "onnxruntime",
+    "docling_version": "2.157.0",
+    "docling_core_version": "2.110.0",
+    "num_threads": 4,
+    "full_page_ocr": true,
+    "table_structure": true
+  },
+  "pipeline_elapsed_ms": 10001.65,
+  "result": {
+    "page_number": 32,
+    "engine_name": "docling",
+    "engine_version": "2.157.0",
+    "language": "en",
+    "device": "cpu",
+    "extracted_text": "trying to login to your bank account. You must not click on a link of bank website appearing on an email, text message or a popup. This may be a fake link and may take you to a fake site. Once you login to your bank account from a fake site, your sensitive details like account number and password may bestolen.\n\nC\n\nSecure\n\nhttps://www.icicibank.com\n\n←\n\nX\n\n① https://www.icicicbank.com\n\n☆\n\nCheck for the bank's security certificate details and various signs such as green address line, lock sign on the address bar and HTTPS to confirm you are visiting a secure bank website\n\nSecure\n\nhttps://\n\nThe New York Times - Bre\n\n×\n\nwww.nytimes.com\n\nAlways check the website URL starts with HTTPS. The website URL with HTTPS encrypts your data in the website and protects it from any kind of tampering. Do not share your confidential information such as online account password, card number, CVV, expiry date, PIN, OTP, etc. on the website which doesn't start with HTTPS.\n\nIt is equally important to protect your mobile phone as your mobile number is linked with your bank account. Always use a strong password to open your mobile phone and install a good antivirus software. If you receive a call from mobile service provider informing you that your number will be deactivated if you don't update it or any other such message, please be\n\n26",
+    "processing_time_ms": 10001.65
+  }
+}

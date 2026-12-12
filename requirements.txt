@@ -18,9 +18,15 @@ python-dotenv
 # Redis
 redis
 
+<<<<<<< Updated upstream
 pymupdf
 
 pillow
 opencv-python-headless
 numpy
 paddleocr>=3.3,<4
+=======
+google-genai
+python-dotenv
+httpx
+>>>>>>> Stashed changes

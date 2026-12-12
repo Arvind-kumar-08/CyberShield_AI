@@ -1,0 +1,25 @@
+{
+  "source_file": "CyberSafety.pdf",
+  "source_content_hash": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+  "pipeline_version": "docling-v1",
+  "experiment": {
+    "device": "cpu",
+    "ocr_backend": "rapidocr",
+    "inference_backend": "onnxruntime",
+    "docling_version": "2.157.0",
+    "docling_core_version": "2.110.0",
+    "num_threads": 4,
+    "full_page_ocr": true,
+    "table_structure": true
+  },
+  "pipeline_elapsed_ms": 9515.14,
+  "result": {
+    "page_number": 7,
+    "engine_name": "docling",
+    "engine_version": "2.157.0",
+    "language": "en",
+    "device": "cpu",
+    "extracted_text": "01000100101\n\n»SECURITY\n\nWHY IS CYBER SECURITY A CONCERN?\n\nToday internet, computers, smart phones and other communication technology devices have become an integral part of our life. Imagine, how much time we spend each day on these smart devices. We have made internet communication mediums like Google, emails, WhatsApp, Twitter， Facebook, etc., part and parcel of our everyday activities. But most of us are unaware of cyber safety and security essentials to safeguard ourselves.\n\nDo you know that whatever information or personal details are shared on internet stay online forever as it is extremely difficult to delete the information completely?\n\nWHAT ARE CYBER CRIMES?\n\nCybercrimes are offences that may be committed against individuals, companies or institutions by using",
+    "processing_time_ms": 9515.14
+  }
+}

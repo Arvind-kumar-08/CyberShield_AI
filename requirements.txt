@@ -17,3 +17,10 @@ python-dotenv
 
 # Redis
 redis
+
+pymupdf
+
+pillow
+opencv-python-headless
+numpy
+paddleocr>=3.3,<4

@@ -17,3 +17,10 @@ __pycache__/
 .env
 .env.*
 !.env.example
+.venv
+__pycache__ 
+__pycache__/ 
+*.py[cod]
+data/raw/
+data/processed/
+.venv-docling/

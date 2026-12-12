@@ -1,0 +1,177 @@
+{
+  "engine": "paddleocr",
+  "source_content_hash": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+  "evaluated_pages": 4,
+  "aggregate_cer": 0.07254398102391776,
+  "aggregate_wer": 0.09219858156028368,
+  "pages": [
+    {
+      "page_number": 7,
+      "content_type": "general_text",
+      "metrics": {
+        "cer": 0.14741035856573706,
+        "wer": 0.14655172413793102,
+        "character_errors": {
+          "substitutions": 1,
+          "deletions": 14,
+          "insertions": 96
+        },
+        "word_errors": {
+          "substitutions": 1,
+          "deletions": 4,
+          "insertions": 12
+        },
+        "reference_characters": 753,
+        "predicted_characters": 835,
+        "reference_words": 116,
+        "predicted_words": 124,
+        "critical_text": {
+          "total_fields": 2,
+          "correct_fields": 2,
+          "accuracy": 1.0,
+          "fields": [
+            {
+              "expected_text": "cyber safety and security",
+              "matched": true
+            },
+            {
+              "expected_text": "WHAT ARE CYBER CRIMES?",
+              "matched": true
+            }
+          ]
+        }
+      },
+      "mean_confidence": 0.9782413144906362,
+      "processing_time_ms": 24888.0
+    },
+    {
+      "page_number": 25,
+      "content_type": "email_fraud",
+      "metrics": {
+        "cer": 0.028827674567584883,
+        "wer": 0.04580152671755725,
+        "character_errors": {
+          "substitutions": 1,
+          "deletions": 19,
+          "insertions": 25
+        },
+        "word_errors": {
+          "substitutions": 3,
+          "deletions": 3,
+          "insertions": 6
+        },
+        "reference_characters": 1561,
+        "predicted_characters": 1567,
+        "reference_words": 262,
+        "predicted_words": 265,
+        "critical_text": {
+          "total_fields": 2,
+          "correct_fields": 2,
+          "accuracy": 1.0,
+          "fields": [
+            {
+              "expected_text": "customersupport@gammingportal.com",
+              "matched": true
+            },
+            {
+              "expected_text": "malware",
+              "matched": true
+            }
+          ]
+        }
+      },
+      "mean_confidence": 0.9902873160662474,
+      "processing_time_ms": 25709.75
+    },
+    {
+      "page_number": 30,
+      "content_type": "diagram_and_text",
+      "metrics": {
+        "cer": 0.09993060374739764,
+        "wer": 0.13168724279835392,
+        "character_errors": {
+          "substitutions": 53,
+          "deletions": 31,
+          "insertions": 60
+        },
+        "word_errors": {
+          "substitutions": 3,
+          "deletions": 10,
+          "insertions": 19
+        },
+        "reference_characters": 1441,
+        "predicted_characters": 1470,
+        "reference_words": 243,
+        "predicted_words": 252,
+        "critical_text": {
+          "total_fields": 4,
+          "correct_fields": 4,
+          "accuracy": 1.0,
+          "fields": [
+            {
+              "expected_text": "PIN",
+              "matched": true
+            },
+            {
+              "expected_text": "CVV",
+              "matched": true
+            },
+            {
+              "expected_text": "Magnetic stripe",
+              "matched": true
+            },
+            {
+              "expected_text": "Cardholder name",
+              "matched": true
+            }
+          ]
+        }
+      },
+      "mean_confidence": 0.974255455833561,
+      "processing_time_ms": 37678.09
+    },
+    {
+      "page_number": 32,
+      "content_type": "screenshot_and_text",
+      "metrics": {
+        "cer": 0.05138036809815951,
+        "wer": 0.07555555555555556,
+        "character_errors": {
+          "substitutions": 1,
+          "deletions": 27,
+          "insertions": 39
+        },
+        "word_errors": {
+          "substitutions": 4,
+          "deletions": 4,
+          "insertions": 9
+        },
+        "reference_characters": 1304,
+        "predicted_characters": 1316,
+        "reference_words": 225,
+        "predicted_words": 230,
+        "critical_text": {
+          "total_fields": 3,
+          "correct_fields": 3,
+          "accuracy": 1.0,
+          "fields": [
+            {
+              "expected_text": "HTTPS",
+              "matched": true
+            },
+            {
+              "expected_text": "OTP",
+              "matched": true
+            },
+            {
+              "expected_text": "CVV",
+              "matched": true
+            }
+          ]
+        }
+      },
+      "mean_confidence": 0.9878479220249035,
+      "processing_time_ms": 46665.17
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "policy_version": "retrieval-v1",
+  "documents": {
+    "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4": {
+      "source_file": "CyberSafety.pdf",
+      "page_count": 38,
+      "non_answer_pages": {
+        "1": "front_cover",
+        "4": "table_of_contents",
+        "38": "back_cover"
+      },
+      "visual_annotations": [],
+      "manual_review": []
+    },
+    "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e": {
+      "source_file": "digital-threat-report-2024.pdf",
+      "page_count": 48,
+      "non_answer_pages": {
+        "1": "front_cover",
+        "2": "table_of_contents",
+        "7": "section_divider",
+        "45": "bibliography",
+        "46": "bibliography",
+        "48": "back_cover"
+      },
+      "visual_annotations": [
+        {
+          "page": 17,
+          "anchor": "Small entities in the BFSI sector must take proactive steps",
+          "annotation": "Case 2 concerns low-volume fraud targeting small BFSI entities. The diagram on this page highlights Payment Processing Systems as the affected category.",
+          "verified_ocr_suffix": "日"
+        },
+        {
+          "page": 22,
+          "anchor": "An insider threat case (outside India)",
+          "annotation": "Case 7 concerns manipulation of dormant accounts for financial gain. The diagram on this page highlights Core Banking Systems as the affected category.",
+          "verified_ocr_suffix": "金"
+        }
+      ],
+      "manual_review": [
+        {
+          "pages": [40, 41],
+          "anchor": "A proactive, comprehensive risk management framework is essential",
+          "reason": "The governance prose belongs to page 40; verify and remove the unrelated OCR item from page 41 before citing."
+        }
+      ]
+    }
+  }
+}

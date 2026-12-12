@@ -1,5 +1,19 @@
+# Generated document processing artifacts
+data/processed/
+
+# Raw documents
+data/raw/
+
+# Temporary files
+data/temp/
+
+# Python environments
+.venv/
+.venv-docling/
+__pycache__/
+*.pyc
+
+# Environment variables
 .env
-.venv
-__pycache__ 
-__pycache__/ 
-*.py[cod]
+.env.*
+!.env.example

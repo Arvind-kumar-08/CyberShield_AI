@@ -1,0 +1,352 @@
+{
+  "review_version": "review-v1",
+  "documents": {
+    "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e": {
+      "source_file": "digital-threat-report-2024.pdf",
+      "input_chunks_sha256": "452d3e7a0976f8f72fdbe97def9aa826a98ba3cf5fcc8d19ee156be020bdc18a",
+      "policy_sha256": "ee2b29436732e407d33642bb4b3d987d1c7c4e2f3e1fa521094a2abdb839174d",
+      "expected_review_count": 29,
+      "decisions": [
+        {
+          "input_indices": [
+            16
+          ],
+          "expected_record_sha256": {
+            "16": "9fe6311cb614638ad6ad196f9e2ba76e5e96a1afc41575ef98ce747974e900f3"
+          },
+          "action": "exclude",
+          "reason": "Author biography/signature only (page 5). Keep as document metadata, not answer evidence."
+        },
+        {
+          "input_indices": [
+            19
+          ],
+          "expected_record_sha256": {
+            "19": "441906f8a0386442a9e41a3e7bba85026dbd7bacc04749bf2b2fdb46db0550e5"
+          },
+          "action": "exclude",
+          "reason": "Author signature on page 6 plus unrelated OCR branding from page 7."
+        },
+        {
+          "input_indices": [
+            20
+          ],
+          "expected_record_sha256": {
+            "20": "a85e9beabb6caae36736f5c56180602d80ea27965129fc27b24253419315a407"
+          },
+          "action": "keep",
+          "reason": "Remove divider-page OCR and duplicate PDF text-layer paragraphs; retain page 8 prose.",
+          "content": "Highlights\nThis report draws on the collective expertise and insights of industry leaders to provide a unified view of the cybersecurity landscape in 2024. It reflects a seamless exchange of knowledge, shaped by real-world cyber incidents, evolving adversarial tactics, and emerging threat intelligence.\nBy integrating a national perspective on cyber trends with frontline experience in mitigating sophisticated attacks, this report delivers a holistic understanding of the shifting threat environment. The result is a comprehensive resource that empowers organizations to anticipate risks, strengthen defenses, and navigate the complexities of today's cybersecurity challenges.",
+          "pages": [
+            8
+          ],
+          "section_title": "Highlights",
+          "visual_evidence": false,
+          "reference_mode": "retained_items",
+          "excluded_item_texts": []
+        },
+        {
+          "input_indices": [
+            29
+          ],
+          "expected_record_sha256": {
+            "29": "965383d4ac6d4a92648eb87ed43abc07f383ea63f9686b55e79e5350148b399e"
+          },
+          "action": "exclude",
+          "reason": "Incomplete methodology introduction without actual sources; the source details are in neighboring chunks."
+        },
+        {
+          "input_indices": [
+            32
+          ],
+          "expected_record_sha256": {
+            "32": "2c476c1d4deee3e7fd025efff2aa201185924ab495da778c741d33f4385dbbab"
+          },
+          "action": "keep",
+          "reason": "Retain standalone methodology detail with its parent context.",
+          "content": "Methodology and sources — Cybersecurity reports and data pointers\nIncorporating findings from vulnerability databases, and observed trends in malware and exploit usage.",
+          "pages": [
+            9
+          ],
+          "section_title": "Methodology and sources",
+          "visual_evidence": false,
+          "reference_mode": "retained_items",
+          "excluded_item_texts": []
+        },
+        {
+          "input_indices": [
+            36
+          ],
+          "expected_record_sha256": {
+            "36": "4ce0b3330399eea52ad998324ff3c67c42d90a3d10787d9b46d4589e47de105e"
+          },
+          "action": "keep",
+          "reason": "Complete short statement verified against source page.",
+          "content": "SHIFT TOWARDS SOCIAL ENGINEERING AND CREDENTIAL THEFT\nSocial engineering remains one of the most pervasive attack methods in 2024.",
+          "pages": [
+            11
+          ],
+          "section_title": "SHIFT TOWARDS SOCIAL ENGINEERING AND CREDENTIAL THEFT",
+          "visual_evidence": false,
+          "reference_mode": "retained_items",
+          "excluded_item_texts": []
+        },
+        {
+          "input_indices": [
+            43
+          ],
+          "expected_record_sha256": {
+            "43": "f5e03605595d50281e5400d3eb208e398421c682d3406c013724e542629ac3a1"
+          },
+          "action": "keep",
+          "reason": "Complete short statement verified against source page.",
+          "content": "Third-Party Exploits\nThe MOVEit and GoAnywhere breaches highlighted the risks posed by compromised managed file transfer services.",
+          "pages": [
+            12
+          ],
+          "section_title": "Third-Party Exploits",
+          "visual_evidence": false,
+          "reference_mode": "retained_items",
+          "excluded_item_texts": []
+        },
+        {
+          "input_indices": [
+            50
+          ],
+          "expected_record_sha256": {
+            "50": "8ba50c1dd7258ce578fa1e7f99528956e36cf60b0e5b658123c76fc2d0554d50"
+          },
+          "action": "exclude",
+          "reason": "Generic diagram heading and decorative OCR symbols, no independent evidence."
+        },
+        {
+          "input_indices": [
+            51,
+            52,
+            53
+          ],
+          "expected_record_sha256": {
+            "51": "d28b5d062b0f975831c9cd7e004e29541d6ae5ff65b827b90d9b47a1e10ac573",
+            "52": "3543baa228f06fd89f93c061f4fa4c4c8e82b217b94cbc963c11a6b88660e396",
+            "53": "874ababd4ab6dd4efa3cf09f8fea3496015957eb81d28d83a764beba983582bd"
+          },
+          "action": "keep",
+          "reason": "Combine related facts under their correct visual parent category, verified on PDF page 15.",
+          "content": "BFSI attack vectors — Core Banking Systems\n\nRansomware & Data Encryption\nDisruption of core banking operations by encrypting databases.\n\nInsider Fraud\nUnauthorized manipulation of dormant accounts and transaction records.\n\nSupply Chain Attacks\nMalicious code injected via third-party core banking software providers.",
+          "pages": [
+            15
+          ],
+          "section_title": "BFSI attack vectors — Core Banking Systems",
+          "visual_evidence": true,
+          "reference_mode": "retained_items",
+          "excluded_item_texts": []
+        },
+        {
+          "input_indices": [
+            54,
+            55,
+            56
+          ],
+          "expected_record_sha256": {
+            "54": "6c68d6b3aaece1a12cf39b0adfad27434a0a88ebad7dc60d59b041bcf838c44c",
+            "55": "4c49a9a9bbca1c2f39b92cdc37bb86b3521b656534c0db9e09916b951c253276",
+            "56": "7f3aff3b5e087044339e59d18570cc5ad39fc00adfb84bbadd82df5c9b154ee6"
+          },
+          "action": "keep",
+          "reason": "Combine related facts under their correct visual parent category, verified on PDF page 15.",
+          "content": "BFSI attack vectors — Cloud & Infrastructure Management\n\nCloud Misconfigurations\nPublic exposure of cloud storage and weak IAM settings.\n\nPrivilege Escalation\nGaining admin rights through API vulnerabilities.\n\nCross-Site Scripting (XSS)\nExploiting web applications hosted in the cloud.",
+          "pages": [
+            15
+          ],
+          "section_title": "BFSI attack vectors — Cloud & Infrastructure Management",
+          "visual_evidence": true,
+          "reference_mode": "retained_items",
+          "excluded_item_texts": [
+            "回"
+          ]
+        },
+        {
+          "input_indices": [
+            57,
+            58
+          ],
+          "expected_record_sha256": {
+            "57": "265d20429e36ee25cd2f7fc0ac3c49fc516faeab344a5b8debc844b0e608fb0c",
+            "58": "42e25d91cab6a0c69351bd5061632e386d694667c68e0bfbdef246bd489441c0"
+          },
+          "action": "keep",
+          "reason": "Combine related facts under their correct visual parent category, verified on PDF page 15.",
+          "content": "BFSI attack vectors — Payment Processing Systems\n\nAPI Exploitation\nWeakness in wallet APIs allows unauthorized payments.\n\nMITM (Man-in-the-Middle) Attacks\nTransaction data is altered during processing.",
+          "pages": [
+            15
+          ],
+          "section_title": "BFSI attack vectors — Payment Processing Systems",
+          "visual_evidence": true,
+          "reference_mode": "retained_items",
+          "excluded_item_texts": []
+        },
+        {
+          "input_indices": [
+            59,
+            60
+          ],
+          "expected_record_sha256": {
+            "59": "353a89dcfe9a018d6836e9cd138dbf90bfe641f70fe81991e0e7cd9c9019bbac",
+            "60": "e7561dc8f966c114d538de114f4958f18bc1c02aad267da4db80d7a416359beb"
+          },
+          "action": "keep",
+          "reason": "Combine related facts under their correct visual parent category, verified on PDF page 15.",
+          "content": "BFSI attack vectors — Vendor & Partner Integration Systems\n\nSupply Chain Attacks\nInjecting malicious code into third-party banking software.\n\nThird-Party Breaches\nCompromising vendor systems to gain access to bank networks.",
+          "pages": [
+            15
+          ],
+          "section_title": "BFSI attack vectors — Vendor & Partner Integration Systems",
+          "visual_evidence": true,
+          "reference_mode": "retained_items",
+          "excluded_item_texts": []
+        },
+        {
+          "input_indices": [
+            61,
+            62,
+            63
+          ],
+          "expected_record_sha256": {
+            "61": "dcdb055de33f370299d172e7037c56a3e164a4ec4d4d48170b37950b5db49e02",
+            "62": "5e9d9e7c52ae3447a928b4defceb95da0f4ec58da8a66e72bba83a3c8147c523",
+            "63": "6f9d5235df63081367f310698bd9324fd7e383d3212039c216cfed0e10595667"
+          },
+          "action": "keep",
+          "reason": "Combine related facts under their correct visual parent category, verified on PDF page 15.",
+          "content": "BFSI attack vectors — Digital Financial Services Apps\n\nApp Vulnerabilities\nExploiting mobile app vulnerabilities (XSS, SQL injection) to compromise accounts.\n\nCredential Theft\nPhishing and AI-powered scams to steal user login information.\n\nSession Hijacking\nAttackers bypass MFA by\nhijacking active sessions.",
+          "pages": [
+            15
+          ],
+          "section_title": "BFSI attack vectors — Digital Financial Services Apps",
+          "visual_evidence": true,
+          "reference_mode": "retained_items",
+          "excluded_item_texts": []
+        },
+        {
+          "input_indices": [
+            71
+          ],
+          "expected_record_sha256": {
+            "71": "4ccd501e615b4dd74550a296af89c7c8b089df98282a9e623262775c196f1ec4"
+          },
+          "action": "keep",
+          "reason": "Original isolated label is a faded category, not the diagram highlight. Replace with the verified highlighted category and case title.",
+          "content": "Case 4 — The wallet exploit: breaching payment systems through vulnerable wallet flows. The page 19 diagram highlights Digital Financial Services Apps as the affected category.",
+          "pages": [
+            19
+          ],
+          "section_title": "Case 4 — The wallet exploit",
+          "visual_evidence": true,
+          "reference_mode": "page_only",
+          "excluded_item_texts": []
+        },
+        {
+          "input_indices": [
+            88
+          ],
+          "expected_record_sha256": {
+            "88": "0e5f26ccd3645bf6c52bd1baa437aa652beeb759ff8498006a2f040506e62033"
+          },
+          "action": "exclude",
+          "reason": "Section divider and decorative page/branding OCR; substantive regulatory text is separate."
+        },
+        {
+          "input_indices": [
+            101
+          ],
+          "expected_record_sha256": {
+            "101": "b9fb332bbd2a39bcf14cbd995793efa35c938e0bddfee4d714d00a8e8b68b0e4"
+          },
+          "action": "keep",
+          "reason": "Source verified 700 outside-India assessed clients. Add methodological context, not an inferred compliance rate.",
+          "content": "Methodology for determining compliance percentages — Global calculation\nSISA applied its assessment methodology to 700 clients outside India to determine global compliance percentages.",
+          "pages": [
+            30
+          ],
+          "section_title": "Compliance assessment methodology",
+          "visual_evidence": false,
+          "reference_mode": "retained_items",
+          "excluded_item_texts": []
+        },
+        {
+          "input_indices": [
+            144
+          ],
+          "expected_record_sha256": {
+            "144": "f332ed7f7f3d06611ab7173bc736efcae478e92d317eb5b5726913e7ce9e28a6"
+          },
+          "action": "keep",
+          "reason": "Governance prose is on page 40. Remove the unrelated trailing OCR from page 41.",
+          "content": "Risk Management and Governance for Long-Term Resilience\nA proactive, comprehensive risk management framework is essential to enhance regulatory adherence and fortify the overall security posture. This framework drives transparency, enables standardized reporting, and facilitates benchmarking against industry best practices. Strong governance mechanisms ensure accountability, incident disclosure, and effective resource allocation to mitigate risks.\nRegular security assessments, incident monitoring, and performance tracking through metrics-such as known vulnerabilities and training completion rates-provide actionable insights that drive timely adjustments. Governance structures that evaluate AI-related risks, adversarial threats, and ethical concerns position organizations to address emerging vulnerabilities before they escalate.\nBy integrating cybersecurity governance into the organization's core, businesses not only enhance regulatory compliance but also foster resilience against increasingly sophisticated threats. This holistic approach ensures that cybersecurity measures align with broader business objectives, empowering the organization to navigate and thrive in a complex digital landscape.",
+          "pages": [
+            40
+          ],
+          "section_title": "Risk Management and Governance for Long-Term Resilience",
+          "visual_evidence": false,
+          "reference_mode": "retained_items",
+          "excluded_item_texts": []
+        },
+        {
+          "input_indices": [
+            157
+          ],
+          "expected_record_sha256": {
+            "157": "76727d3871e747f7006364c03799e39018afe5d260b20be7e049c3b29ecdbb4d"
+          },
+          "action": "exclude",
+          "reason": "Conclusion divider and decorative OCR; substantive conclusion is separate."
+        },
+        {
+          "input_indices": [
+            160
+          ],
+          "expected_record_sha256": {
+            "160": "e6d917116e0d45a4f7b8ac9e5888ae496527fdbe069bf73f9f54e24cf92cff46"
+          },
+          "action": "exclude",
+          "reason": "Acknowledgements, not substantive cyber-safety advice; preserve original record for audit."
+        },
+        {
+          "input_indices": [
+            167
+          ],
+          "expected_record_sha256": {
+            "167": "c9905d465c2cf870491c233d30b3d9efbac8c7ff59ef475fcab8f7adde65eb09"
+          },
+          "action": "exclude",
+          "reason": "Bibliography entries and branding only; institutional descriptions on page 47 are separate."
+        },
+        {
+          "input_indices": [
+            170
+          ],
+          "expected_record_sha256": {
+            "170": "36a55a80670e79eca8c3bed5290deb5e58f536575b375e066449f29a39ff9890"
+          },
+          "action": "keep",
+          "reason": "Keep CSIRT-Fin institutional information on page 47; remove page 48 footer and convert trailing Roman numerals into list structure.",
+          "content": "CSIRT-Fin\nComputer Security Incident Response Team in Finance sector (CSIRT-Fin) , is a nodal sectoral CSIRT which provides Incident Prevention and Response services as well as Security Quality Management Services to the entities of the Indian financial sector. It manages cyber incidents and coordinate responses across banking, securities market infrastructure, insurance, and pension funds entities.\nIt carries out the following roles related to the cyber security in financial sector:\n- Collection, analysis & dissemination of information on cyber incidents.\n- Forecast and alerts on cyber security incidents.\n- Emergency measures on cyber security incidents.\n- Coordination for cyber incident response activities.\n- Issue guidelines, advisories, vulnerability, and white papers relating to information security.\n- Monitor sectoral efforts in the financial sector towards maintaining dynamic and modern cyber security architecture, developing awareness amongst regulated entities and public in general.\n- Such other functions relating to cyber security in the financial sector, as may be prescribed.",
+          "pages": [
+            47
+          ],
+          "section_title": "CSIRT-Fin",
+          "visual_evidence": false,
+          "reference_mode": "retained_items",
+          "excluded_item_texts": []
+        }
+      ]
+    },
+    "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4": {
+      "source_file": "CyberSafety.pdf",
+      "input_chunks_sha256": "eef814ec88c0a8d45ab0dea031888e7caf04a57734b628cd20ed8040dced3a9f",
+      "policy_sha256": "ee2b29436732e407d33642bb4b3d987d1c7c4e2f3e1fa521094a2abdb839174d",
+      "expected_review_count": 0,
+      "decisions": []
+    }
+  }
+}

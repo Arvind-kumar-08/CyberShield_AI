@@ -4,8 +4,12 @@ from fastapi import FastAPI
 
 from app.core.config import settings
 from app.core.lifespan import lifespan
-from app.api.routes.health import router as health_router
+from app.api.router import api_router
 
+
+# --------------------------------------------------
+# Logging configuration
+# --------------------------------------------------
 
 logging.basicConfig(
     level=logging.INFO,
@@ -16,18 +20,35 @@ logging.basicConfig(
 )
 
 
+# --------------------------------------------------
+# Application initialization
+# --------------------------------------------------
+
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
+    description=(
+        "CyberShield AI - A citation-grounded "
+        "cybersecurity knowledge assistant."
+    ),
     lifespan=lifespan,
 )
 
 
-app.include_router(health_router)
+# --------------------------------------------------
+# API router registration
+# --------------------------------------------------
+
+app.include_router(api_router)
 
 
-@app.get("/")
+# --------------------------------------------------
+# Root endpoint
+# --------------------------------------------------
+
+@app.get("/", tags=["Application"])
 def root():
+
     return {
         "application": settings.APP_NAME,
         "version": settings.APP_VERSION,

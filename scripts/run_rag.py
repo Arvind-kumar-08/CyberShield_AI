@@ -2,104 +2,23 @@ import argparse
 import asyncio
 import logging
 
-from contextlib import AsyncExitStack
 from datetime import datetime, timezone
 from pathlib import Path
 
 from dotenv import load_dotenv
-from sqlalchemy import text
-from sqlmodel import Session
 
 
 async def run_pipeline(args):
 
     load_dotenv(override=False)
 
-    from app.core.config import settings
-    from app.db.database import engine
-
-    from app.services.embeddings.gemini_embedder import (
-        GeminiEmbedder,
-        MODEL,
-        DIMENSION,
+    from app.services.generation.generation_schemas import GenerationStatus
+    from app.services.rag.rag_schemas import RAGRequest
+    from app.services.rag.rag_service import (
+        RAGServiceOptions,
+        open_rag_service,
     )
-
-    from app.services.retrieval.retriever import (
-        Retriever,
-    )
-
-    from app.services.retrieval.published_corpus import (
-        search_published,
-    )
-
-    from app.services.retrieval.groq_reranker import (
-        GroqReranker,
-    )
-
-    from app.services.retrieval.retrieval_config import (
-        RetrievalConfig,
-    )
-
-    from app.services.retrieval.retrieval_orchestrator import (
-        RetrievalOrchestrator,
-    )
-
-    from app.services.retrieval.retrieval_adapters import (
-        AsyncEmbeddingAdapter,
-        AsyncDenseSearchAdapter,
-        AsyncRerankingAdapter,
-    )
-
-    from app.services.generation.generation_config import (
-        GenerationConfig,
-        ProviderName,
-    )
-
-    from app.services.generation.generation_schemas import (
-        GenerationStatus,
-    )
-
-    from app.services.generation.providers.groq_provider import (
-        GroqProvider,
-    )
-
-    from app.services.generation.providers.gemini_provider import (
-        GeminiProvider,
-    )
-
-    from app.services.generation.context_builder import (
-        ContextBuilder,
-    )
-
-    from app.services.generation.llm_orchestrator import (
-        LLMOrchestrator,
-    )
-
-    from app.services.rag.rag_pipeline import (
-        RAGPipeline,
-    )
-
-    from app.services.rag.rag_schemas import (
-        RAGRequest,
-    )
-
-    from scripts.search_chunks import (
-        load_scope,
-        verify_scope,
-    )
-
-    # -----------------------------------------------------
-    # Stage 1: Environment protection
-    # -----------------------------------------------------
-
-    if str(settings.APP_ENV).lower() in (
-        "production",
-        "prod",
-    ):
-
-        raise RuntimeError(
-            "This CLI is for local use only"
-        )
+    from scripts.search_chunks import load_scope, verify_scope
 
     request = RAGRequest(
         query=args.query,
@@ -109,368 +28,28 @@ async def run_pipeline(args):
         ),
     )
 
-    # -----------------------------------------------------
-    # Stage 2: Configuration
-    # -----------------------------------------------------
-
-    retrieval_overrides = {}
-    if args.retrieval_timeout is not None:
-        retrieval_overrides["retrieval_timeout_seconds"] = args.retrieval_timeout
-
-    retrieval_config = RetrievalConfig(
-
-        candidate_k=10,
-
-        final_top_k=5,
-
-        embedding_model=MODEL,
-
-        embedding_dimension=DIMENSION,
-
-        enable_reranking=not args.no_rerank,
-
-        reranking_timeout_seconds=args.rerank_timeout,
-        **retrieval_overrides,
+    options = RAGServiceOptions(
+        published=args.published,
+        no_rerank=args.no_rerank,
+        retrieval_timeout=args.retrieval_timeout,
+        rerank_timeout=args.rerank_timeout,
+        cache_embeddings=args.cache_embeddings,
+        cache_retrieval=args.cache_retrieval,
+        cache_answers=args.cache_answers,
+        cache_epoch=args.cache_epoch,
     )
 
-    generation_config = GenerationConfig()
-
-    # -----------------------------------------------------
-    # Stage 3: Select corpus mode
-    # -----------------------------------------------------
-
-    scope = (
-        {}
-        if args.published
-        else load_scope()
-    )
-
-    published_revision = None
-
-    def verify_cached_snapshot():
-        with Session(engine) as session:
-            with session.begin():
-                session.execute(text("""
-                    SET TRANSACTION
-                    ISOLATION LEVEL REPEATABLE READ,
-                    READ ONLY
-                """))
-                session.execute(
-                    text("SELECT set_config('statement_timeout', :timeout, true)"),
-                    {"timeout": "4000ms"},
-                )
-                verify_scope(session, scope)
-
-    # -----------------------------------------------------
-    # Stage 4: Synchronous PostgreSQL retrieval
-    # -----------------------------------------------------
-
-    def dense_search(
-        embedding: list[float],
-        top_k: int,
-    ) -> list[dict]:
-
-        nonlocal scope
-        nonlocal published_revision
-
-        with Session(engine) as session:
-
-            with session.begin():
-
-                session.execute(text("""
-                    SET TRANSACTION
-                    ISOLATION LEVEL REPEATABLE READ,
-                    READ ONLY
-                """))
-
-                session.execute(
-                    text("""
-                        SELECT set_config(
-                            'statement_timeout',
-                            :timeout,
-                            true
-                        )
-                    """),
-                    {
-                        "timeout": "4000ms",
-                    },
-                )
-
-                if args.published:
-
-                    result = search_published(
-                        session=session,
-                        query_embedding=embedding,
-                        top_k=top_k,
-                    )
-
-                    scope = result.corpus.versions
-
-                    published_revision = (
-                        result.corpus.revision
-                    )
-
-                    return result.chunks
-
-                verify_scope(
-                    session,
-                    scope,
-                )
-
-                retriever = Retriever(
-
-                    session=session,
-
-                    version_ids=list(scope),
-                )
-
-                return retriever.dense_search(
-
-                    embedding,
-
-                    top_k=top_k,
-                )
-
-    # -----------------------------------------------------
-    # Stage 5: Resource lifecycle management
-    # -----------------------------------------------------
-
-    async with AsyncExitStack() as resources:
-
-        resources.callback(
-            engine.dispose
-        )
-
-        # -------------------------------------------------
-        # Initialize embedding client
-        # -------------------------------------------------
-
-        embedder = GeminiEmbedder()
-
-        resources.callback(
-            embedder.close
-        )
-
-        # Redis is opt-in for trusted public knowledge queries.
-        # Keep the default evaluation path uncached.
-
-        embedding_cache = None
-
-        retrieval_cache = None
-
-        answer_cache = None
-
-        if args.cache_embeddings or args.cache_retrieval or args.cache_answers:
-
-            from app.db.redis import (
-                get_redis,
-                close_redis,
-            )
-
-            redis_client = get_redis()
-
-            resources.callback(close_redis)
-
-        if args.cache_embeddings:
-
-            from app.services.cache.embedding_cache import (
-                CachedQueryEmbedder,
-            )
-
-            embedding_cache = CachedQueryEmbedder(
-                embedder=embedder,
-                cache=redis_client,
-                key_prefix=settings.REDIS_KEY_PREFIX,
-                ttl_seconds=settings.CACHE_TTL,
-            )
-
-        embedding_adapter = AsyncEmbeddingAdapter(
-            embedding_cache
-            if embedding_cache is not None
-            else embedder
-        )
-
-        resources.push_async_callback(
-            embedding_adapter.close
-        )
-
-        # -------------------------------------------------
-        # Initialize dense retrieval adapter
-        # -------------------------------------------------
-
-        dense_adapter = AsyncDenseSearchAdapter(
-
-            search_function=dense_search,
-        )
-
-        resources.push_async_callback(
-            dense_adapter.close
-        )
-
-        # -------------------------------------------------
-        # Initialize optional reranker
-        # -------------------------------------------------
-
-        reranking_adapter = None
-
-        if retrieval_config.enable_reranking:
-
-            reranker = GroqReranker(
-
-                model_name=(
-                    retrieval_config.reranker_model
-                ),
-            )
-
-            close_reranker = getattr(
-                reranker,
-                "close",
-                None,
-            )
-
-            if callable(close_reranker):
-
-                resources.callback(
-                    close_reranker
-                )
-
-            else:
-
-                client = getattr(
-                    reranker,
-                    "client",
-                    None,
-                )
-
-                if callable(
-                    getattr(client, "close", None)
-                ):
-
-                    resources.callback(
-                        client.close
-                    )
-
-            reranking_adapter = AsyncRerankingAdapter(
-                reranker
-            )
-
-            resources.push_async_callback(
-                reranking_adapter.close
-            )
-
-        # -------------------------------------------------
-        # Stage 6: Retrieval Orchestrator
-        # -------------------------------------------------
-
-        retrieval_orchestrator = RetrievalOrchestrator(
-
-            embed_query=(
-                embedding_adapter.embed_query
-            ),
-
-            dense_search=(
-                dense_adapter.search
-            ),
-
-            rerank=(
-                reranking_adapter.rerank
-                if reranking_adapter is not None
-                else None
-            ),
-
-            config=retrieval_config,
-        )
-
-        if args.cache_retrieval:
-            from app.services.cache.retrieval_cache import CachedRetriever
-
-            retrieval_cache = CachedRetriever(
-                retriever=retrieval_orchestrator,
-                cache=redis_client,
-                key_prefix=settings.REDIS_KEY_PREFIX,
-                scope=scope,
-                verify_snapshot=verify_cached_snapshot,
-                ttl_seconds=min(settings.CACHE_TTL, 900),
-                epoch=args.cache_epoch,
-            )
-            retrieval_orchestrator = retrieval_cache
-
-        # -------------------------------------------------
-        # Stage 7: Initialize generation providers
-        # -------------------------------------------------
-
-        providers = {}
-
-        for route in generation_config.get_routes():
-
-            if route.provider in providers:
-
-                continue
-
-            if route.provider == ProviderName.GROQ:
-
-                provider = GroqProvider()
-
-            elif route.provider == ProviderName.GEMINI:
-
-                provider = GeminiProvider()
-
-            else:
-
-                raise RuntimeError(
-                    "Unsupported generation provider"
-                )
-
-            providers[route.provider] = provider
-
-            resources.push_async_callback(
-                provider.aclose
-            )
-
-        # -------------------------------------------------
-        # Stage 8: Context Builder
-        # -------------------------------------------------
-
-        context_builder = ContextBuilder()
-
-        # -------------------------------------------------
-        # Stage 9: LLM Orchestrator
-        # -------------------------------------------------
-
-        llm_orchestrator = LLMOrchestrator(
-
-            config=generation_config,
-
-            providers=providers,
-        )
-
-        if args.cache_answers:
-            from app.services.cache.answer_cache import CachedAnswerGenerator
-
-            answer_cache = CachedAnswerGenerator(
-                generator=llm_orchestrator,
-                cache=redis_client,
-                key_prefix=settings.REDIS_KEY_PREFIX,
-                scope=scope,
-                ttl_seconds=min(settings.CACHE_TTL, 600),
-                epoch=args.cache_epoch,
-            )
-            llm_orchestrator = answer_cache
-
-        # -------------------------------------------------
-        # Stage 10: Central RAG Pipeline
-        # -------------------------------------------------
-
-        pipeline = RAGPipeline(
-
-            retrieval_orchestrator=(
-                retrieval_orchestrator
-            ),
-
-            context_builder=context_builder,
-
-            llm_orchestrator=llm_orchestrator,
-        )
+    async with open_rag_service(
+        options,
+        load_scope=load_scope,
+        verify_scope=verify_scope,
+        close_shared_resources=True,
+    ) as service:
+        retrieval_config = service.retrieval_config
+        generation_config = service.generation_config
+        embedding_cache = service.embedding_cache
+        retrieval_cache = service.retrieval_cache
+        answer_cache = service.answer_cache
 
         print("\n" + "=" * 70)
 
@@ -530,24 +109,13 @@ async def run_pipeline(args):
 
         if args.save_trace:
 
-            evaluation_trace = (
-                await pipeline.run_with_trace(
-                    request
-                )
-            )
-
-            evaluation_trace.corpus_scope = {
-
-                str(version_id): metadata
-
-                for version_id, metadata in scope.items()
-            }
+            evaluation_trace = await service.run_with_trace(request)
 
             response = evaluation_trace.response
 
         else:
 
-            response = await pipeline.run(
+            response = await service.run(
                 request
             )
 
@@ -632,11 +200,11 @@ async def run_pipeline(args):
 
         print("=" * 70)
 
-        if published_revision is not None:
+        if service.corpus.published_revision is not None:
 
             print(
                 "Knowledge base revision:",
-                published_revision,
+                service.corpus.published_revision,
             )
 
         print(

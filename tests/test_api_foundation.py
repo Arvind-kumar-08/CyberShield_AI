@@ -1,12 +1,16 @@
 """Health and lifecycle unit tests; no DB, Redis, or billable provider calls."""
 import unittest
 from contextlib import asynccontextmanager, ExitStack
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+from uuid import UUID
+
+from sqlalchemy.exc import SQLAlchemyError
 
 from fastapi.testclient import TestClient
 from redis.exceptions import RedisError
 
 from app.main import app
+from app.services.rag.rag_resources import RAGResources
 
 
 class TestAPIFoundation(unittest.TestCase):
@@ -18,11 +22,23 @@ class TestAPIFoundation(unittest.TestCase):
         @asynccontextmanager
         async def fake_rag(application):
             self.events.append("rag_start")
-            application.state.rag_resources = object()
+            application.state.rag_resources = RAGResources(
+                embedder=Mock(),
+                reranker=Mock(),
+                reranker_model="test",
+                generation_config=Mock(),
+                providers={"test": Mock()},
+            )
+            application.state.rag_options = object()
+            application.state.rag_scope = {
+                UUID("a987a976-de85-4c1c-9de8-4267ee750001"): ("a" * 64, 139),
+            }
             try:
                 yield
             finally:
                 application.state.rag_resources = None
+                application.state.rag_options = None
+                application.state.rag_scope = None
                 self.events.append("rag_stop")
 
         for name in ("verify_database", "verify_redis"):
@@ -40,6 +56,9 @@ class TestAPIFoundation(unittest.TestCase):
         ))
         self.stack.enter_context(patch("app.api.routes.health.verify_database"))
         self.stack.enter_context(patch("app.api.routes.health.verify_redis"))
+        self.verify_snapshot = self.stack.enter_context(
+            patch("app.api.routes.health.verify_snapshot")
+        )
 
     def test_root_and_liveness(self):
         with TestClient(app) as client:
@@ -51,6 +70,20 @@ class TestAPIFoundation(unittest.TestCase):
             response = client.get("/health/ready")
             self.assertEqual(response.status_code, 200)
             self.assertEqual(response.json()["status"], "ready")
+            self.assertEqual(response.json()["checks"], {
+                name: {"status": "healthy"} for name in (
+                    "database", "redis", "rag_resources", "knowledge_corpus"
+                )
+            })
+            self.assertEqual(response.headers["Cache-Control"], "no-store")
+            self.verify_snapshot.assert_called_once()
+            self.assertEqual(
+                self.verify_snapshot.call_args.args[1], app.state.rag_scope
+            )
+            owner = app.state.rag_resources
+            self.assertEqual(owner.embedder.mock_calls, [])
+            self.assertEqual(owner.reranker.mock_calls, [])
+            self.assertEqual(owner.providers["test"].mock_calls, [])
 
     def test_readiness_redis_degraded(self):
         with patch("app.api.routes.health.verify_redis", side_effect=RedisError):
@@ -65,6 +98,80 @@ class TestAPIFoundation(unittest.TestCase):
                 response = client.get("/health/ready")
                 self.assertEqual(response.status_code, 503)
                 self.assertEqual(response.json()["status"], "not_ready")
+                self.assertEqual(response.json()["checks"]["knowledge_corpus"]["status"], "unhealthy")
+                self.verify_snapshot.assert_not_called()
+
+    def test_readiness_missing_rag_owner(self):
+        with TestClient(app) as client:
+            app.state.rag_resources = None
+            response = client.get("/health/ready")
+            self.assertEqual(response.status_code, 503)
+            self.assertEqual(response.json()["checks"]["rag_resources"]["status"], "unhealthy")
+
+    def test_readiness_missing_rag_options(self):
+        with TestClient(app) as client:
+            app.state.rag_options = None
+            response = client.get("/health/ready")
+            self.assertEqual(response.status_code, 503)
+            self.assertEqual(response.json()["checks"]["rag_resources"]["status"], "unhealthy")
+
+    def test_readiness_closing_rag_owner(self):
+        with TestClient(app) as client:
+            client.portal.call(app.state.rag_resources.stop_accepting)
+            response = client.get("/health/ready")
+            self.assertEqual(response.status_code, 503)
+            self.assertEqual(response.json()["checks"]["rag_resources"]["status"], "unhealthy")
+
+    def test_readiness_busy_rag_owner_still_healthy(self):
+        with TestClient(app) as client:
+            owner = app.state.rag_resources
+
+            async def acquire():
+                # Hold the same lock used by the production lease.
+                await owner._lock.acquire()
+
+            async def release():
+                owner._lock.release()
+
+            client.portal.call(acquire)
+            try:
+                response = client.get("/health/ready")
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json()["status"], "ready")
+            finally:
+                client.portal.call(release)
+
+    def test_readiness_empty_scope(self):
+        with TestClient(app) as client:
+            app.state.rag_scope = {}
+            response = client.get("/health/ready")
+            self.assertEqual(response.status_code, 503)
+            self.assertEqual(response.json()["checks"]["knowledge_corpus"]["status"], "unhealthy")
+            self.verify_snapshot.assert_not_called()
+
+    def test_readiness_snapshot_mismatch(self):
+        self.verify_snapshot.side_effect = RuntimeError("internal detail")
+        with TestClient(app) as client:
+            response = client.get("/health/ready")
+            self.assertEqual(response.status_code, 503)
+            self.assertEqual(response.json()["checks"]["knowledge_corpus"]["status"], "unhealthy")
+            self.assertNotIn("internal detail", response.text)
+            self.assertEqual(response.headers["Cache-Control"], "no-store")
+
+    def test_readiness_snapshot_database_error(self):
+        self.verify_snapshot.side_effect = SQLAlchemyError("internal detail")
+        with TestClient(app) as client:
+            response = client.get("/health/ready")
+            self.assertEqual(response.status_code, 503)
+            self.assertEqual(response.json()["checks"]["knowledge_corpus"]["status"], "unhealthy")
+
+    def test_liveness_does_not_check_dependencies(self):
+        with TestClient(app) as client:
+            with patch("app.api.routes.health.verify_database", side_effect=RuntimeError), patch(
+                "app.api.routes.health.verify_redis", side_effect=RedisError
+            ):
+                self.assertEqual(client.get("/health/live").json(), {"status": "alive"})
+            self.verify_snapshot.assert_not_called()
 
     def test_shutdown_order(self):
         with TestClient(app):

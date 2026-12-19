@@ -10,6 +10,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.api.router import api_router
+from app.api.http_middleware import configure_http
 from app.api.rag_mapper import ABSTENTION_MESSAGE
 from app.services.rag.rag_resources import RAGResourceBusy
 
@@ -54,6 +55,7 @@ class TestRAGEndpoint(unittest.TestCase):
         # Mount the actual API router and execute the real request dependency,
         # but replace its resource factory with a deterministic fake.
         self.app = FastAPI()
+        configure_http(self.app)
         self.app.include_router(api_router)
         self.app.state.rag_resources = object()
         self.app.state.rag_options = object()
@@ -168,7 +170,11 @@ class TestRAGEndpoint(unittest.TestCase):
         self.service.run.side_effect = RuntimeError("private provider detail")
         result = self.client.post(PATH, json={"query": "Phishing?"})
         self.assertEqual(result.status_code, 500)
-        self.assertEqual(result.json(), {"detail": "Unable to process the request."})
+        self.assertEqual(result.json(), {
+            "detail": "Unable to process the request.",
+            "error_code": "internal_server_error",
+            "request_id": result.headers["X-Request-ID"],
+        })
         self.assertEqual(self.events, ["open", "close"])
 
     def test_get_not_allowed(self):

@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from app.core.config import settings
 from app.core.lifespan import lifespan
 from app.api.router import api_router
+from app.api.http_middleware import configure_http
 
 
 # --------------------------------------------------
@@ -27,10 +28,6 @@ logging.basicConfig(
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
-    description=(
-        "CyberShield AI - A citation-grounded "
-        "cybersecurity knowledge assistant."
-    ),
     lifespan=lifespan,
 )
 
@@ -38,7 +35,7 @@ app = FastAPI(
 # --------------------------------------------------
 # API router registration
 # --------------------------------------------------
-
+configure_http(app)
 app.include_router(api_router)
 
 

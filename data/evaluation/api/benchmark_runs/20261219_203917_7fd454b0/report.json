@@ -1,0 +1,131 @@
+{
+  "configuration": {
+    "mode": "rag",
+    "port": 8000,
+    "requests": 4,
+    "concurrency": 2,
+    "warmup": 0,
+    "delay": 45.0,
+    "timeout": 180.0,
+    "allow_inference": true
+  },
+  "preflight": {
+    "index": 0,
+    "wave": 0,
+    "question_id": null,
+    "wall_ms": 101.22199999750592,
+    "http_status": 200,
+    "http_request_id": "85355449-b99a-482b-bf21-b7f01a09cfb8",
+    "rag_request_id": null,
+    "server_header_ms": 23.216,
+    "response_bytes": 167,
+    "answer_status": null,
+    "valid": true,
+    "error": null
+  },
+  "warmups": [],
+  "stop_reason": null,
+  "samples": [
+    {
+      "index": 1,
+      "wave": 1,
+      "question_id": "privacy",
+      "wall_ms": 2850.9432999999262,
+      "http_status": 200,
+      "http_request_id": "bd8f5993-cd60-4f46-9814-e7987918fbf3",
+      "rag_request_id": "f1d1b2c8-85af-4cb6-910e-fa946b506e89",
+      "server_header_ms": 2847.902,
+      "response_bytes": 2318,
+      "answer_status": "success",
+      "valid": true,
+      "error": null
+    },
+    {
+      "index": 2,
+      "wave": 1,
+      "question_id": "bullying",
+      "wall_ms": 5792.38500000065,
+      "http_status": 200,
+      "http_request_id": "71928a0a-4087-44b0-8cf5-2faebd3fd86d",
+      "rag_request_id": "45b6d356-d7c8-4527-bfd0-cf80fd6cc3ea",
+      "server_header_ms": 5787.2,
+      "response_bytes": 1059,
+      "answer_status": "success",
+      "valid": true,
+      "error": null
+    },
+    {
+      "index": 3,
+      "wave": 2,
+      "question_id": "public_computer",
+      "wall_ms": 6154.2890000018815,
+      "http_status": 200,
+      "http_request_id": "eebe1f9e-5a1d-4840-ac7d-b6747cf0f312",
+      "rag_request_id": "0ef4720f-3e13-4bc5-93b2-e668398f5590",
+      "server_header_ms": 6145.283,
+      "response_bytes": 1336,
+      "answer_status": "success",
+      "valid": true,
+      "error": null
+    },
+    {
+      "index": 4,
+      "wave": 2,
+      "question_id": "zero_trust",
+      "wall_ms": 1539.4396000010602,
+      "http_status": 200,
+      "http_request_id": "2d66a48d-efdb-40a8-beb9-7be2dbaaf9cc",
+      "rag_request_id": "4823cebc-0407-4f9c-8284-5966ea370896",
+      "server_header_ms": 1532.147,
+      "response_bytes": 1297,
+      "answer_status": "success",
+      "valid": true,
+      "error": null
+    }
+  ],
+  "summary": {
+    "requested": 4,
+    "attempted": 4,
+    "not_attempted": 0,
+    "valid": 4,
+    "failed": 0,
+    "valid_rate_pct": 100.0,
+    "status_counts": {
+      "200": 4
+    },
+    "error_counts": {},
+    "answer_status_counts": {
+      "success": 4
+    },
+    "unique_http_ids": true,
+    "elapsed_seconds_including_pacing": 56.945,
+    "active_wave_seconds": 11.948,
+    "attempts_per_second_including_pacing": 0.07,
+    "valid_per_second_during_waves": 0.335,
+    "wall_ms_all_attempts": {
+      "min": 1539.44,
+      "mean": 4084.264,
+      "p50": 2850.943,
+      "p95": 6154.289,
+      "p99": 6154.289,
+      "max": 6154.289
+    },
+    "wall_ms_valid": {
+      "min": 1539.44,
+      "mean": 4084.264,
+      "p50": 2850.943,
+      "p95": 6154.289,
+      "p99": 6154.289,
+      "max": 6154.289
+    },
+    "server_header_ms_valid": {
+      "min": 1532.147,
+      "mean": 4078.133,
+      "p50": 2847.902,
+      "p95": 6145.283,
+      "p99": 6145.283,
+      "max": 6145.283
+    }
+  },
+  "run_id": "20261219_203917_7fd454b0"
+}

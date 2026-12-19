@@ -1,0 +1,5 @@
+index,wave,question_id,wall_ms,http_status,http_request_id,rag_request_id,server_header_ms,response_bytes,answer_status,valid,error
+1,1,privacy,2850.9432999999262,200,bd8f5993-cd60-4f46-9814-e7987918fbf3,f1d1b2c8-85af-4cb6-910e-fa946b506e89,2847.902,2318,success,True,
+2,1,bullying,5792.38500000065,200,71928a0a-4087-44b0-8cf5-2faebd3fd86d,45b6d356-d7c8-4527-bfd0-cf80fd6cc3ea,5787.2,1059,success,True,
+3,2,public_computer,6154.2890000018815,200,eebe1f9e-5a1d-4840-ac7d-b6747cf0f312,0ef4720f-3e13-4bc5-93b2-e668398f5590,6145.283,1336,success,True,
+4,2,zero_trust,1539.4396000010602,200,2d66a48d-efdb-40a8-beb9-7be2dbaaf9cc,4823cebc-0407-4f9c-8284-5966ea370896,1532.147,1297,success,True,

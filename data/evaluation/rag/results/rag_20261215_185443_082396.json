@@ -1,0 +1,130 @@
+{
+  "request_id": "b1981375-a115-4e89-a235-293bbb3eb189",
+  "query": "How do cloud misconfigurations introduce security risks?",
+  "status": "success",
+  "answer": "Cloud misconfigurations create easy entry points for attackers and increase the overall attack surface. Specific risks include:\n- **Unauthorized access and data exposure**: Publicly accessible storage buckets or default credentials allow anyone on the internet to read or download sensitive data [S1, S3].\n- **Weak identity and access management (IAM)**: Mis‑configured IAM policies or weak IAM settings can grant excessive permissions, enabling attackers to move laterally or elevate privileges within the cloud environment [S1, S3].\n- **Lack of security controls**: Missing multi‑factor authentication (MFA) and disabled audit logging reduce visibility and make it harder to detect malicious activity, further facilitating unauthorized access [S2].\n- **Privilege escalation through shared or compromised credentials**: When many devices share identical cloud configurations, a breach of a single device can expose the entire fleet, allowing attackers to access broader cloud resources and perform lateral movement [S4].\n- **Increased exposure to exploit chains**: Misconfigured services are often internet‑facing and unpatched, providing low‑hanging fruit that attackers can quickly exploit, sometimes within days of a vulnerability’s disclosure [S1, S5].\nThese misconfigurations collectively turn cloud environments into attractive targets, leading to data theft, service disruption, and further compromise of organizational networks.",
+  "sources": [
+    {
+      "citation_id": "S1",
+      "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46",
+      "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+      "section_title": "EXPLOITING WEAK LINKS: SECURITY LAPSES AND CLOUD VULNERABILITIES",
+      "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+      "page_numbers": [
+        13
+      ],
+      "retrieval_rank": 1
+    },
+    {
+      "citation_id": "S3",
+      "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:54",
+      "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+      "section_title": "BFSI attack vectors — Cloud & Infrastructure Management",
+      "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+      "page_numbers": [
+        15
+      ],
+      "retrieval_rank": 3
+    },
+    {
+      "citation_id": "S2",
+      "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:107",
+      "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+      "section_title": "Cloud Security",
+      "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+      "page_numbers": [
+        31
+      ],
+      "retrieval_rank": 2
+    },
+    {
+      "citation_id": "S4",
+      "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:132",
+      "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+      "section_title": "Cloud-Connected Embedded Devices",
+      "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+      "page_numbers": [
+        37
+      ],
+      "retrieval_rank": 4
+    },
+    {
+      "citation_id": "S5",
+      "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47",
+      "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+      "section_title": "EXPLOITING WEAK LINKS: SECURITY LAPSES AND CLOUD VULNERABILITIES",
+      "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+      "page_numbers": [
+        13,
+        14
+      ],
+      "retrieval_rank": 5
+    }
+  ],
+  "generation": {
+    "request_id": "b1981375-a115-4e89-a235-293bbb3eb189",
+    "status": "success",
+    "answer": "Cloud misconfigurations create easy entry points for attackers and increase the overall attack surface. Specific risks include:\n- **Unauthorized access and data exposure**: Publicly accessible storage buckets or default credentials allow anyone on the internet to read or download sensitive data [S1, S3].\n- **Weak identity and access management (IAM)**: Mis‑configured IAM policies or weak IAM settings can grant excessive permissions, enabling attackers to move laterally or elevate privileges within the cloud environment [S1, S3].\n- **Lack of security controls**: Missing multi‑factor authentication (MFA) and disabled audit logging reduce visibility and make it harder to detect malicious activity, further facilitating unauthorized access [S2].\n- **Privilege escalation through shared or compromised credentials**: When many devices share identical cloud configurations, a breach of a single device can expose the entire fleet, allowing attackers to access broader cloud resources and perform lateral movement [S4].\n- **Increased exposure to exploit chains**: Misconfigured services are often internet‑facing and unpatched, providing low‑hanging fruit that attackers can quickly exploit, sometimes within days of a vulnerability’s disclosure [S1, S5].\nThese misconfigurations collectively turn cloud environments into attractive targets, leading to data theft, service disruption, and further compromise of organizational networks.",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "cited_ids": [
+      "S1",
+      "S3",
+      "S2",
+      "S4",
+      "S5"
+    ],
+    "error_code": null,
+    "diagnostics": {
+      "attempts": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "success",
+          "latency_ms": 1134.23,
+          "error_code": null,
+          "usage": {
+            "input_tokens": 1907,
+            "output_tokens": 334,
+            "total_tokens": 2241
+          }
+        }
+      ],
+      "fallback_used": false,
+      "fallback_level": 0,
+      "total_latency_ms": 1134.757,
+      "prompt_version": "generation-v2"
+    }
+  },
+  "diagnostics": {
+    "retrieval_latency_ms": 1558.162,
+    "context_latency_ms": 0.817,
+    "generation_latency_ms": 1134.828,
+    "total_latency_ms": 2693.9,
+    "retrieved_chunk_count": 5,
+    "context_passage_count": 5,
+    "cited_source_count": 5,
+    "retrieval_strategy": "dense_reranked",
+    "retrieval_diagnostics": {
+      "embedding_latency_ms": 586.4581000059843,
+      "retrieval_latency_ms": 118.09689999790862,
+      "reranking_latency_ms": 853.3052000275347,
+      "total_latency_ms": 1558.019999996759,
+      "candidate_count": 10,
+      "final_chunk_count": 5,
+      "reranking_attempted": true,
+      "reranking_applied": true,
+      "input_tokens": 1890,
+      "output_tokens": 89,
+      "fallback_reason": null
+    },
+    "context_diagnostics": {
+      "input_chunk_count": 5,
+      "included_chunk_count": 5,
+      "duplicate_chunk_count": 0,
+      "omitted_chunk_count": 0,
+      "context_characters": 5587,
+      "character_budget": 16000
+    }
+  }
+}

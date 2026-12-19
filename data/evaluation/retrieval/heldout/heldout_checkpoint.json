@@ -1,0 +1,981 @@
+{
+  "fingerprint": "27c73b72af6332106b0dfc163833dc43a6207cf76212622b5a73d2a01dbe0def",
+  "results": {
+    "dense_baseline:q04": {
+      "experiment": "dense_baseline",
+      "method": "dense",
+      "question_id": "q04",
+      "question": "What is online grooming?",
+      "candidate_count": 5,
+      "candidate_recall": 1.0,
+      "candidate_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:12",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:14",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:17",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:16"
+      ],
+      "final_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:12",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:14",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:17",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:16"
+      ],
+      "ranking_details": [],
+      "api_latency_ms": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "precision": 0.8,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    },
+    "dense_baseline:q07": {
+      "experiment": "dense_baseline",
+      "method": "dense",
+      "question_id": "q07",
+      "question": "What weaknesses were highlighted in the digital wallet exploitation case?",
+      "candidate_count": 5,
+      "candidate_recall": 0.6666666666666666,
+      "candidate_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:71",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:64",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:82"
+      ],
+      "final_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:71",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:64",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:82"
+      ],
+      "ranking_details": [],
+      "api_latency_ms": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "precision": 0.4,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.7002755876478819,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    },
+    "dense_baseline:q08": {
+      "experiment": "dense_baseline",
+      "method": "dense",
+      "question_id": "q08",
+      "question": "What happened in the cashback manipulation case?",
+      "candidate_count": 5,
+      "candidate_recall": 0.5,
+      "candidate_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:74",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:78",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:69"
+      ],
+      "final_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:74",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:78",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:69"
+      ],
+      "ranking_details": [],
+      "api_latency_ms": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "precision": 0.2,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "ndcg": 0.8262346571285599,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    },
+    "dense_baseline:q11": {
+      "experiment": "dense_baseline",
+      "method": "dense",
+      "question_id": "q11",
+      "question": "How is artificial intelligence changing cyber threats?",
+      "candidate_count": 5,
+      "candidate_recall": 0.26666666666666666,
+      "candidate_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:39",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:30",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:23",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:117",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:35"
+      ],
+      "final_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:39",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:30",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:23",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:117",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:35"
+      ],
+      "ranking_details": [],
+      "api_latency_ms": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "precision": 0.8,
+      "recall": 0.26666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.6886348353703349,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    },
+    "dense_baseline:q12": {
+      "experiment": "dense_baseline",
+      "method": "dense",
+      "question_id": "q12",
+      "question": "What is business email compromise?",
+      "candidate_count": 5,
+      "candidate_recall": 0.5,
+      "candidate_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:37",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:21",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:20",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:115",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22"
+      ],
+      "final_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:37",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:21",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:20",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:115",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22"
+      ],
+      "ranking_details": [],
+      "api_latency_ms": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "precision": 0.6,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "ndcg": 0.7714582001381546,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    },
+    "dense_baseline:q15": {
+      "experiment": "dense_baseline",
+      "method": "dense",
+      "question_id": "q15",
+      "question": "How was cross-site scripting involved in the webshell breach?",
+      "candidate_count": 5,
+      "candidate_recall": 0.3333333333333333,
+      "candidate_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:76",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:38",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:44"
+      ],
+      "final_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:76",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:38",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:44"
+      ],
+      "ranking_details": [],
+      "api_latency_ms": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "precision": 0.2,
+      "recall": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 0.7262287617954056,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    },
+    "dense_baseline:q16": {
+      "experiment": "dense_baseline",
+      "method": "dense",
+      "question_id": "q16",
+      "question": "What security risks are associated with vulnerable APIs?",
+      "candidate_count": 5,
+      "candidate_recall": 0.36363636363636365,
+      "candidate_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:156",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:154",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:73",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:134"
+      ],
+      "final_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:156",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:154",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:73",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:134"
+      ],
+      "ranking_details": [],
+      "api_latency_ms": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "precision": 0.8,
+      "recall": 0.36363636363636365,
+      "mrr": 1.0,
+      "ndcg": 0.6287585127695022,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    },
+    "dense_baseline:q20": {
+      "experiment": "dense_baseline",
+      "method": "dense",
+      "question_id": "q20",
+      "question": "A financial institution notices repeated low-value unauthorized transactions. Which case study describes a similar threat?",
+      "candidate_count": 5,
+      "candidate_recall": 0.5,
+      "candidate_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:78",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:67",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:74"
+      ],
+      "final_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:78",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:67",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:74"
+      ],
+      "ranking_details": [],
+      "api_latency_ms": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "precision": 0.2,
+      "recall": 0.5,
+      "mrr": 0.25,
+      "ndcg": 0.35583989829307827,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    },
+    "dense_10_llm:q04": {
+      "experiment": "dense_10_llm",
+      "method": "dense",
+      "question_id": "q04",
+      "question": "What is online grooming?",
+      "candidate_count": 10,
+      "candidate_recall": 1.0,
+      "candidate_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:12",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:14",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:17",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:16",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:8",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:15",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:4",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:11",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18"
+      ],
+      "final_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:12",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:14",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:4",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:17"
+      ],
+      "ranking_details": [
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:12",
+          "original_rank": 1,
+          "reranked_position": 1
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13",
+          "original_rank": 2,
+          "reranked_position": 2
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:14",
+          "original_rank": 3,
+          "reranked_position": 3
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:4",
+          "original_rank": 8,
+          "reranked_position": 4
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:17",
+          "original_rank": 4,
+          "reranked_position": 5
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:16",
+          "original_rank": 5,
+          "reranked_position": 6
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:8",
+          "original_rank": 6,
+          "reranked_position": 7
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:15",
+          "original_rank": 7,
+          "reranked_position": 8
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18",
+          "original_rank": 10,
+          "reranked_position": 9
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:11",
+          "original_rank": 9,
+          "reranked_position": 10
+        }
+      ],
+      "api_latency_ms": 1559.0087000018684,
+      "input_tokens": 3215,
+      "output_tokens": 111,
+      "estimated_cost_usd": 0.00058651,
+      "precision": 0.8,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9903929125301808,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    },
+    "dense_10_llm:q07": {
+      "experiment": "dense_10_llm",
+      "method": "dense",
+      "question_id": "q07",
+      "question": "What weaknesses were highlighted in the digital wallet exploitation case?",
+      "candidate_count": 10,
+      "candidate_recall": 0.6666666666666666,
+      "candidate_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:71",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:64",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:82",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:83",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:57",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:74",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47"
+      ],
+      "final_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:57",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:71",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:74"
+      ],
+      "ranking_details": [
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72",
+          "original_rank": 2,
+          "reranked_position": 1
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:57",
+          "original_rank": 7,
+          "reranked_position": 2
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:71",
+          "original_rank": 1,
+          "reranked_position": 3
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+          "original_rank": 3,
+          "reranked_position": 4
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:74",
+          "original_rank": 8,
+          "reranked_position": 5
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:64",
+          "original_rank": 4,
+          "reranked_position": 6
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:82",
+          "original_rank": 5,
+          "reranked_position": 7
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46",
+          "original_rank": 9,
+          "reranked_position": 8
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47",
+          "original_rank": 10,
+          "reranked_position": 9
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:83",
+          "original_rank": 6,
+          "reranked_position": 10
+        }
+      ],
+      "api_latency_ms": 867.0527000067523,
+      "input_tokens": 2056,
+      "output_tokens": 161,
+      "estimated_cost_usd": 0.00040748000000000005,
+      "precision": 0.4,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.8472668887613066,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    },
+    "dense_10_llm:q08": {
+      "experiment": "dense_10_llm",
+      "method": "dense",
+      "question_id": "q08",
+      "question": "What happened in the cashback manipulation case?",
+      "candidate_count": 10,
+      "candidate_recall": 0.5,
+      "candidate_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:74",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:78",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:69",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:82",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:71",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:44",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:25",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:37"
+      ],
+      "final_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:74",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:78",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:69"
+      ],
+      "ranking_details": [
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:74",
+          "original_rank": 1,
+          "reranked_position": 1
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+          "original_rank": 2,
+          "reranked_position": 2
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72",
+          "original_rank": 3,
+          "reranked_position": 3
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:78",
+          "original_rank": 4,
+          "reranked_position": 4
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:69",
+          "original_rank": 5,
+          "reranked_position": 5
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:82",
+          "original_rank": 6,
+          "reranked_position": 6
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:71",
+          "original_rank": 7,
+          "reranked_position": 7
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:44",
+          "original_rank": 8,
+          "reranked_position": 8
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:25",
+          "original_rank": 9,
+          "reranked_position": 9
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:37",
+          "original_rank": 10,
+          "reranked_position": 10
+        }
+      ],
+      "api_latency_ms": 816.6256999975303,
+      "input_tokens": 2414,
+      "output_tokens": 105,
+      "estimated_cost_usd": 0.00044818,
+      "precision": 0.2,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "ndcg": 0.8262346571285599,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    },
+    "dense_10_llm:q11": {
+      "experiment": "dense_10_llm",
+      "method": "dense",
+      "question_id": "q11",
+      "question": "How is artificial intelligence changing cyber threats?",
+      "candidate_count": 10,
+      "candidate_recall": 0.5333333333333333,
+      "candidate_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:39",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:30",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:23",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:117",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:35",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:120",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:128",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:123",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:37",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:130"
+      ],
+      "final_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:39",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:23",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:117",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:35",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:120"
+      ],
+      "ranking_details": [
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:39",
+          "original_rank": 1,
+          "reranked_position": 1
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:23",
+          "original_rank": 3,
+          "reranked_position": 2
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:117",
+          "original_rank": 4,
+          "reranked_position": 3
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:35",
+          "original_rank": 5,
+          "reranked_position": 4
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:120",
+          "original_rank": 6,
+          "reranked_position": 5
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:128",
+          "original_rank": 7,
+          "reranked_position": 6
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:123",
+          "original_rank": 8,
+          "reranked_position": 7
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:37",
+          "original_rank": 9,
+          "reranked_position": 8
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:30",
+          "original_rank": 2,
+          "reranked_position": 9
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:130",
+          "original_rank": 10,
+          "reranked_position": 10
+        }
+      ],
+      "api_latency_ms": 18247.17810000584,
+      "input_tokens": 2497,
+      "output_tokens": 121,
+      "estimated_cost_usd": 0.00046805,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg": 0.8869465982421281,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    },
+    "dense_10_llm:q12": {
+      "experiment": "dense_10_llm",
+      "method": "dense",
+      "question_id": "q12",
+      "question": "What is business email compromise?",
+      "candidate_count": 10,
+      "candidate_recall": 0.5,
+      "candidate_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:37",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:21",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:20",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:115",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:25",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:23",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:24",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:39",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:40"
+      ],
+      "final_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:37",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:115",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:21",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:20",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22"
+      ],
+      "ranking_details": [
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:37",
+          "original_rank": 1,
+          "reranked_position": 1
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:115",
+          "original_rank": 4,
+          "reranked_position": 2
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:21",
+          "original_rank": 2,
+          "reranked_position": 3
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:20",
+          "original_rank": 3,
+          "reranked_position": 4
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22",
+          "original_rank": 5,
+          "reranked_position": 5
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:25",
+          "original_rank": 6,
+          "reranked_position": 6
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:23",
+          "original_rank": 7,
+          "reranked_position": 7
+        },
+        {
+          "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:24",
+          "original_rank": 8,
+          "reranked_position": 8
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:39",
+          "original_rank": 9,
+          "reranked_position": 9
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:40",
+          "original_rank": 10,
+          "reranked_position": 10
+        }
+      ],
+      "api_latency_ms": 23329.18209998752,
+      "input_tokens": 3056,
+      "output_tokens": 150,
+      "estimated_cost_usd": 0.0005735200000000001,
+      "precision": 0.6,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "ndcg": 0.811925988329848,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    },
+    "dense_10_llm:q15": {
+      "experiment": "dense_10_llm",
+      "method": "dense",
+      "question_id": "q15",
+      "question": "How was cross-site scripting involved in the webshell breach?",
+      "candidate_count": 10,
+      "candidate_recall": 0.6666666666666666,
+      "candidate_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:76",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:38",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:44",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:54",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:69",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:41",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:122"
+      ],
+      "final_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:76",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:54",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:38"
+      ],
+      "ranking_details": [
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:76",
+          "original_rank": 1,
+          "reranked_position": 1
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:54",
+          "original_rank": 7,
+          "reranked_position": 2
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46",
+          "original_rank": 4,
+          "reranked_position": 3
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47",
+          "original_rank": 6,
+          "reranked_position": 4
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:38",
+          "original_rank": 2,
+          "reranked_position": 5
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+          "original_rank": 3,
+          "reranked_position": 6
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:44",
+          "original_rank": 5,
+          "reranked_position": 7
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:69",
+          "original_rank": 8,
+          "reranked_position": 8
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:41",
+          "original_rank": 9,
+          "reranked_position": 9
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:122",
+          "original_rank": 10,
+          "reranked_position": 10
+        }
+      ],
+      "api_latency_ms": 16916.031600005226,
+      "input_tokens": 2158,
+      "output_tokens": 137,
+      "estimated_cost_usd": 0.00041618000000000004,
+      "precision": 0.4,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "ndcg": 0.878961873034099,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    },
+    "dense_10_llm:q16": {
+      "experiment": "dense_10_llm",
+      "method": "dense",
+      "question_id": "q16",
+      "question": "What security risks are associated with vulnerable APIs?",
+      "candidate_count": 10,
+      "candidate_recall": 0.45454545454545453,
+      "candidate_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:156",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:154",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:73",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:134",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:127",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:126",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:109",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:106"
+      ],
+      "final_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:154",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:156",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:73"
+      ],
+      "ranking_details": [
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47",
+          "original_rank": 1,
+          "reranked_position": 1
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:154",
+          "original_rank": 3,
+          "reranked_position": 2
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+          "original_rank": 8,
+          "reranked_position": 3
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:156",
+          "original_rank": 2,
+          "reranked_position": 4
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:73",
+          "original_rank": 4,
+          "reranked_position": 5
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:134",
+          "original_rank": 5,
+          "reranked_position": 6
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:127",
+          "original_rank": 6,
+          "reranked_position": 7
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:126",
+          "original_rank": 7,
+          "reranked_position": 8
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:109",
+          "original_rank": 9,
+          "reranked_position": 9
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:106",
+          "original_rank": 10,
+          "reranked_position": 10
+        }
+      ],
+      "api_latency_ms": 33363.61390000093,
+      "input_tokens": 4089,
+      "output_tokens": 337,
+      "estimated_cost_usd": 0.0008164499999999999,
+      "precision": 1.0,
+      "recall": 0.45454545454545453,
+      "mrr": 1.0,
+      "ndcg": 0.8151510484299679,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    },
+    "dense_10_llm:q20": {
+      "experiment": "dense_10_llm",
+      "method": "dense",
+      "question_id": "q20",
+      "question": "A financial institution notices repeated low-value unauthorized transactions. Which case study describes a similar threat?",
+      "candidate_count": 10,
+      "candidate_recall": 0.5,
+      "candidate_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:78",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:67",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:74",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:71",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:81",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:49",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:48",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:42"
+      ],
+      "final_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:67",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:48",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:74"
+      ],
+      "ranking_details": [
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:67",
+          "original_rank": 4,
+          "reranked_position": 1
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:48",
+          "original_rank": 9,
+          "reranked_position": 2
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72",
+          "original_rank": 2,
+          "reranked_position": 3
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+          "original_rank": 1,
+          "reranked_position": 4
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:74",
+          "original_rank": 5,
+          "reranked_position": 5
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:71",
+          "original_rank": 6,
+          "reranked_position": 6
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:78",
+          "original_rank": 3,
+          "reranked_position": 7
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:81",
+          "original_rank": 7,
+          "reranked_position": 8
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:49",
+          "original_rank": 8,
+          "reranked_position": 9
+        },
+        {
+          "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:42",
+          "original_rank": 10,
+          "reranked_position": 10
+        }
+      ],
+      "api_latency_ms": 19249.015800000052,
+      "input_tokens": 2445,
+      "output_tokens": 130,
+      "estimated_cost_usd": 0.00046245000000000005,
+      "precision": 0.2,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "ndcg": 0.8262346571285599,
+      "hit_rate": 1.0,
+      "direct_hit_rate": 1.0
+    }
+  }
+}

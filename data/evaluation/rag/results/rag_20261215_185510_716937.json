@@ -1,0 +1,95 @@
+{
+  "request_id": "bad44b2c-6349-4197-9173-cc3eaca15609",
+  "query": "What precautions should users take during online transactions?",
+  "status": "success",
+  "answer": "When making online transactions, users should:\n- Ensure the website address begins with HTTPS and shows a lock icon or green address bar, indicating the connection is encrypted and the site is secure [S1, S2].\n- Never share confidential information such as passwords, card numbers, CVV, expiry dates, PINs or OTPs on sites that are not secured with HTTPS [S1, S2].\n- Type the bank or merchant URL directly into the browser instead of clicking links from emails, messages or pop‑ups, which could lead to fake sites [S2].\n- Keep device software, browsers and antivirus programs up‑to‑date to protect against malware that could capture payment details [S1].\n- Use strong, unique passwords for banking and shopping accounts and change them regularly [S2].\n- Avoid performing transactions over public Wi‑Fi or on shared computers (e.g., cyber cafés) that may be compromised [S1].\n- Regularly review bank and credit‑card statements for any unrecognized transactions [S1].",
+  "sources": [
+    {
+      "citation_id": "S1",
+      "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:27",
+      "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+      "section_title": "How it works?",
+      "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+      "page_numbers": [
+        32,
+        33
+      ],
+      "retrieval_rank": 1
+    },
+    {
+      "citation_id": "S2",
+      "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:26",
+      "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+      "section_title": "How it works?",
+      "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+      "page_numbers": [
+        31,
+        32
+      ],
+      "retrieval_rank": 2
+    }
+  ],
+  "generation": {
+    "request_id": "bad44b2c-6349-4197-9173-cc3eaca15609",
+    "status": "success",
+    "answer": "When making online transactions, users should:\n- Ensure the website address begins with HTTPS and shows a lock icon or green address bar, indicating the connection is encrypted and the site is secure [S1, S2].\n- Never share confidential information such as passwords, card numbers, CVV, expiry dates, PINs or OTPs on sites that are not secured with HTTPS [S1, S2].\n- Type the bank or merchant URL directly into the browser instead of clicking links from emails, messages or pop‑ups, which could lead to fake sites [S2].\n- Keep device software, browsers and antivirus programs up‑to‑date to protect against malware that could capture payment details [S1].\n- Use strong, unique passwords for banking and shopping accounts and change them regularly [S2].\n- Avoid performing transactions over public Wi‑Fi or on shared computers (e.g., cyber cafés) that may be compromised [S1].\n- Regularly review bank and credit‑card statements for any unrecognized transactions [S1].",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "cited_ids": [
+      "S1",
+      "S2"
+    ],
+    "error_code": null,
+    "diagnostics": {
+      "attempts": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "success",
+          "latency_ms": 1590.822,
+          "error_code": null,
+          "usage": {
+            "input_tokens": 2772,
+            "output_tokens": 310,
+            "total_tokens": 3082
+          }
+        }
+      ],
+      "fallback_used": false,
+      "fallback_level": 0,
+      "total_latency_ms": 1591.074,
+      "prompt_version": "generation-v2"
+    }
+  },
+  "diagnostics": {
+    "retrieval_latency_ms": 3741.95,
+    "context_latency_ms": 0.629,
+    "generation_latency_ms": 1591.138,
+    "total_latency_ms": 5333.807,
+    "retrieved_chunk_count": 5,
+    "context_passage_count": 5,
+    "cited_source_count": 2,
+    "retrieval_strategy": "dense_reranked",
+    "retrieval_diagnostics": {
+      "embedding_latency_ms": 686.1676999833435,
+      "retrieval_latency_ms": 68.20830001379363,
+      "reranking_latency_ms": 2987.335699988762,
+      "total_latency_ms": 3741.8487000104506,
+      "candidate_count": 10,
+      "final_chunk_count": 5,
+      "reranking_attempted": true,
+      "reranking_applied": true,
+      "input_tokens": 7839,
+      "output_tokens": 287,
+      "fallback_reason": null
+    },
+    "context_diagnostics": {
+      "input_chunk_count": 5,
+      "included_chunk_count": 5,
+      "duplicate_chunk_count": 0,
+      "omitted_chunk_count": 0,
+      "context_characters": 9534,
+      "character_budget": 16000
+    }
+  }
+}

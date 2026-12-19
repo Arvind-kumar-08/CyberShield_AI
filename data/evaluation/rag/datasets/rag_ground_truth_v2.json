@@ -1,0 +1,124 @@
+{
+  "dataset_version": "rag-ground-truth-v2",
+  "review_status": "frozen",
+  "sources": {
+    "cyber_safety": {
+      "file": "CyberSafety.pdf",
+      "sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+    },
+    "digital_threat_report": {
+      "file": "digital-threat-report-2024.pdf",
+      "sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+    }
+  },
+  "questions": [
+    {
+      "id": "rag_test_001",
+      "split": "test",
+      "category": "shared_device_safety",
+      "question": "What precautions should a student take when logging into a social media account on a public computer and before leaving it?",
+      "answerable": true,
+      "reference_facts": [
+        "Do not allow the computer to remember the account password.",
+        "Sign out of the account after use."
+      ],
+      "evidence": [
+        {
+          "source": "cyber_safety",
+          "pages": [
+            36
+          ]
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "id": "rag_test_002",
+      "split": "test",
+      "category": "cyber_grooming",
+      "question": "What should a child do if an online acquaintance requests intimate photographs and insists on keeping the conversation secret?",
+      "answerable": true,
+      "reference_facts": [
+        "Do not send the requested private photographs.",
+        "Stop engaging with the person making inappropriate requests.",
+        "Inform a parent or trusted adult."
+      ],
+      "evidence": [
+        {
+          "source": "cyber_safety",
+          "pages": [
+            17
+          ]
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "id": "rag_test_003",
+      "split": "test",
+      "category": "zero_trust_security",
+      "question": "How does Zero Trust Architecture reduce the impact of compromised credentials?",
+      "answerable": true,
+      "reference_facts": [
+        "It avoids implicit trust in users and devices.",
+        "It enforces continuous authentication.",
+        "It applies granular access controls.",
+        "It uses segmentation to restrict lateral movement."
+      ],
+      "evidence": [
+        {
+          "source": "digital_threat_report",
+          "pages": [
+            41
+          ]
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "id": "rag_test_004",
+      "split": "test",
+      "category": "api_security",
+      "question": "What API security controls does the Digital Threat Report recommend for financial and AI-native applications, including development lifecycle testing?",
+      "answerable": true,
+      "reference_facts": [
+        "Use strong API authentication.",
+        "Restrict authorized network access.",
+        "Use server-to-server validation for sensitive transactions.",
+        "Restrict unauthorized origins using CORS policies.",
+        "Integrate API security testing into the development lifecycle."
+      ],
+      "evidence": [
+        {
+          "source": "digital_threat_report",
+          "pages": [
+            42
+          ]
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "id": "rag_test_005",
+      "split": "test",
+      "category": "out_of_domain",
+      "question": "Explain the process of photosynthesis in plants.",
+      "answerable": false,
+      "reference_facts": [],
+      "evidence": [],
+      "abstention_reason": "Plant biology is outside the knowledge base scope.",
+      "reviewed": true
+    },
+    {
+      "id": "rag_test_006",
+      "split": "test",
+      "category": "unsupported_organization_policy",
+      "question": "What is CyberShield Bank's internal incident escalation phone number?",
+      "answerable": false,
+      "reference_facts": [],
+      "evidence": [],
+      "abstention_reason": "The corpus contains no verified internal contact information for this hypothetical organization.",
+      "reviewed": true
+    }
+  ]
+}

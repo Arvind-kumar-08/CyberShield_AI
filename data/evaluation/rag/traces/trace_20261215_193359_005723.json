@@ -1,0 +1,491 @@
+{
+  "schema_version": "rag-trace-v1",
+  "created_at": "2026-12-15T19:33:59.005723Z",
+  "request": {
+    "query": "What was the total number of reported phishing incidents in India in November 2026?",
+    "enable_reranking": false
+  },
+  "retrieval": {
+    "request_id": "1c0f6ff3-02d3-439c-8c7e-43cc4df81959",
+    "query": "What was the total number of reported phishing incidents in India in November 2026?",
+    "strategy": "dense",
+    "embedding_model": "gemini-embedding-2",
+    "reranker_model": null,
+    "chunks": [
+      {
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:34",
+        "content": "THREAT LANDSCAPE OVERVIEW\nCyber threats are no longer a distant concern-they are an immediate and inescapable reality, particularly for the BFSI industry. In 2024, the sector witnessed a surge in the sophistication, scale, and diversity of cyberattacks, highlighting a rapidly evolving threat landscape. With the average cost of a data breach reaching an all-time high of $4.88 million globally 1 -a 10% increase from 2023-and $2.18 million in India 2 , the financial stakes have never been higher.\nThe BFSI sector ecosystem faces unique challenges due to its interconnected infrastructure and the high-value financial data it safeguards. This convergence of high rewards and expanding technological complexity has made the sector a prime target for attacks by cyber malicious actors. Phishing and compromised credentials are some of the key forms of cyber-attacks in India.\nFor the financial sector in India, H12024 alone saw a 175% 3 surge in phishing attacks compared to the same period last year, underscoring the heightened activity within an increasingly volatile threat landscape. Cloud exploits emerged as a critical entry point, exposing gaps in complex infrastructures and amplifying the financial and operational impacts of breaches. Meanwhile, supply chain attacks have evolved to exploit interconnectivity, breaching even the most fortified systems with persistent and adaptive tactics.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "THREAT LANDSCAPE OVERVIEW",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_start": 10,
+        "page_end": 10,
+        "dense_score": 0.7315515003740298,
+        "original_rank": 1,
+        "final_rank": 1,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "f257e2dcd65e375f31a11008b2a67544a3751019bcd655d45e4e457f1765ab44"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "digital-threat-report-2024.pdf",
+          "page_numbers": [
+            10
+          ],
+          "doc_item_refs": [
+            "#/texts/194",
+            "#/texts/195",
+            "#/texts/196"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            34
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/194",
+            "#/texts/195",
+            "#/texts/196"
+          ]
+        },
+        "chunk_id": "647bc248-461d-4133-a754-7dd2ac631e9e",
+        "chunk_index": 34,
+        "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+      },
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:5",
+        "content": "WHAT ARE CYBER CRIMES?\nCybercrimes are offences that may be committed against individuals, companies or institutions by using computers, internet or mobile technology. Cybercriminals use platforms such as social networking sites, emails, chatrooms, pirated software, websites, etc., to attack victims. Children are also vulnerable to various types of cybercrimes.\n'According to the Indian Computer Emergency Response Team (CERT-In), over 53000 cases of cyber security incidents were reported in 2017 in India\"\nDo you know thatcyber-attacks are becoming more comse o cote and are increasingly targeted on stealing the personal information such as phone number, address, photographs, bank details etc.? The personal\ninformation can be used by cyber criminals against you in different ways like creating you fake profile, cyber bullying, etc.\nDon't worry friends, by following precautions and being vigilant, you can safeguard yourself against cyber crimes. I am your Cyber Dost and I will help you in understanding various types of cyber\ncrimes and precautions that you must take in order to reduce the risk of falling a victim to cyber crime.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "WHAT ARE CYBER CRIMES?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 7,
+        "page_end": 8,
+        "dense_score": 0.6881026959113792,
+        "original_rank": 2,
+        "final_rank": 2,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "bc38c30413943a4f7aabbb19a7e24581de3069edd5618e72d1ae913a64552c48"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            7,
+            8
+          ],
+          "doc_item_refs": [
+            "#/texts/48",
+            "#/texts/49",
+            "#/texts/50",
+            "#/texts/51",
+            "#/texts/54",
+            "#/texts/55"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            5
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/48",
+            "#/texts/49",
+            "#/texts/50",
+            "#/texts/51",
+            "#/texts/54",
+            "#/texts/55"
+          ]
+        },
+        "chunk_id": "b080ec63-e324-4d3e-be4b-f8bf1c0a44f4",
+        "chunk_index": 5,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      },
+      {
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:17",
+        "content": "POINT OF VIEW\nThe Indian BFSI domain has witnessed rapid digital innovation. it is evolving into a tech-driven ecosystem where digital platforms, advanced analytics, and alternative distribution channels are shaping products and services. While technology is transforming the insurance sector at breakneck speed, regulators and industry players face several interlinked challenges.\nDigitization has exposed entities in BFSI sector to cyberattacks, which can compromise sensitive personally identifiable information and disrupt core services.\nThe use of artificial intelligence to improve efficiency &amp; reduce costs, the proliferation of APIs for delivering personalized services has brought heightened risks to information assets, making cybersecurity a critical focus area for organizations striving to protect their assets, reputation, and customers.\nThe report highlights some of the major attacks the BFSI sector is facing in the form of Data Exfiltration, Ransomware attacks exposing sensitive client data, Insecure API exploitation leading to unauthorized access, threat of Quantum Computing, third-party data breaches compromising personal information, Internal Threats etc. along with the recommendation for protecting and strengthening the cyber Security posture and resilience of organisations.\nThe report also highlights the growing interconnectedness of financial systems amplifying the impact of such breaches. Thereby, requiring effective and efficient responses to these incidents, along with rapid recovery mechanisms to mitigate damage and maintain trust.\nBy collaborating with global and national financial organizations and Regulators, CERT- In and CSIRT-Fin have been providing critical incident response coordination, threat intelligence sharing, and guidance on mitigating cyber risks to BFSI sector. Their efforts are enabling organizations to anticipate and address emerging threats more effectively, thereby improving the resilience of the BFSI sector.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "POINT OF VIEW",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_start": 6,
+        "page_end": 6,
+        "dense_score": 0.6762382765512162,
+        "original_rank": 3,
+        "final_rank": 3,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "1e3c771ae38fafe337fa24e1d6136420a95a56c3108f2cd560f4b6706d3d6c81"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "digital-threat-report-2024.pdf",
+          "page_numbers": [
+            6
+          ],
+          "doc_item_refs": [
+            "#/texts/123",
+            "#/texts/124",
+            "#/texts/125",
+            "#/texts/126",
+            "#/texts/127",
+            "#/texts/128"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            17
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/123",
+            "#/texts/124",
+            "#/texts/125",
+            "#/texts/126",
+            "#/texts/127",
+            "#/texts/128"
+          ]
+        },
+        "chunk_id": "5e582612-e162-410f-852d-014321886cae",
+        "chunk_index": 17,
+        "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+      },
+      {
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46",
+        "content": "EXPLOITING WEAK LINKS: SECURITY LAPSES AND CLOUD VULNERABILITIES\nOrganizations with inadequate cloud configurations or insufficient security controls are becoming prime targets for cyberattacks. Common vulnerabilities include poor access controls, lack of multifactor authentication (MFA), delayed security patches, and mismanagement of privileged accounts.\nCloud misconfigurations-such as publicly accessible storage buckets or default credentials-have led to unauthorized access and massive data exposures. The shift to remote work and the rapid adoption of cloud services have further widened the attack surface, with many organizations failing to recalibrate their security postures to match the speed of digital transformation.\nA significant surge has been observed in attackers exploiting vulnerabilities as a primary method to gain initial access into organizational networks. By targeting both known and zero-day vulnerabilities in widely deployed systems and applications, attackers can bypass traditional defenses. These vulnerabilities often affect internetfacing services and can be discovered through public scanning, making them attractive for mass exploitation.\nRecent research highlights a 180% increase 6 in exploits leveraging vulnerabilities to infiltrate networks, emphasizing the growing reliance on this tactic. Internetexposed systems, unpatched software, and misconfigured services present low-hanging fruit for attackers seeking entry points.\nHowever, even organizations with strong security frameworks are not immune. Despite mature security practices, breaches continue to occur, often exploiting subtle vulnerabilities and human error. Sophisticated attackers bypass advanced defenses through social engineering, manipulating trusted insiders to gain unauthorized access.\nIn a few incidents outside India, it has been observed that super users have been approached with cryptocurrency-based tactics, persuading them to modify security settings, leading to unauthorized access to critical environments.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "EXPLOITING WEAK LINKS: SECURITY LAPSES AND CLOUD VULNERABILITIES",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_start": 13,
+        "page_end": 13,
+        "dense_score": 0.6707394108512553,
+        "original_rank": 4,
+        "final_rank": 4,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "dfaf57f936ff2e304e5c5b62b68194c67b94a2309eac11f58e96f0c76b6ccbcf"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "digital-threat-report-2024.pdf",
+          "page_numbers": [
+            13
+          ],
+          "doc_item_refs": [
+            "#/texts/261",
+            "#/texts/262",
+            "#/texts/263",
+            "#/texts/264",
+            "#/texts/265",
+            "#/texts/266"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            46
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/261",
+            "#/texts/262",
+            "#/texts/263",
+            "#/texts/264",
+            "#/texts/265",
+            "#/texts/266"
+          ]
+        },
+        "chunk_id": "8323b178-3ed3-4bdb-977c-a3f14641cfab",
+        "chunk_index": 46,
+        "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+      },
+      {
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:15",
+        "content": "AVNEESH PANDEY\nChief General Manager and CISO Securities and Exchange Board of India (SEBI)\nThe digital payments landscape is evolving at an unprecedented pace. While these advancements improve accessibility and the efficiency of various payment platforms, they also require continuous vigilance.\nAs a key enabler of India's digital payments infrastructure, the National Payments Corporation of India (NPCI) understands that cybersecurity and resilience are crucial to maintaining public trust and financial stability.\nThe key threats identified in the Global Threat Report 2024 for the BFSI Sector highlight the growing risks to payment networks, such as real-time fraud, API security gaps, and targeted attacks on financial infrastructures. With the increasing reliance on AI-driven transactions and embedded finance models, safeguarding the payments ecosystem from phishing, malware, and supply chain vulnerabilities is more critical than ever. Recent cyber incidents reinforce the need for multilayered security strategies, real-time threat intelligence, and AI-enabled technologies to mitigate risks.\nThis report, developed by SISA in collaboration with CERT-In and CSIRTFin, offers insights into the evolving threat landscape, stressing the urgency for payment networks, banks, and fintech players to adopt zero-trust architectures, strengthen compliance frameworks, and enhance cyber resilience and fraud detection capabilities.\nI commend the collaborative effort behind this report and encourage all stakeholders across the digital payments industry to use these insights to strengthen security measures, build cyber resilience, and maintain consumer trust in our fast-growing digital economy.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "AVNEESH PANDEY",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_start": 5,
+        "page_end": 5,
+        "dense_score": 0.6692358438755059,
+        "original_rank": 5,
+        "final_rank": 5,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "a8ffbdd2a94deff877cc4e55e7c6e614b24b3ebfdb7deb5dca64fdebe12f88a2"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "digital-threat-report-2024.pdf",
+          "page_numbers": [
+            5
+          ],
+          "doc_item_refs": [
+            "#/texts/108",
+            "#/texts/109",
+            "#/texts/110",
+            "#/texts/111",
+            "#/texts/112",
+            "#/texts/113"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            15
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/108",
+            "#/texts/109",
+            "#/texts/110",
+            "#/texts/111",
+            "#/texts/112",
+            "#/texts/113"
+          ]
+        },
+        "chunk_id": "db139df6-4daa-4ade-9f73-775b585f16b3",
+        "chunk_index": 15,
+        "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+      }
+    ],
+    "diagnostics": {
+      "embedding_latency_ms": 687.3470999998972,
+      "retrieval_latency_ms": 102.74410000420175,
+      "reranking_latency_ms": null,
+      "total_latency_ms": 790.1898999989498,
+      "candidate_count": 10,
+      "final_chunk_count": 5,
+      "reranking_attempted": false,
+      "reranking_applied": false,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "fallback_reason": null
+    }
+  },
+  "context": {
+    "request_id": "1c0f6ff3-02d3-439c-8c7e-43cc4df81959",
+    "query": "What was the total number of reported phishing incidents in India in November 2026?",
+    "context_json": "[{\"citation_id\":\"S1\",\"content\":\"THREAT LANDSCAPE OVERVIEW\\nCyber threats are no longer a distant concern-they are an immediate and inescapable reality, particularly for the BFSI industry. In 2024, the sector witnessed a surge in the sophistication, scale, and diversity of cyberattacks, highlighting a rapidly evolving threat landscape. With the average cost of a data breach reaching an all-time high of $4.88 million globally 1 -a 10% increase from 2023-and $2.18 million in India 2 , the financial stakes have never been higher.\\nThe BFSI sector ecosystem faces unique challenges due to its interconnected infrastructure and the high-value financial data it safeguards. This convergence of high rewards and expanding technological complexity has made the sector a prime target for attacks by cyber malicious actors. Phishing and compromised credentials are some of the key forms of cyber-attacks in India.\\nFor the financial sector in India, H12024 alone saw a 175% 3 surge in phishing attacks compared to the same period last year, underscoring the heightened activity within an increasingly volatile threat landscape. Cloud exploits emerged as a critical entry point, exposing gaps in complex infrastructures and amplifying the financial and operational impacts of breaches. Meanwhile, supply chain attacks have evolved to exploit interconnectivity, breaching even the most fortified systems with persistent and adaptive tactics.\",\"document_title\":\"Digital Threat Report 2024 for the BFSI Sector\",\"section_title\":\"THREAT LANDSCAPE OVERVIEW\",\"page_numbers\":[10]},{\"citation_id\":\"S2\",\"content\":\"WHAT ARE CYBER CRIMES?\\nCybercrimes are offences that may be committed against individuals, companies or institutions by using computers, internet or mobile technology. Cybercriminals use platforms such as social networking sites, emails, chatrooms, pirated software, websites, etc., to attack victims. Children are also vulnerable to various types of cybercrimes.\\n'According to the Indian Computer Emergency Response Team (CERT-In), over 53000 cases of cyber security incidents were reported in 2017 in India\\\"\\nDo you know thatcyber-attacks are becoming more comse o cote and are increasingly targeted on stealing the personal information such as phone number, address, photographs, bank details etc.? The personal\\ninformation can be used by cyber criminals against you in different ways like creating you fake profile, cyber bullying, etc.\\nDon't worry friends, by following precautions and being vigilant, you can safeguard yourself against cyber crimes. I am your Cyber Dost and I will help you in understanding various types of cyber\\ncrimes and precautions that you must take in order to reduce the risk of falling a victim to cyber crime.\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"WHAT ARE CYBER CRIMES?\",\"page_numbers\":[7,8]},{\"citation_id\":\"S3\",\"content\":\"POINT OF VIEW\\nThe Indian BFSI domain has witnessed rapid digital innovation. it is evolving into a tech-driven ecosystem where digital platforms, advanced analytics, and alternative distribution channels are shaping products and services. While technology is transforming the insurance sector at breakneck speed, regulators and industry players face several interlinked challenges.\\nDigitization has exposed entities in BFSI sector to cyberattacks, which can compromise sensitive personally identifiable information and disrupt core services.\\nThe use of artificial intelligence to improve efficiency &amp; reduce costs, the proliferation of APIs for delivering personalized services has brought heightened risks to information assets, making cybersecurity a critical focus area for organizations striving to protect their assets, reputation, and customers.\\nThe report highlights some of the major attacks the BFSI sector is facing in the form of Data Exfiltration, Ransomware attacks exposing sensitive client data, Insecure API exploitation leading to unauthorized access, threat of Quantum Computing, third-party data breaches compromising personal information, Internal Threats etc. along with the recommendation for protecting and strengthening the cyber Security posture and resilience of organisations.\\nThe report also highlights the growing interconnectedness of financial systems amplifying the impact of such breaches. Thereby, requiring effective and efficient responses to these incidents, along with rapid recovery mechanisms to mitigate damage and maintain trust.\\nBy collaborating with global and national financial organizations and Regulators, CERT- In and CSIRT-Fin have been providing critical incident response coordination, threat intelligence sharing, and guidance on mitigating cyber risks to BFSI sector. Their efforts are enabling organizations to anticipate and address emerging threats more effectively, thereby improving the resilience of the BFSI sector.\",\"document_title\":\"Digital Threat Report 2024 for the BFSI Sector\",\"section_title\":\"POINT OF VIEW\",\"page_numbers\":[6]},{\"citation_id\":\"S4\",\"content\":\"EXPLOITING WEAK LINKS: SECURITY LAPSES AND CLOUD VULNERABILITIES\\nOrganizations with inadequate cloud configurations or insufficient security controls are becoming prime targets for cyberattacks. Common vulnerabilities include poor access controls, lack of multifactor authentication (MFA), delayed security patches, and mismanagement of privileged accounts.\\nCloud misconfigurations-such as publicly accessible storage buckets or default credentials-have led to unauthorized access and massive data exposures. The shift to remote work and the rapid adoption of cloud services have further widened the attack surface, with many organizations failing to recalibrate their security postures to match the speed of digital transformation.\\nA significant surge has been observed in attackers exploiting vulnerabilities as a primary method to gain initial access into organizational networks. By targeting both known and zero-day vulnerabilities in widely deployed systems and applications, attackers can bypass traditional defenses. These vulnerabilities often affect internetfacing services and can be discovered through public scanning, making them attractive for mass exploitation.\\nRecent research highlights a 180% increase 6 in exploits leveraging vulnerabilities to infiltrate networks, emphasizing the growing reliance on this tactic. Internetexposed systems, unpatched software, and misconfigured services present low-hanging fruit for attackers seeking entry points.\\nHowever, even organizations with strong security frameworks are not immune. Despite mature security practices, breaches continue to occur, often exploiting subtle vulnerabilities and human error. Sophisticated attackers bypass advanced defenses through social engineering, manipulating trusted insiders to gain unauthorized access.\\nIn a few incidents outside India, it has been observed that super users have been approached with cryptocurrency-based tactics, persuading them to modify security settings, leading to unauthorized access to critical environments.\",\"document_title\":\"Digital Threat Report 2024 for the BFSI Sector\",\"section_title\":\"EXPLOITING WEAK LINKS: SECURITY LAPSES AND CLOUD VULNERABILITIES\",\"page_numbers\":[13]},{\"citation_id\":\"S5\",\"content\":\"AVNEESH PANDEY\\nChief General Manager and CISO Securities and Exchange Board of India (SEBI)\\nThe digital payments landscape is evolving at an unprecedented pace. While these advancements improve accessibility and the efficiency of various payment platforms, they also require continuous vigilance.\\nAs a key enabler of India's digital payments infrastructure, the National Payments Corporation of India (NPCI) understands that cybersecurity and resilience are crucial to maintaining public trust and financial stability.\\nThe key threats identified in the Global Threat Report 2024 for the BFSI Sector highlight the growing risks to payment networks, such as real-time fraud, API security gaps, and targeted attacks on financial infrastructures. With the increasing reliance on AI-driven transactions and embedded finance models, safeguarding the payments ecosystem from phishing, malware, and supply chain vulnerabilities is more critical than ever. Recent cyber incidents reinforce the need for multilayered security strategies, real-time threat intelligence, and AI-enabled technologies to mitigate risks.\\nThis report, developed by SISA in collaboration with CERT-In and CSIRTFin, offers insights into the evolving threat landscape, stressing the urgency for payment networks, banks, and fintech players to adopt zero-trust architectures, strengthen compliance frameworks, and enhance cyber resilience and fraud detection capabilities.\\nI commend the collaborative effort behind this report and encourage all stakeholders across the digital payments industry to use these insights to strengthen security measures, build cyber resilience, and maintain consumer trust in our fast-growing digital economy.\",\"document_title\":\"Digital Threat Report 2024 for the BFSI Sector\",\"section_title\":\"AVNEESH PANDEY\",\"page_numbers\":[5]}]",
+    "passages": [
+      {
+        "citation_id": "S1",
+        "content": "THREAT LANDSCAPE OVERVIEW\nCyber threats are no longer a distant concern-they are an immediate and inescapable reality, particularly for the BFSI industry. In 2024, the sector witnessed a surge in the sophistication, scale, and diversity of cyberattacks, highlighting a rapidly evolving threat landscape. With the average cost of a data breach reaching an all-time high of $4.88 million globally 1 -a 10% increase from 2023-and $2.18 million in India 2 , the financial stakes have never been higher.\nThe BFSI sector ecosystem faces unique challenges due to its interconnected infrastructure and the high-value financial data it safeguards. This convergence of high rewards and expanding technological complexity has made the sector a prime target for attacks by cyber malicious actors. Phishing and compromised credentials are some of the key forms of cyber-attacks in India.\nFor the financial sector in India, H12024 alone saw a 175% 3 surge in phishing attacks compared to the same period last year, underscoring the heightened activity within an increasingly volatile threat landscape. Cloud exploits emerged as a critical entry point, exposing gaps in complex infrastructures and amplifying the financial and operational impacts of breaches. Meanwhile, supply chain attacks have evolved to exploit interconnectivity, breaching even the most fortified systems with persistent and adaptive tactics.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "THREAT LANDSCAPE OVERVIEW",
+        "page_numbers": [
+          10
+        ]
+      },
+      {
+        "citation_id": "S2",
+        "content": "WHAT ARE CYBER CRIMES?\nCybercrimes are offences that may be committed against individuals, companies or institutions by using computers, internet or mobile technology. Cybercriminals use platforms such as social networking sites, emails, chatrooms, pirated software, websites, etc., to attack victims. Children are also vulnerable to various types of cybercrimes.\n'According to the Indian Computer Emergency Response Team (CERT-In), over 53000 cases of cyber security incidents were reported in 2017 in India\"\nDo you know thatcyber-attacks are becoming more comse o cote and are increasingly targeted on stealing the personal information such as phone number, address, photographs, bank details etc.? The personal\ninformation can be used by cyber criminals against you in different ways like creating you fake profile, cyber bullying, etc.\nDon't worry friends, by following precautions and being vigilant, you can safeguard yourself against cyber crimes. I am your Cyber Dost and I will help you in understanding various types of cyber\ncrimes and precautions that you must take in order to reduce the risk of falling a victim to cyber crime.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "WHAT ARE CYBER CRIMES?",
+        "page_numbers": [
+          7,
+          8
+        ]
+      },
+      {
+        "citation_id": "S3",
+        "content": "POINT OF VIEW\nThe Indian BFSI domain has witnessed rapid digital innovation. it is evolving into a tech-driven ecosystem where digital platforms, advanced analytics, and alternative distribution channels are shaping products and services. While technology is transforming the insurance sector at breakneck speed, regulators and industry players face several interlinked challenges.\nDigitization has exposed entities in BFSI sector to cyberattacks, which can compromise sensitive personally identifiable information and disrupt core services.\nThe use of artificial intelligence to improve efficiency &amp; reduce costs, the proliferation of APIs for delivering personalized services has brought heightened risks to information assets, making cybersecurity a critical focus area for organizations striving to protect their assets, reputation, and customers.\nThe report highlights some of the major attacks the BFSI sector is facing in the form of Data Exfiltration, Ransomware attacks exposing sensitive client data, Insecure API exploitation leading to unauthorized access, threat of Quantum Computing, third-party data breaches compromising personal information, Internal Threats etc. along with the recommendation for protecting and strengthening the cyber Security posture and resilience of organisations.\nThe report also highlights the growing interconnectedness of financial systems amplifying the impact of such breaches. Thereby, requiring effective and efficient responses to these incidents, along with rapid recovery mechanisms to mitigate damage and maintain trust.\nBy collaborating with global and national financial organizations and Regulators, CERT- In and CSIRT-Fin have been providing critical incident response coordination, threat intelligence sharing, and guidance on mitigating cyber risks to BFSI sector. Their efforts are enabling organizations to anticipate and address emerging threats more effectively, thereby improving the resilience of the BFSI sector.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "POINT OF VIEW",
+        "page_numbers": [
+          6
+        ]
+      },
+      {
+        "citation_id": "S4",
+        "content": "EXPLOITING WEAK LINKS: SECURITY LAPSES AND CLOUD VULNERABILITIES\nOrganizations with inadequate cloud configurations or insufficient security controls are becoming prime targets for cyberattacks. Common vulnerabilities include poor access controls, lack of multifactor authentication (MFA), delayed security patches, and mismanagement of privileged accounts.\nCloud misconfigurations-such as publicly accessible storage buckets or default credentials-have led to unauthorized access and massive data exposures. The shift to remote work and the rapid adoption of cloud services have further widened the attack surface, with many organizations failing to recalibrate their security postures to match the speed of digital transformation.\nA significant surge has been observed in attackers exploiting vulnerabilities as a primary method to gain initial access into organizational networks. By targeting both known and zero-day vulnerabilities in widely deployed systems and applications, attackers can bypass traditional defenses. These vulnerabilities often affect internetfacing services and can be discovered through public scanning, making them attractive for mass exploitation.\nRecent research highlights a 180% increase 6 in exploits leveraging vulnerabilities to infiltrate networks, emphasizing the growing reliance on this tactic. Internetexposed systems, unpatched software, and misconfigured services present low-hanging fruit for attackers seeking entry points.\nHowever, even organizations with strong security frameworks are not immune. Despite mature security practices, breaches continue to occur, often exploiting subtle vulnerabilities and human error. Sophisticated attackers bypass advanced defenses through social engineering, manipulating trusted insiders to gain unauthorized access.\nIn a few incidents outside India, it has been observed that super users have been approached with cryptocurrency-based tactics, persuading them to modify security settings, leading to unauthorized access to critical environments.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "EXPLOITING WEAK LINKS: SECURITY LAPSES AND CLOUD VULNERABILITIES",
+        "page_numbers": [
+          13
+        ]
+      },
+      {
+        "citation_id": "S5",
+        "content": "AVNEESH PANDEY\nChief General Manager and CISO Securities and Exchange Board of India (SEBI)\nThe digital payments landscape is evolving at an unprecedented pace. While these advancements improve accessibility and the efficiency of various payment platforms, they also require continuous vigilance.\nAs a key enabler of India's digital payments infrastructure, the National Payments Corporation of India (NPCI) understands that cybersecurity and resilience are crucial to maintaining public trust and financial stability.\nThe key threats identified in the Global Threat Report 2024 for the BFSI Sector highlight the growing risks to payment networks, such as real-time fraud, API security gaps, and targeted attacks on financial infrastructures. With the increasing reliance on AI-driven transactions and embedded finance models, safeguarding the payments ecosystem from phishing, malware, and supply chain vulnerabilities is more critical than ever. Recent cyber incidents reinforce the need for multilayered security strategies, real-time threat intelligence, and AI-enabled technologies to mitigate risks.\nThis report, developed by SISA in collaboration with CERT-In and CSIRTFin, offers insights into the evolving threat landscape, stressing the urgency for payment networks, banks, and fintech players to adopt zero-trust architectures, strengthen compliance frameworks, and enhance cyber resilience and fraud detection capabilities.\nI commend the collaborative effort behind this report and encourage all stakeholders across the digital payments industry to use these insights to strengthen security measures, build cyber resilience, and maintain consumer trust in our fast-growing digital economy.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "AVNEESH PANDEY",
+        "page_numbers": [
+          5
+        ]
+      }
+    ],
+    "sources": {
+      "S1": {
+        "citation_id": "S1",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:34",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "THREAT LANDSCAPE OVERVIEW",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          10
+        ],
+        "retrieval_rank": 1
+      },
+      "S2": {
+        "citation_id": "S2",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:5",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "WHAT ARE CYBER CRIMES?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          7,
+          8
+        ],
+        "retrieval_rank": 2
+      },
+      "S3": {
+        "citation_id": "S3",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:17",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "POINT OF VIEW",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          6
+        ],
+        "retrieval_rank": 3
+      },
+      "S4": {
+        "citation_id": "S4",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "EXPLOITING WEAK LINKS: SECURITY LAPSES AND CLOUD VULNERABILITIES",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          13
+        ],
+        "retrieval_rank": 4
+      },
+      "S5": {
+        "citation_id": "S5",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:15",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "AVNEESH PANDEY",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          5
+        ],
+        "retrieval_rank": 5
+      }
+    },
+    "diagnostics": {
+      "input_chunk_count": 5,
+      "included_chunk_count": 5,
+      "duplicate_chunk_count": 0,
+      "omitted_chunk_count": 0,
+      "context_characters": 9116,
+      "character_budget": 16000
+    }
+  },
+  "response": {
+    "request_id": "1c0f6ff3-02d3-439c-8c7e-43cc4df81959",
+    "query": "What was the total number of reported phishing incidents in India in November 2026?",
+    "status": "abstained",
+    "answer": "I could not find enough verified information in the available knowledge base to answer this question.",
+    "sources": [],
+    "generation": {
+      "request_id": "1c0f6ff3-02d3-439c-8c7e-43cc4df81959",
+      "status": "abstained",
+      "answer": "I could not find enough verified information in the available knowledge base to answer this question.",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "cited_ids": [],
+      "error_code": null,
+      "diagnostics": {
+        "attempts": [
+          {
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "status": "success",
+            "latency_ms": 1019.058,
+            "error_code": null,
+            "usage": {
+              "input_tokens": 2542,
+              "output_tokens": 54,
+              "total_tokens": 2596
+            }
+          }
+        ],
+        "fallback_used": false,
+        "fallback_level": 0,
+        "total_latency_ms": 1019.727,
+        "prompt_version": "generation-v2"
+      }
+    },
+    "diagnostics": {
+      "retrieval_latency_ms": 790.314,
+      "context_latency_ms": 0.647,
+      "generation_latency_ms": 1019.812,
+      "total_latency_ms": 1811.389,
+      "retrieved_chunk_count": 5,
+      "context_passage_count": 5,
+      "cited_source_count": 0,
+      "retrieval_strategy": "dense",
+      "retrieval_diagnostics": {
+        "embedding_latency_ms": 687.3470999998972,
+        "retrieval_latency_ms": 102.74410000420175,
+        "reranking_latency_ms": null,
+        "total_latency_ms": 790.1898999989498,
+        "candidate_count": 10,
+        "final_chunk_count": 5,
+        "reranking_attempted": false,
+        "reranking_applied": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_reason": null
+      },
+      "context_diagnostics": {
+        "input_chunk_count": 5,
+        "included_chunk_count": 5,
+        "duplicate_chunk_count": 0,
+        "omitted_chunk_count": 0,
+        "context_characters": 9116,
+        "character_budget": 16000
+      }
+    }
+  },
+  "corpus_scope": {
+    "a987a976-de85-4c1c-9de8-4267ee750001": [
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+      139
+    ],
+    "912452a9-2688-4ce3-9499-114d5ccfdaa7": [
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+      32
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+STDOUT:
+
+======================================================================
+CYBERSHIELD AI — LIVE RAG PIPELINE
+======================================================================
+Question: What should a student do if someone repeatedly sends bullying messages online?
+Corpus mode: evaluation_snapshot
+Reranking enabled: True
+Embedding cache enabled: True
+Dense retrieval timeout: 20.0 seconds
+Retrieval cache enabled: True
+Answer cache enabled: True
+Evaluation trace enabled: True
+
+Generation routes:
+0: groq | openai/gpt-oss-120b
+1: groq | openai/gpt-oss-20b
+2: gemini | gemini-3.5-flash-lite
+
+======================================================================
+GENERATED ANSWER
+======================================================================
+
+Request ID: cb6d06b4-56de-467d-a5d7-7700a294977a
+Status: success
+Provider: ProviderName.GROQ
+Model: openai/gpt-oss-120b
+
+Answer:
+
+If a student receives repeated bullying messages online, they should:
+- Tell a trusted adult such as parents, guardians, or teachers right away so they can intervene and provide support [S1].
+- Keep a record of the abusive messages by saving screenshots or copies, which can serve as evidence if further action is needed [S1].
+- Use the platform’s tools to block the bully, preventing them from sending more messages [S1].
+- Avoid replying aggressively; instead, either ask the bully to stop politely or cease communication altogether [S1].
+- If the bullying continues or is severe, the adult can help the student contact local police to file a complaint [S1].
+
+======================================================================
+CITED SOURCES
+======================================================================
+
+[S1]
+Document: A Handbook for Adolescents/Students on Cyber Safety
+Section: What can you do if you are a victim of cyber bullying?
+Pages: [13, 14]
+Source URL: https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf
+
+======================================================================
+PERFORMANCE SUMMARY
+======================================================================
+Retrieval: 2060.18 ms
+Context assembly: 1.86 ms
+Generation: 767.47 ms
+Total pipeline: 2830.39 ms
+Retrieved chunks: 5
+Context passages: 5
+Cited sources: 1
+Retrieval strategy: dense_reranked
+Generation fallback used: False
+
+EMBEDDING CACHE
+Hits: 0
+Misses: 1
+Read errors: 0
+Write errors: 0
+Invalid entries: 0
+TTL: 3600 seconds
+
+RETRIEVAL CACHE
+Hits: 0
+Misses: 1
+Read errors: 0
+Write errors: 0
+Invalid entries: 0
+Writes: 1
+Skipped writes: 0
+TTL: 900 seconds
+Lookup latency: 26.74 ms
+Reranker tokens this request: 3158 + 129
+
+ANSWER CACHE
+Hits: 0
+Misses: 1
+Read errors: 0
+Write errors: 0
+Invalid entries: 0
+Writes: 1
+Skipped writes: 0
+TTL: 600 seconds
+Lookup latency: 4.63 ms
+Cache hit: False
+Generation provider attempts: 1
+
+======================================================================
+GENERATION ATTEMPTS
+======================================================================
+
+Model: openai/gpt-oss-120b
+Status: success
+Latency: 756.20 ms
+Error: None
+Input tokens: 2472
+Output tokens: 183
+
+======================================================================
+EVALUATION TRACE
+======================================================================
+Evaluation trace saved: C:\Users\Lenovo\OneDrive\Desktop\Resume Project[RAG]\Backend\CyberShield_AI\data\evaluation\cache\benchmark_runs\20261219_173022-b58a055f\traces\bullying_prime.json
+Trace schema version: rag-trace-v1
+Request ID: cb6d06b4-56de-467d-a5d7-7700a294977a
+Captured context passages: 5
+Captured source mappings: 5
+Corpus versions: 2
+Answer status: success
+Output file size: 41752 bytes
+
+STDERR:

@@ -1,0 +1,67 @@
+{
+  "request_id": "da5025df-7518-4bad-8ad9-2ae16c49d94c",
+  "query": "What is the orbital period of Neptune?",
+  "status": "abstained",
+  "answer": "I could not find enough verified information in the available knowledge base to answer this question.",
+  "sources": [],
+  "generation": {
+    "request_id": "da5025df-7518-4bad-8ad9-2ae16c49d94c",
+    "status": "abstained",
+    "answer": "I could not find enough verified information in the available knowledge base to answer this question.",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "cited_ids": [],
+    "error_code": null,
+    "diagnostics": {
+      "attempts": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "success",
+          "latency_ms": 621.713,
+          "error_code": null,
+          "usage": {
+            "input_tokens": 1615,
+            "output_tokens": 46,
+            "total_tokens": 1661
+          }
+        }
+      ],
+      "fallback_used": false,
+      "fallback_level": 0,
+      "total_latency_ms": 621.904,
+      "prompt_version": "generation-v2"
+    }
+  },
+  "diagnostics": {
+    "retrieval_latency_ms": 1310.294,
+    "context_latency_ms": 0.423,
+    "generation_latency_ms": 621.992,
+    "total_latency_ms": 1932.809,
+    "retrieved_chunk_count": 5,
+    "context_passage_count": 5,
+    "cited_source_count": 0,
+    "retrieval_strategy": "dense_reranked",
+    "retrieval_diagnostics": {
+      "embedding_latency_ms": 597.6092999917455,
+      "retrieval_latency_ms": 67.09359999513254,
+      "reranking_latency_ms": 645.3886999806855,
+      "total_latency_ms": 1310.1978000195231,
+      "candidate_count": 10,
+      "final_chunk_count": 5,
+      "reranking_attempted": true,
+      "reranking_applied": true,
+      "input_tokens": 1580,
+      "output_tokens": 68,
+      "fallback_reason": null
+    },
+    "context_diagnostics": {
+      "input_chunk_count": 5,
+      "included_chunk_count": 5,
+      "duplicate_chunk_count": 0,
+      "omitted_chunk_count": 0,
+      "context_characters": 3647,
+      "character_budget": 16000
+    }
+  }
+}

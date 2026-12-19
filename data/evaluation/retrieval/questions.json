@@ -1,0 +1,328 @@
+[
+  {
+    "id": "q01",
+    "split": "dev",
+    "category": "cyber_safety",
+    "question": "What is cyberbullying and how should a student respond?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:7": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:28": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:30": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:8": 2,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:9": 2,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:10": 2
+    }
+  },
+  {
+    "id": "q02",
+    "split": "dev",
+    "category": "cyber_safety",
+    "question": "How can students protect their privacy on social media?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:8": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:28": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:30": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:9": 2,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13": 2,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:29": 2
+    }
+  },
+  {
+    "id": "q03",
+    "split": "dev",
+    "category": "cyber_safety",
+    "question": "What precautions should children take while gaming online?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:6": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:12": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:17": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:19": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:15": 2,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18": 2
+    }
+  },
+  {
+    "id": "q04",
+    "split": "test",
+    "category": "cyber_safety",
+    "question": "What is online grooming?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:14": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:17": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:12": 2
+    }
+  },
+  {
+    "id": "q05",
+    "split": "dev",
+    "category": "financial_fraud",
+    "question": "How can users protect their payment card information?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:25": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:28": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:26": 2,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:27": 2
+    }
+  },
+  {
+    "id": "q06",
+    "split": "dev",
+    "category": "financial_fraud",
+    "question": "What security precautions are recommended for online transactions?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:24": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:25": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:28": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:26": 2,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:27": 2
+    }
+  },
+  {
+    "id": "q07",
+    "split": "test",
+    "category": "financial_fraud",
+    "question": "What weaknesses were highlighted in the digital wallet exploitation case?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:71": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:73": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72": 2
+    }
+  },
+  {
+    "id": "q08",
+    "split": "test",
+    "category": "financial_fraud",
+    "question": "What happened in the cashback manipulation case?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:75": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:74": 2
+    }
+  },
+  {
+    "id": "q09",
+    "split": "dev",
+    "category": "social_engineering",
+    "question": "How can I identify a suspicious email?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:6": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:23": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:25": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:39": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:40": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:41": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:21": 2,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22": 2,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:24": 2
+    }
+  },
+  {
+    "id": "q10",
+    "split": "dev",
+    "category": "social_engineering",
+    "question": "How do attackers use social engineering to steal credentials?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:21": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:35": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:61": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:123": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:37": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:38": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:39": 2,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:6": 2,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:21": 2,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:25": 2
+    }
+  },
+  {
+    "id": "q11",
+    "split": "test",
+    "category": "social_engineering",
+    "question": "How is artificial intelligence changing cyber threats?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:37": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:117": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:122": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:124": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:125": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:126": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:127": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:152": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:23": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:35": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:39": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:120": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:123": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:128": 2
+    }
+  },
+  {
+    "id": "q12",
+    "split": "test",
+    "category": "social_engineering",
+    "question": "What is business email compromise?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:21": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:35": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:115": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:123": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:37": 2
+    }
+  },
+  {
+    "id": "q13",
+    "split": "dev",
+    "category": "technical",
+    "question": "How do cloud misconfigurations introduce security risks?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:34": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:77": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:132": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:54": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:76": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:107": 2
+    }
+  },
+  {
+    "id": "q14",
+    "split": "dev",
+    "category": "technical",
+    "question": "What are the cybersecurity risks associated with third-party vendors?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:21": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:43": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:44": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:45": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:51": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:116": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:121": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:42": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:59": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:69": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:124": 2
+    }
+  },
+  {
+    "id": "q15",
+    "split": "test",
+    "category": "technical",
+    "question": "How was cross-site scripting involved in the webshell breach?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:54": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:77": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:76": 2
+    }
+  },
+  {
+    "id": "q16",
+    "split": "test",
+    "category": "technical",
+    "question": "What security risks are associated with vulnerable APIs?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:17": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:54": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:72": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:73": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:75": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:156": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:57": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:74": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:154": 2
+    }
+  },
+  {
+    "id": "q17",
+    "split": "dev",
+    "category": "scenario",
+    "question": "An unknown person asks a student for private photos online. What precautions should the student take?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:9": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:12": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18": 1,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13": 2,
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:14": 2
+    }
+  },
+  {
+    "id": "q18",
+    "split": "dev",
+    "category": "scenario",
+    "question": "A bank depends on an external core banking provider. What security risks should it consider?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:42": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:43": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:45": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:70": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:124": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:51": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:59": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:69": 2
+    }
+  },
+  {
+    "id": "q19",
+    "split": "dev",
+    "category": "scenario",
+    "question": "An organization wants to improve cybersecurity across people, processes and technology. What should it focus on?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:137": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:141": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:142": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:143": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:144": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:145": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:146": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:147": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:148": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:149": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:150": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:151": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:152": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:153": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:154": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:155": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:156": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:138": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:139": 2,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:140": 2
+    }
+  },
+  {
+    "id": "q20",
+    "split": "test",
+    "category": "scenario",
+    "question": "A financial institution notices repeated low-value unauthorized transactions. Which case study describes a similar threat?",
+    "reviewed": true,
+    "relevant_chunks": {
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:68": 1,
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:67": 2
+    }
+  }
+]

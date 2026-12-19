@@ -1,0 +1,66 @@
+STDOUT:
+
+======================================================================
+CYBERSHIELD AI — LIVE RAG PIPELINE
+======================================================================
+Question: How can students protect their privacy on social media?
+Corpus mode: evaluation_snapshot
+Reranking enabled: True
+Embedding cache enabled: False
+Retrieval cache enabled: False
+Answer cache enabled: False
+Evaluation trace enabled: True
+
+Generation routes:
+0: groq | openai/gpt-oss-120b
+1: groq | openai/gpt-oss-20b
+2: gemini | gemini-3.5-flash-lite
+
+STDERR:
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\Lenovo\OneDrive\Desktop\Resume Project[RAG]\Backend\CyberShield_AI\app\services\retrieval\retrieval_adapters.py", line 239, in search
+    results = await self.runner.run(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\OneDrive\Desktop\Resume Project[RAG]\Backend\CyberShield_AI\app\services\retrieval\retrieval_adapters.py", line 110, in run
+    return await asyncio.shield(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Lenovo\OneDrive\Desktop\Resume Project[RAG]\Backend\CyberShield_AI\scripts\run_rag.py", line 1044, in <module>
+    main()
+  File "C:\Users\Lenovo\OneDrive\Desktop\Resume Project[RAG]\Backend\CyberShield_AI\scripts\run_rag.py", line 1033, in main
+    successful = asyncio.run(
+                 ^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\OneDrive\Desktop\Resume Project[RAG]\Backend\CyberShield_AI\scripts\run_rag.py", line 525, in run_pipeline
+    await pipeline.run_with_trace(
+  File "C:\Users\Lenovo\OneDrive\Desktop\Resume Project[RAG]\Backend\CyberShield_AI\app\services\rag\rag_pipeline.py", line 88, in run_with_trace
+    _, trace = await self._execute(
+               ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\OneDrive\Desktop\Resume Project[RAG]\Backend\CyberShield_AI\app\services\rag\rag_pipeline.py", line 137, in _execute
+    await self.retrieval_orchestrator.retrieve(
+  File "C:\Users\Lenovo\OneDrive\Desktop\Resume Project[RAG]\Backend\CyberShield_AI\app\services\retrieval\retrieval_orchestrator.py", line 248, in retrieve
+    candidates = await asyncio.wait_for(
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 519, in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\asyncio\timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError

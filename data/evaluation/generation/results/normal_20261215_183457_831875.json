@@ -1,0 +1,49 @@
+{
+  "scenario": "normal",
+  "test_passed": true,
+  "elapsed_ms": 940.6,
+  "provider_statistics": {
+    "groq": {
+      "real_api_calls": 1,
+      "injected_failures": 0
+    },
+    "gemini": {
+      "real_api_calls": 0,
+      "injected_failures": 0
+    }
+  },
+  "response": {
+    "request_id": "c5d09c81-b66b-4785-a482-589ae06c45f6",
+    "status": "success",
+    "answer": "Identify phishing emails by looking for unexpected requests for passwords, banking details, or confidential data [S1]. Verify the sender's email address and avoid clicking suspicious links or opening attachments [S2]. If a message seems doubtful, contact the organization directly using a trusted channel to confirm its legitimacy [S3].",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "cited_ids": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "error_code": null,
+    "diagnostics": {
+      "attempts": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "success",
+          "latency_ms": 940.401,
+          "error_code": null,
+          "usage": {
+            "input_tokens": 854,
+            "output_tokens": 99,
+            "total_tokens": 953
+          }
+        }
+      ],
+      "fallback_used": false,
+      "fallback_level": 0,
+      "total_latency_ms": 940.547,
+      "prompt_version": "generation-v2"
+    }
+  },
+  "created_at": "2026-12-15T18:34:57.830946+00:00"
+}

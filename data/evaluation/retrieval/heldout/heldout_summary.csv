@@ -1,0 +1,3 @@
+experiment,questions,precision,recall,mrr,ndcg,hit_rate,direct_hit_rate,candidate_recall,successful_api_evaluations,mean_api_latency_ms,median_api_latency_ms,p95_api_latency_ms,input_tokens,output_tokens,estimated_cost_usd,ndcg_delta_vs_dense
+dense_baseline,8,0.5,0.5162878787878787,0.90625,0.7121788066428647,1.0,1.0,0.5162878787878787,0,,,,0,0,0.0,0.0
+dense_10_llm,8,0.575,0.5776515151515151,1.0,0.8603893279480813,1.0,1.0,0.6026515151515152,8,14293.463575000715,17581.604850005533,29851.562769996235,21930,1252,0.004178820000000001,0.1482105213052166

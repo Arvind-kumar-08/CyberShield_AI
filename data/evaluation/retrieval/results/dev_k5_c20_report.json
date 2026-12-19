@@ -1,0 +1,754 @@
+{
+  "split": "dev",
+  "top_k": 5,
+  "candidate_k": 20,
+  "rrf_k": 60,
+  "summary": {
+    "dense": {
+      "questions": 12,
+      "precision": 0.7833333333333333,
+      "recall": 0.543963443963444,
+      "mrr": 1.0,
+      "ndcg": 0.8345599612746324,
+      "avg_retrieval_latency_ms": 15.277966664143605
+    },
+    "sparse": {
+      "questions": 12,
+      "precision": 0.4666666666666667,
+      "recall": 0.33228415103415104,
+      "mrr": 0.6944444444444444,
+      "ndcg": 0.4309282414945694,
+      "avg_retrieval_latency_ms": 11.846258330479031
+    },
+    "hybrid": {
+      "questions": 12,
+      "precision": 0.65,
+      "recall": 0.45245911495911495,
+      "mrr": 0.9444444444444444,
+      "ndcg": 0.6563918021170931,
+      "avg_retrieval_latency_ms": 27.23919999577144
+    }
+  },
+  "results": [
+    {
+      "question_id": "q01",
+      "question": "What is cyberbullying and how should a student respond?",
+      "category": "cyber_safety",
+      "method": "dense",
+      "top_k": 5,
+      "precision": 0.6,
+      "recall": 0.5,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.8866167491742403,
+      "retrieval_latency_ms": 50.57239999587182,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:8",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:10",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:9",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:11",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:14"
+      ],
+      "query_embedding_ms": 775.9061999968253
+    },
+    {
+      "question_id": "q01",
+      "question": "What is cyberbullying and how should a student respond?",
+      "category": "cyber_safety",
+      "method": "sparse",
+      "top_k": 5,
+      "precision": 0.2,
+      "recall": 0.16666666666666666,
+      "reciprocal_rank": 0.5,
+      "ndcg": 0.2625111813898523,
+      "retrieval_latency_ms": 19.838199994410388,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:3",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:10",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:12",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:24",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22"
+      ],
+      "query_embedding_ms": 0.0
+    },
+    {
+      "question_id": "q01",
+      "question": "What is cyberbullying and how should a student respond?",
+      "category": "cyber_safety",
+      "method": "hybrid",
+      "top_k": 5,
+      "precision": 0.4,
+      "recall": 0.3333333333333333,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.5952621370614727,
+      "retrieval_latency_ms": 70.57139999233186,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:10",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:3",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:24",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:8",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:12"
+      ],
+      "query_embedding_ms": 775.9061999968253
+    },
+    {
+      "question_id": "q02",
+      "question": "How can students protect their privacy on social media?",
+      "category": "cyber_safety",
+      "method": "dense",
+      "top_k": 5,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "retrieval_latency_ms": 7.953899999847636,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:9",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:29",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:30",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:8"
+      ],
+      "query_embedding_ms": 4084.623599992483
+    },
+    {
+      "question_id": "q02",
+      "question": "How can students protect their privacy on social media?",
+      "category": "cyber_safety",
+      "method": "sparse",
+      "top_k": 5,
+      "precision": 0.8,
+      "recall": 0.6666666666666666,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.6265718333862743,
+      "retrieval_latency_ms": 7.021800003712997,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:29",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:30",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:28",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:12",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:8"
+      ],
+      "query_embedding_ms": 0.0
+    },
+    {
+      "question_id": "q02",
+      "question": "How can students protect their privacy on social media?",
+      "category": "cyber_safety",
+      "method": "hybrid",
+      "top_k": 5,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.9322978750325865,
+      "retrieval_latency_ms": 15.034299998660572,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:29",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:30",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:28",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:9"
+      ],
+      "query_embedding_ms": 4084.623599992483
+    },
+    {
+      "question_id": "q03",
+      "question": "What precautions should children take while gaming online?",
+      "category": "cyber_safety",
+      "method": "dense",
+      "top_k": 5,
+      "precision": 0.8,
+      "recall": 0.6666666666666666,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.8732175842103337,
+      "retrieval_latency_ms": 11.6037999978289,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:17",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:19",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:15",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:16"
+      ],
+      "query_embedding_ms": 3771.0824999958277
+    },
+    {
+      "question_id": "q03",
+      "question": "What precautions should children take while gaming online?",
+      "category": "cyber_safety",
+      "method": "sparse",
+      "top_k": 5,
+      "precision": 0.6,
+      "recall": 0.5,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.8261942844722937,
+      "retrieval_latency_ms": 8.637399994768202,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:15",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:17",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:3",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:16"
+      ],
+      "query_embedding_ms": 0.0
+    },
+    {
+      "question_id": "q03",
+      "question": "What precautions should children take while gaming online?",
+      "category": "cyber_safety",
+      "method": "hybrid",
+      "top_k": 5,
+      "precision": 0.8,
+      "recall": 0.6666666666666666,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.8884862264047996,
+      "retrieval_latency_ms": 20.324199998867698,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:17",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:15",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:16",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:12"
+      ],
+      "query_embedding_ms": 3771.0824999958277
+    },
+    {
+      "question_id": "q05",
+      "question": "How can users protect their payment card information?",
+      "category": "financial_fraud",
+      "method": "dense",
+      "top_k": 5,
+      "precision": 0.6,
+      "recall": 0.6,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.7868924448993301,
+      "retrieval_latency_ms": 13.233599995146506,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:27",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:75",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:26",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:93",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18"
+      ],
+      "query_embedding_ms": 4044.032999998308
+    },
+    {
+      "question_id": "q05",
+      "question": "How can users protect their payment card information?",
+      "category": "financial_fraud",
+      "method": "sparse",
+      "top_k": 5,
+      "precision": 0.6,
+      "recall": 0.6,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.4648477769140749,
+      "retrieval_latency_ms": 11.794799997005612,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:93",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:26",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:18",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:25"
+      ],
+      "query_embedding_ms": 0.0
+    },
+    {
+      "question_id": "q05",
+      "question": "How can users protect their payment card information?",
+      "category": "financial_fraud",
+      "method": "hybrid",
+      "top_k": 5,
+      "precision": 0.6,
+      "recall": 0.6,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.5894316607790868,
+      "retrieval_latency_ms": 25.112799994531088,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:93",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:26",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:75",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:27"
+      ],
+      "query_embedding_ms": 4044.032999998308
+    },
+    {
+      "question_id": "q06",
+      "question": "What security precautions are recommended for online transactions?",
+      "category": "financial_fraud",
+      "method": "dense",
+      "top_k": 5,
+      "precision": 0.6,
+      "recall": 0.6,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.8683595134906049,
+      "retrieval_latency_ms": 9.891599998809397,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:27",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:26",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:24",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:29"
+      ],
+      "query_embedding_ms": 4130.506699992111
+    },
+    {
+      "question_id": "q06",
+      "question": "What security precautions are recommended for online transactions?",
+      "category": "financial_fraud",
+      "method": "sparse",
+      "top_k": 5,
+      "precision": 0.2,
+      "recall": 0.2,
+      "reciprocal_rank": 0.3333333333333333,
+      "ndcg": 0.24153350098894139,
+      "retrieval_latency_ms": 13.001100000110455,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:15",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:17",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:26",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18"
+      ],
+      "query_embedding_ms": 0.0
+    },
+    {
+      "question_id": "q06",
+      "question": "What security precautions are recommended for online transactions?",
+      "category": "financial_fraud",
+      "method": "hybrid",
+      "top_k": 5,
+      "precision": 0.2,
+      "recall": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.48306700197788277,
+      "retrieval_latency_ms": 23.01590000570286,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:26",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:17",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:15",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:16"
+      ],
+      "query_embedding_ms": 4130.506699992111
+    },
+    {
+      "question_id": "q09",
+      "question": "How can I identify a suspicious email?",
+      "category": "social_engineering",
+      "method": "dense",
+      "top_k": 5,
+      "precision": 0.8,
+      "recall": 0.4444444444444444,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.9402694138204842,
+      "retrieval_latency_ms": 7.691499995416962,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:21",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:24",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:20",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:23"
+      ],
+      "query_embedding_ms": 3949.867899995297
+    },
+    {
+      "question_id": "q09",
+      "question": "How can I identify a suspicious email?",
+      "category": "social_engineering",
+      "method": "sparse",
+      "top_k": 5,
+      "precision": 0.8,
+      "recall": 0.4444444444444444,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.8437238581301555,
+      "retrieval_latency_ms": 4.899199993815273,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:23",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:20",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:24",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:21"
+      ],
+      "query_embedding_ms": 0.0
+    },
+    {
+      "question_id": "q09",
+      "question": "How can I identify a suspicious email?",
+      "category": "social_engineering",
+      "method": "hybrid",
+      "top_k": 5,
+      "precision": 0.8,
+      "recall": 0.4444444444444444,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.946347335353756,
+      "retrieval_latency_ms": 12.654499980271794,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:21",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:24",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:23",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:20"
+      ],
+      "query_embedding_ms": 3949.867899995297
+    },
+    {
+      "question_id": "q10",
+      "question": "How do attackers use social engineering to steal credentials?",
+      "category": "social_engineering",
+      "method": "dense",
+      "top_k": 5,
+      "precision": 0.6,
+      "recall": 0.25,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.639945385422766,
+      "retrieval_latency_ms": 29.424000007566065,
+      "retrieved_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:38",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:36",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:37",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:115",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:21"
+      ],
+      "query_embedding_ms": 3607.799999997951
+    },
+    {
+      "question_id": "q10",
+      "question": "How do attackers use social engineering to steal credentials?",
+      "category": "social_engineering",
+      "method": "sparse",
+      "top_k": 5,
+      "precision": 0.2,
+      "recall": 0.08333333333333333,
+      "reciprocal_rank": 0.3333333333333333,
+      "ndcg": 0.1695801026368081,
+      "retrieval_latency_ms": 20.065999997314066,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:28",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:29",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:39",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:65",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:36"
+      ],
+      "query_embedding_ms": 0.0
+    },
+    {
+      "question_id": "q10",
+      "question": "How do attackers use social engineering to steal credentials?",
+      "category": "social_engineering",
+      "method": "hybrid",
+      "top_k": 5,
+      "precision": 0.4,
+      "recall": 0.16666666666666666,
+      "reciprocal_rank": 0.3333333333333333,
+      "ndcg": 0.3007851801491499,
+      "retrieval_latency_ms": 49.66110001259949,
+      "retrieved_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:36",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:115",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:39",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:29",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:38"
+      ],
+      "query_embedding_ms": 3607.799999997951
+    },
+    {
+      "question_id": "q13",
+      "question": "How do cloud misconfigurations introduce security risks?",
+      "category": "technical",
+      "method": "dense",
+      "top_k": 5,
+      "precision": 0.6,
+      "recall": 0.42857142857142855,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.6681130542686283,
+      "retrieval_latency_ms": 8.723099992494099,
+      "retrieved_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:107",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:132",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:106"
+      ],
+      "query_embedding_ms": 3924.6129999955883
+    },
+    {
+      "question_id": "q13",
+      "question": "How do cloud misconfigurations introduce security risks?",
+      "category": "technical",
+      "method": "sparse",
+      "top_k": 5,
+      "precision": 0.6,
+      "recall": 0.42857142857142855,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.6540952403163661,
+      "retrieval_latency_ms": 8.458799988147803,
+      "retrieved_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:107",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:170",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:132"
+      ],
+      "query_embedding_ms": 0.0
+    },
+    {
+      "question_id": "q13",
+      "question": "How do cloud misconfigurations introduce security risks?",
+      "category": "technical",
+      "method": "hybrid",
+      "top_k": 5,
+      "precision": 0.8,
+      "recall": 0.5714285714285714,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.8118947216573654,
+      "retrieval_latency_ms": 17.28929996897932,
+      "retrieved_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:107",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:132",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:47",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:54"
+      ],
+      "query_embedding_ms": 3924.6129999955883
+    },
+    {
+      "question_id": "q14",
+      "question": "What are the cybersecurity risks associated with third-party vendors?",
+      "category": "technical",
+      "method": "dense",
+      "top_k": 5,
+      "precision": 1.0,
+      "recall": 0.45454545454545453,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.6283297815089527,
+      "retrieval_latency_ms": 10.427000001072884,
+      "retrieved_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:43",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:59",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:116",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:42",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:121"
+      ],
+      "query_embedding_ms": 4059.4653000007384
+    },
+    {
+      "question_id": "q14",
+      "question": "What are the cybersecurity risks associated with third-party vendors?",
+      "category": "technical",
+      "method": "sparse",
+      "top_k": 5,
+      "precision": 0.6,
+      "recall": 0.2727272727272727,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.4063150946556678,
+      "retrieval_latency_ms": 8.706599997822195,
+      "retrieved_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:116",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:42",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:17",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:48",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:43"
+      ],
+      "query_embedding_ms": 0.0
+    },
+    {
+      "question_id": "q14",
+      "question": "What are the cybersecurity risks associated with third-party vendors?",
+      "category": "technical",
+      "method": "hybrid",
+      "top_k": 5,
+      "precision": 0.8,
+      "recall": 0.36363636363636365,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.5316727825854121,
+      "retrieval_latency_ms": 19.259799999417737,
+      "retrieved_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:116",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:43",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:42",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:48",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:59"
+      ],
+      "query_embedding_ms": 4059.4653000007384
+    },
+    {
+      "question_id": "q17",
+      "question": "An unknown person asks a student for private photos online. What precautions should the student take?",
+      "category": "scenario",
+      "method": "dense",
+      "top_k": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.9213963208540731,
+      "retrieval_latency_ms": 8.675199991557747,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:9",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:12",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:14"
+      ],
+      "query_embedding_ms": 3941.166599994176
+    },
+    {
+      "question_id": "q17",
+      "question": "An unknown person asks a student for private photos online. What precautions should the student take?",
+      "category": "scenario",
+      "method": "sparse",
+      "top_k": 5,
+      "precision": 0.4,
+      "recall": 0.4,
+      "reciprocal_rank": 0.3333333333333333,
+      "ndcg": 0.31088204556583054,
+      "retrieval_latency_ms": 9.950799998478033,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:15",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:17",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:12",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:26"
+      ],
+      "query_embedding_ms": 0.0
+    },
+    {
+      "question_id": "q17",
+      "question": "An unknown person asks a student for private photos online. What precautions should the student take?",
+      "category": "scenario",
+      "method": "hybrid",
+      "top_k": 5,
+      "precision": 0.8,
+      "recall": 0.8,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.727463892412172,
+      "retrieval_latency_ms": 18.745399996987544,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:12",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:18",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:17",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:9"
+      ],
+      "query_embedding_ms": 3941.166599994176
+    },
+    {
+      "question_id": "q18",
+      "question": "A bank depends on an external core banking provider. What security risks should it consider?",
+      "category": "scenario",
+      "method": "dense",
+      "top_k": 5,
+      "precision": 0.8,
+      "recall": 0.5,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.9402694138204842,
+      "retrieval_latency_ms": 12.311900005443022,
+      "retrieved_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:51",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:59",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:69",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:112",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:43"
+      ],
+      "query_embedding_ms": 3889.0831000026083
+    },
+    {
+      "question_id": "q18",
+      "question": "A bank depends on an external core banking provider. What security risks should it consider?",
+      "category": "scenario",
+      "method": "sparse",
+      "top_k": 5,
+      "precision": 0.2,
+      "recall": 0.125,
+      "reciprocal_rank": 0.3333333333333333,
+      "ndcg": 0.20803518926146267,
+      "retrieval_latency_ms": 18.173899996327236,
+      "retrieved_chunks": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:25",
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:26",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:51",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:78",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:46"
+      ],
+      "query_embedding_ms": 0.0
+    },
+    {
+      "question_id": "q18",
+      "question": "A bank depends on an external core banking provider. What security risks should it consider?",
+      "category": "scenario",
+      "method": "hybrid",
+      "top_k": 5,
+      "precision": 0.4,
+      "recall": 0.25,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.5952621370614727,
+      "retrieval_latency_ms": 30.652500005089678,
+      "retrieved_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:51",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:78",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:102",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:69",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:103"
+      ],
+      "query_embedding_ms": 3889.0831000026083
+    },
+    {
+      "question_id": "q19",
+      "question": "An organization wants to improve cybersecurity across people, processes and technology. What should it focus on?",
+      "category": "scenario",
+      "method": "dense",
+      "top_k": 5,
+      "precision": 1.0,
+      "recall": 0.25,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.8613098738256916,
+      "retrieval_latency_ms": 12.827599988668226,
+      "retrieved_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:138",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:139",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:145",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:141",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:150"
+      ],
+      "query_embedding_ms": 3981.724600002053
+    },
+    {
+      "question_id": "q19",
+      "question": "An organization wants to improve cybersecurity across people, processes and technology. What should it focus on?",
+      "category": "scenario",
+      "method": "sparse",
+      "top_k": 5,
+      "precision": 0.4,
+      "recall": 0.1,
+      "reciprocal_rank": 0.5,
+      "ndcg": 0.156848790217105,
+      "retrieval_latency_ms": 11.606500003836118,
+      "retrieved_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:98",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:141",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:145",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:18",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:48"
+      ],
+      "query_embedding_ms": 0.0
+    },
+    {
+      "question_id": "q19",
+      "question": "An organization wants to improve cybersecurity across people, processes and technology. What should it focus on?",
+      "category": "scenario",
+      "method": "hybrid",
+      "top_k": 5,
+      "precision": 0.8,
+      "recall": 0.2,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.47473067492996074,
+      "retrieval_latency_ms": 24.549199995817617,
+      "retrieved_chunks": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:141",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:145",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:137",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:138",
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:92"
+      ],
+      "query_embedding_ms": 3981.724600002053
+    }
+  ]
+}

@@ -1,12 +1,8 @@
 import argparse
-import json
 import time
 
-from pathlib import Path
-from uuid import UUID
-
 from dotenv import load_dotenv
-from sqlalchemy import text, bindparam
+from sqlalchemy import text
 from sqlmodel import Session
 
 from app.core.config import settings
@@ -14,8 +10,6 @@ from app.db.database import engine
 
 from app.services.embeddings.gemini_embedder import (
     GeminiEmbedder,
-    MODEL,
-    FORMAT_VERSION,
 )
 
 from app.services.retrieval.retriever import (
@@ -27,110 +21,12 @@ from app.services.retrieval.rank_fusion import (
 )
 
 
-REPORT_PATH = Path(
-    "data/evaluation/ingestion/ingestion_report.json"
+# Retain these imports for existing benchmark scripts.
+from app.services.retrieval.snapshot_corpus import (
+    REPORT_PATH,
+    load_scope,
+    verify_scope,
 )
-
-
-def load_scope():
-
-    report = json.loads(
-        REPORT_PATH.read_text(encoding="utf-8")
-    )
-
-    if report["status"] != "complete":
-        raise RuntimeError("Ingestion is incomplete")
-
-    documents = report["documents"]
-
-    if not documents:
-        raise RuntimeError("Empty ingestion report")
-
-    versions = {}
-
-    for document in documents:
-        version_id = UUID(document["version_id"])
-
-        if version_id in versions:
-            raise RuntimeError("Duplicate version ID")
-
-        versions[version_id] = (
-            document["source_sha256"],
-            document["verified_chunks"],
-        )
-
-    total = sum(
-        count for _, count in versions.values()
-    )
-
-    if total != report["total_verified_chunks"]:
-        raise RuntimeError(
-            "Ingestion report count mismatch"
-        )
-
-    return versions
-
-
-def verify_scope(session, expected):
-
-    statement = text("""
-        SELECT
-            dv.id AS version_id,
-            dv.content_hash,
-            COUNT(dc.id) AS total_chunks,
-            COUNT(dc.id) FILTER (
-                WHERE dc.embedding IS NOT NULL
-                  AND dc.embedding_model = :model
-                  AND dc.metadata #>>
-                      '{embedding,input_format}'
-                      = :input_format
-            ) AS compatible_chunks
-        FROM document_versions dv
-        JOIN documents d
-            ON dv.document_id = d.id
-        JOIN knowledge_sources ks
-            ON d.source_id = ks.id
-        LEFT JOIN document_chunks dc
-            ON dc.version_id = dv.id
-        WHERE dv.id IN :version_ids
-          AND dv.status = 'ready'
-          AND dv.is_current = false
-          AND d.is_active = true
-          AND ks.is_active = true
-        GROUP BY dv.id, dv.content_hash
-    """).bindparams(
-        bindparam("version_ids", expanding=True)
-    )
-
-    rows = session.execute(
-        statement,
-        {
-            "version_ids": list(expected),
-            "model": MODEL,
-            "input_format": FORMAT_VERSION,
-        },
-    ).mappings().all()
-
-    if len(rows) != len(expected):
-        raise RuntimeError(
-            "Some staged versions are unavailable"
-        )
-
-    for row in rows:
-
-        expected_hash, expected_count = expected[
-            UUID(str(row["version_id"]))
-        ]
-
-        if (
-            row["content_hash"] != expected_hash
-            or row["total_chunks"] != expected_count
-            or row["compatible_chunks"] != expected_count
-        ):
-            raise RuntimeError(
-                "Staged corpus does not match "
-                "the ingestion report"
-            )
 
 
 def print_results(name, results):

@@ -41,6 +41,11 @@ class RAGResources:
     _lock: asyncio.Lock = field(default_factory=asyncio.Lock, init=False)
     _closing: bool = field(default=False, init=False)
 
+    @property
+    def is_accepting(self) -> bool:
+        """Local lifecycle state; an occupied lease is still available."""
+        return not self._closing
+
     @asynccontextmanager
     async def lease(self, timeout_seconds: float = 30.0):
         if timeout_seconds <= 0:

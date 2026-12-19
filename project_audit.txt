@@ -1,0 +1,414 @@
+===== SCRIPTS ===== 
+Folder PATH listing for volume Windows-SSD
+Volume serial number is 7203-4156
+C:\USERS\LENOVO\ONEDRIVE\DESKTOP\RESUME PROJECT[RAG]\BACKEND\CYBERSHIELD_AI\SCRIPTS
+|   benchmark_rag_cache.py
+|   chunk_document.py
+|   evaluate_chunks.py
+|   evaluate_dataset.py
+|   evaluate_heldout.py
+|   evaluate_llm_reranking.py
+|   evaluate_ocr.py
+|   evaluate_rag_benchmark.py
+|   evaluate_retrieval.py
+|   extract_document.py
+|   extract_native_text.py
+|   finalize_retrieval_chunks.py
+|   freeze_rag_dataset.py
+|   generate_embeddings.py
+|   ingest_embeddings.py
+|   inspect_pdfs.py
+|   label_retrieval_dataset.py
+|   prepare_retrieval_chunks.py
+|   prepare_retrieval_eval.py
+|   publish_knowledge_base.py
+|   render_pdf_pages.py
+|   run_docling.py
+|   run_rag.py
+|   run_rag_benchmark.py
+|   search_chunks.py
+|   seed_fraud_categories.py
+|   test_chunk_category_model.py
+|   test_db_connection.py
+|   test_db_session.py
+|   test_document_chunk_model.py
+|   test_document_model.py
+|   test_document_version_model.py
+|   test_embedding_cache.py
+|   test_fraud_category_model.py
+|   test_generation_pipeline.py
+|   test_groq_inference.py
+|   test_knowledge_base_state_model.py
+|   test_knowledge_source_model.py
+|   test_llm_providers.py
+|   test_model_metadata.py
+|   test_rag_judge.py
+|   test_redis_connection.py
+|   test_retrieval_pipeline.py
+|   tune_retrieval.py
+|   weighted_rrf.py
+|   
+\---__pycache__
+        benchmark_ocr.cpython-312.pyc
+        benchmark_rag_cache.cpython-312.pyc
+        chunk_document.cpython-312.pyc
+        evaluate_chunks.cpython-312.pyc
+        evaluate_dataset.cpython-312.pyc
+        evaluate_heldout.cpython-312.pyc
+        evaluate_llm_reranking.cpython-312.pyc
+        evaluate_ocr.cpython-312.pyc
+        evaluate_rag_benchmark.cpython-312.pyc
+        evaluate_retrieval.cpython-312.pyc
+        extract_document.cpython-312.pyc
+        extract_native_text.cpython-312.pyc
+        finalize_retrieval_chunks.cpython-312.pyc
+        freeze_rag_dataset.cpython-312.pyc
+        generate_embeddings.cpython-312.pyc
+        ingest_embeddings.cpython-312.pyc
+        inspect_pdfs.cpython-312.pyc
+        label_retrieval_dataset.cpython-312.pyc
+        prepare_retrieval_chunks.cpython-312.pyc
+        prepare_retrieval_eval.cpython-312.pyc
+        publish_knowledge_base.cpython-312.pyc
+        render_pdf_pages.cpython-312.pyc
+        run_docling.cpython-312.pyc
+        run_ocr.cpython-312.pyc
+        run_rag.cpython-312.pyc
+        run_rag_benchmark.cpython-312.pyc
+        search_chunks.cpython-312.pyc
+        seed_fraud_categories.cpython-312.pyc
+        test_chunk_category_model.cpython-312.pyc
+        test_db_connection.cpython-312.pyc
+        test_db_session.cpython-312.pyc
+        test_document_chunk_model.cpython-312.pyc
+        test_document_model.cpython-312.pyc
+        test_document_version_model.cpython-312.pyc
+        test_embedding_cache.cpython-312.pyc
+        test_fraud_category_model.cpython-312.pyc
+        test_generation_pipeline.cpython-312.pyc
+        test_groq_inference.cpython-312.pyc
+        test_knowledge_base_state_model.cpython-312.pyc
+        test_knowledge_source_model.cpython-312.pyc
+        test_llm_providers.cpython-312.pyc
+        test_model_metadata.cpython-312.pyc
+        test_rag_judge.cpython-312.pyc
+        test_redis_connection.cpython-312.pyc
+        test_retrieval_pipeline.cpython-312.pyc
+        tune_retrieval.cpython-312.pyc
+        weighted_rrf.cpython-312.pyc
+        
+===== TESTS ===== 
+Folder PATH listing for volume Windows-SSD
+Volume serial number is 7203-4156
+C:\USERS\LENOVO\ONEDRIVE\DESKTOP\RESUME PROJECT[RAG]\BACKEND\CYBERSHIELD_AI\TESTS
+|   test_context_builder.py
+|   test_evaluation_metrics.py
+|   test_gemini_embeddings.py
+|   test_generation_foundation.py
+|   test_groq_reranker.py
+|   test_ingest_embeddings.py
+|   test_llm_orchestrator.py
+|   test_prompt_builder.py
+|   test_provider_utils.py
+|   test_rag_pipeline.py
+|   test_rank_fusion.py
+|   test_retrieval_orchestrator.py
+|   test_weighted_rrf.py
+|   
+\---__pycache__
+        test_context_builder.cpython-312.pyc
+        test_evaluation_metrics.cpython-312.pyc
+        test_gemini_embeddings.cpython-312.pyc
+        test_generation_foundation.cpython-312.pyc
+        test_groq_reranker.cpython-312.pyc
+        test_ingest_embeddings.cpython-312.pyc
+        test_llm_orchestrator.cpython-312.pyc
+        test_prompt_builder.cpython-312.pyc
+        test_provider_utils.cpython-312.pyc
+        test_rag_pipeline.cpython-312.pyc
+        test_rank_fusion.cpython-312.pyc
+        test_retrieval_orchestrator.cpython-312.pyc
+        test_weighted_rrf.cpython-312.pyc
+        
+===== APPLICATION ===== 
+Folder PATH listing for volume Windows-SSD
+Volume serial number is 7203-4156
+C:\USERS\LENOVO\ONEDRIVE\DESKTOP\RESUME PROJECT[RAG]\BACKEND\CYBERSHIELD_AI\APP
+|   main.py
+|   
++---api
+|   |   dependencies.py
+|   |   router.py
+|   |   
+|   \---routes
+|       |   health.py
+|       |   
+|       \---__pycache__
+|               health.cpython-312.pyc
+|               
++---core
+|   |   config.py
+|   |   fraud_taxonomy.py
+|   |   lifespan.py
+|   |   
+|   \---__pycache__
+|           config.cpython-312.pyc
+|           fraud_taxonomy.cpython-312.pyc
+|           lifespan.cpython-312.pyc
+|           
++---db
+|   |   database.py
+|   |   redis.py
+|   |   
+|   \---__pycache__
+|           database.cpython-312.pyc
+|           redis.cpython-312.pyc
+|           
++---models
+|   |   chunk_category.py
+|   |   document.py
+|   |   document_chunk.py
+|   |   document_version.py
+|   |   fraud_category.py
+|   |   knowledge_base_state.py
+|   |   knowledge_source.py
+|   |   __init__.py
+|   |   
+|   \---__pycache__
+|           chunk_category.cpython-312.pyc
+|           document.cpython-312.pyc
+|           document_chunk.cpython-312.pyc
+|           document_version.cpython-312.pyc
+|           fraud_category.cpython-312.pyc
+|           knowledge_base_state.cpython-312.pyc
+|           knowledge_source.cpython-312.pyc
+|           __init__.cpython-312.pyc
+|           
++---schemas
+|   |   health.py
+|   |   image_processing.py
+|   |   native_extraction.py
+|   |   ocr.py
+|   |   pdf_inspection.py
+|   |   
+|   \---__pycache__
+|           health.cpython-312.pyc
+|           image_processing.cpython-312.pyc
+|           native_extraction.cpython-312.pyc
+|           ocr.cpython-312.pyc
+|           pdf_inspection.cpython-312.pyc
+|           
++---services
+|   |   knowledge_base_state_service.py
+|   |   
+|   +---cache
+|   |   |   answer_cache.py
+|   |   |   embedding_cache.py
+|   |   |   retrieval_cache.py
+|   |   |   __init__.py
+|   |   |   
+|   |   \---__pycache__
+|   |           answer_cache.cpython-312.pyc
+|   |           embedding_cache.cpython-312.pyc
+|   |           retrieval_cache.cpython-312.pyc
+|   |           __init__.cpython-312.pyc
+|   |           
+|   +---embeddings
+|   |   |   gemini_embedder.py
+|   |   |   __init__.py
+|   |   |   
+|   |   \---__pycache__
+|   |           gemini_embedder.cpython-312.pyc
+|   |           __init__.cpython-312.pyc
+|   |           
+|   +---evaluation
+|   |   |   gemini_judge.py
+|   |   |   judge_prompt.py
+|   |   |   judge_schemas.py
+|   |   |   metrics.py
+|   |   |   
+|   |   \---__pycache__
+|   |           gemini_judge.cpython-312.pyc
+|   |           judge_prompt.cpython-312.pyc
+|   |           judge_schemas.cpython-312.pyc
+|   |           metrics.cpython-312.pyc
+|   |           
+|   +---generation
+|   |   |   citation_validator.py
+|   |   |   context_builder.py
+|   |   |   context_schemas.py
+|   |   |   exceptions.py
+|   |   |   generation_config.py
+|   |   |   generation_schemas.py
+|   |   |   llm_orchestrator.py
+|   |   |   prompt_builder.py
+|   |   |   __init__.py
+|   |   |   
+|   |   +---providers
+|   |   |   |   base_provider.py
+|   |   |   |   gemini_provider.py
+|   |   |   |   groq_provider.py
+|   |   |   |   provider_utils.py
+|   |   |   |   __init__.py
+|   |   |   |   
+|   |   |   \---__pycache__
+|   |   |           base_provider.cpython-312.pyc
+|   |   |           gemini_provider.cpython-312.pyc
+|   |   |           groq_provider.cpython-312.pyc
+|   |   |           provider_utils.cpython-312.pyc
+|   |   |           __init__.cpython-312.pyc
+|   |   |           
+|   |   \---__pycache__
+|   |           citation_validator.cpython-312.pyc
+|   |           context_builder.cpython-312.pyc
+|   |           context_schemas.cpython-312.pyc
+|   |           exceptions.cpython-312.pyc
+|   |           generation_config.cpython-312.pyc
+|   |           generation_schemas.cpython-312.pyc
+|   |           llm_orchestrator.cpython-312.pyc
+|   |           prompt_builder.cpython-312.pyc
+|   |           __init__.cpython-312.pyc
+|   |           
+|   +---ingestion
+|   |   |   docling_extractor.py
+|   |   |   document_chunker.py
+|   |   |   image_preprocessor.py
+|   |   |   native_text_extractor.py
+|   |   |   page_renderer.py
+|   |   |   pdf_inspector.py
+|   |   |   vector_store.py
+|   |   |   __init__.py
+|   |   |   
+|   |   \---__pycache__
+|   |           docling_extractor.cpython-312.pyc
+|   |           document_chunker.cpython-312.pyc
+|   |           image_preprocessor.cpython-312.pyc
+|   |           native_text_extractor.cpython-312.pyc
+|   |           page_renderer.cpython-312.pyc
+|   |           pdf_inspector.cpython-312.pyc
+|   |           vector_store.cpython-312.pyc
+|   |           __init__.cpython-312.pyc
+|   |           
+|   +---knowledge_base
+|   |   |   publication_schemas.py
+|   |   |   publication_service.py
+|   |   |   __init__.py
+|   |   |   
+|   |   \---__pycache__
+|   |           publication_schemas.cpython-312.pyc
+|   |           publication_service.cpython-312.pyc
+|   |           __init__.cpython-312.pyc
+|   |           
+|   +---rag
+|   |   |   evaluation_schemas.py
+|   |   |   rag_pipeline.py
+|   |   |   rag_schemas.py
+|   |   |   __init__.py
+|   |   |   
+|   |   \---__pycache__
+|   |           evaluation_schemas.cpython-312.pyc
+|   |           rag_pipeline.cpython-312.pyc
+|   |           rag_schemas.cpython-312.pyc
+|   |           __init__.cpython-312.pyc
+|   |           
+|   \---retrieval
+|       |   groq_reranker.py
+|       |   metrics.py
+|       |   published_corpus.py
+|       |   rank_fusion.py
+|       |   retrieval_adapters.py
+|       |   retrieval_config.py
+|       |   retrieval_orchestrator.py
+|       |   retrieval_schemas.py
+|       |   retriever.py
+|       |   
+|       \---__pycache__
+|               groq_reranker.cpython-312.pyc
+|               metrics.cpython-312.pyc
+|               published_corpus.cpython-312.pyc
+|               rank_fusion.cpython-312.pyc
+|               retrieval_adapters.cpython-312.pyc
+|               retrieval_config.cpython-312.pyc
+|               retrieval_orchestrator.cpython-312.pyc
+|               retrieval_schemas.cpython-312.pyc
+|               retriever.cpython-312.pyc
+|               
++---utils
+|   |   hashing.py
+|   |   
+|   \---__pycache__
+|           hashing.cpython-312.pyc
+|           
+\---__pycache__
+        main.cpython-312.pyc
+        
+===== GIT STATUS ===== 
+ M .gitignore
+ D data/evaluation/ocr/OCR_EVALUATION_CHECKPOINT.md
+ D data/evaluation/ocr/ground_truth/cyber_safety_page_07.txt
+ D data/evaluation/ocr/ground_truth/cyber_safety_page_25.txt
+ D data/evaluation/ocr/ground_truth/cyber_safety_page_30.txt
+ D data/evaluation/ocr/ground_truth/cyber_safety_page_32.txt
+ D data/evaluation/ocr/manifest.json
+ D data/evaluation/ocr/predictions/docling/page_0007.ocr.json
+ D data/evaluation/ocr/predictions/docling/page_0025.ocr.json
+ D data/evaluation/ocr/predictions/docling/page_0030.ocr.json
+ D data/evaluation/ocr/predictions/docling/page_0032.ocr.json
+ D data/evaluation/ocr/results/docling_evaluation.json
+ D data/evaluation/ocr/results/gpu_metrics.csv
+ D data/evaluation/ocr/results/paddleocr_evaluation.json
+ D data/evaluation/ocr/results/paddleocr_reference_baseline.json
+ M requirements.txt
+?? app/services/cache/
+?? app/services/evaluation/
+?? app/services/generation/
+?? app/services/ingestion/vector_store.py
+?? app/services/knowledge_base/
+?? app/services/rag/
+?? app/services/retrieval/
+?? data/evaluation/cache/
+?? data/evaluation/generation/
+?? data/evaluation/ingestion/
+?? data/evaluation/rag/
+?? data/evaluation/retrieval/
+?? dataset_review.txt
+?? docs/21_POSTGRESQL_PGVECTOR_INGESTION.md
+?? docs/26_HELDOUT_RETRIEVAL_EVALUATION.md
+?? docs/29_LLM_ORCHESTRATION_AND_FALLBACK.md
+?? docs/30_END_TO_END_RAG_PIPELINE.md
+?? docs/31_RAG_ANSWER_QUALITY_EVALUATION.md
+?? docs/33_REDIS_CACHING_AND_CACHE_INVALIDATION.md
+?? project_audit.txt
+?? scripts/benchmark_rag_cache.py
+?? scripts/evaluate_heldout.py
+?? scripts/evaluate_llm_reranking.py
+?? scripts/evaluate_rag_benchmark.py
+?? scripts/evaluate_retrieval.py
+?? scripts/freeze_rag_dataset.py
+?? scripts/ingest_embeddings.py
+?? scripts/label_retrieval_dataset.py
+?? scripts/prepare_retrieval_eval.py
+?? scripts/publish_knowledge_base.py
+?? scripts/run_rag.py
+?? scripts/run_rag_benchmark.py
+?? scripts/search_chunks.py
+?? scripts/test_embedding_cache.py
+?? scripts/test_generation_pipeline.py
+?? scripts/test_groq_inference.py
+?? scripts/test_llm_providers.py
+?? scripts/test_rag_judge.py
+?? scripts/test_retrieval_pipeline.py
+?? scripts/tune_retrieval.py
+?? scripts/weighted_rrf.py
+?? tests/test_context_builder.py
+?? tests/test_evaluation_metrics.py
+?? tests/test_generation_foundation.py
+?? tests/test_groq_reranker.py
+?? tests/test_ingest_embeddings.py
+?? tests/test_llm_orchestrator.py
+?? tests/test_prompt_builder.py
+?? tests/test_provider_utils.py
+?? tests/test_rag_pipeline.py
+?? tests/test_rank_fusion.py
+?? tests/test_retrieval_orchestrator.py
+?? tests/test_weighted_rrf.py

@@ -1,0 +1,594 @@
+{
+  "schema_version": "rag-trace-v1",
+  "created_at": "2026-12-15T19:38:10.703000Z",
+  "request": {
+    "query": "How can students protect their privacy on social media?",
+    "enable_reranking": null
+  },
+  "retrieval": {
+    "request_id": "d05de62f-ebcb-42b0-813c-d16d7774ee58",
+    "query": "How can students protect their privacy on social media?",
+    "strategy": "dense_reranked",
+    "embedding_model": "gemini-embedding-2",
+    "reranker_model": "openai/gpt-oss-20b",
+    "chunks": [
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:29",
+        "content": "How it works?\nConcerned about cyber threats on social networking platforms? Don't worry… with awareness and precautions you can safeguard yourself and use social networking sites safely. You need to be\ncareful and follow safeguards to protect yourself and your friends against such frauds.\nLet's discuss how you can protect yourself and your social media accounts. Don't forget to share these suggestions with your family and friends.\nFirst important step is to safeguard your own social networking account so that it is not hacked or compromised. For this you must use a complex password and change it periodically.\nDo you know that most of the social media sites and email service providers give you an option of two factor authentication to login in to your account? You can go to settings and activate two factor authentication. This means you will need to type your password and One\nTime Password (OTP) received on your mobile to login to your account. It is a good safety feature and should be used for all your accounts.\nNever share password of your social media account with anyone. Sharing password may compromise your account.\nWhatever you post on social networking sites can be visible to everyone unless you restrict the access of your posts to your friends/followers. You must change the privacy settings of your social media account and ensure that your updates/posts, etc. are visible to your friends/followers only.\nAvoid accepting friend request from unknown people. Before accepting a friend request try to see how many other people are following or are in friend's list of the requestor.\nCybercriminals can create fake account of your known person so be careful.\nWhatever you post on social media generally remains there. Be careful before posting anything on social media. Think if the information can be shared with everyone. Never share your personal details such as address, phone number, date of birth, etc. on social media sites.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 35,
+        "page_end": 36,
+        "dense_score": 0.7041366863861797,
+        "original_rank": 3,
+        "final_rank": 1,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "87eaad27840734c45fd954621da8b5dcc619ff95f9a9eb83b54fd5b05d5fdfa8"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            35,
+            36
+          ],
+          "doc_item_refs": [
+            "#/texts/295",
+            "#/texts/296",
+            "#/texts/297",
+            "#/texts/298",
+            "#/texts/299",
+            "#/texts/300",
+            "#/texts/301",
+            "#/texts/302",
+            "#/texts/304",
+            "#/texts/305",
+            "#/texts/306"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            29
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/295",
+            "#/texts/296",
+            "#/texts/297",
+            "#/texts/298",
+            "#/texts/299",
+            "#/texts/300",
+            "#/texts/301",
+            "#/texts/302",
+            "#/texts/304",
+            "#/texts/305",
+            "#/texts/306"
+          ]
+        },
+        "chunk_id": "84c0eef2-b610-4fdb-b5c8-4fa954b1ff33",
+        "chunk_index": 29,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      },
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:9",
+        "content": "CYBER BULLYING\nDon't share your personal information like date of birth, address, and phone number on social media or other online platforms. You can go to privacy settings on social media platforms to select who can access your posts online. Try to restrict access of your profile to your friends only. Picture stories for example on a particular platform are public by default.\nRemember what you post online remains there so it is important to be careful and not to share your phone number and other personal details in comments or posts on social mediaplatforms\nNever install unwanted Software and Apps like dating App,\n- online games, etc. from unknown sources. You should be very careful while chatting in the chat rooms. Never share\npersonal details in the chat room and limit your identity.\nIf you feel hurt after reading a post from a friend or a stranger, don't react with aggressive reply. It may encourage the bully to keep posting such messages. If hurtful post/message is from your friend, you can request him not to do it again. If you are repeatedly getting such messages/ post, please inform your parents or elders immediately so that they can support you.\nAlso, please remember that as a good netizen you should never share mean comments or hurtful messages or embarrassing pictures/videos online. Please be careful and check if your post/comment /videos can be embarrassing for your friend or anyone else. If so, please don't post. You should not become a cyber bully yourself as it is a punishable offence. It adversely impacts the victim.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "CYBER BULLYING",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 12,
+        "page_end": 13,
+        "dense_score": 0.724204106581488,
+        "original_rank": 1,
+        "final_rank": 2,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "84822fb367c9202b1c0c4299a1354bd28faddb617e251a9c4ae54479a6d5188a"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            12,
+            13
+          ],
+          "doc_item_refs": [
+            "#/texts/100",
+            "#/texts/101",
+            "#/texts/94",
+            "#/texts/95",
+            "#/texts/96",
+            "#/texts/97",
+            "#/texts/99"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            9
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/100",
+            "#/texts/101",
+            "#/texts/94",
+            "#/texts/95",
+            "#/texts/96",
+            "#/texts/97",
+            "#/texts/99"
+          ]
+        },
+        "chunk_id": "a4e9b49b-f783-45b1-b015-81ec17c9a8a2",
+        "chunk_index": 9,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      },
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13",
+        "content": "Cyber Grooming\nDon't accept friend request from unknown people on social media platforms. Cyber groomer can even create a fake account to befriend victims.\nDon't share your personal information like date of birth, address, phone number and school name on social media or other online platforms. You can go to privacy settings on social media platforms to select who can access your posts online. Try to restrict access of your profile to your friends only.\nBe cautious when your chat partner gives you many compliments regarding your appearance in just a short span of your acquaintance.\nAvoid talking to people who asks you questions related to your physical or sexual experiences. You can tell the person to stop asking you such questions as you feel uncomfortable. If they continue to do the same, immediately inform your parents.\nDo not talk to people who ask you to share your sexually explicit photographs or videos. If you share your sexually explicit photos or videos with someone, the person can share those photos with others or post them on social media. They can also blackmail you.\nNever turn on your webcam while your chat partner does not connects to the webcam\nTalk to your elders or parents, if your chat partner suggests to keep your conversation with them a secret.\nDo not go to meet a person whom you met online alone. Always take a friend or an elder person with you.\nNever install unwanted Software and Apps like dating App, online games, etc. from unknown sources. You should be very careful while chatting in the chat rooms. Never share personal details in the chat room and limit your identity.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "Cyber Grooming",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 16,
+        "page_end": 17,
+        "dense_score": 0.7173364849096326,
+        "original_rank": 2,
+        "final_rank": 3,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "2810109e16ac382b9da685fb7cb6c3c7db909ee4c4527ab0a15a03c5f7d5bf7e"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            16,
+            17
+          ],
+          "doc_item_refs": [
+            "#/texts/131",
+            "#/texts/132",
+            "#/texts/133",
+            "#/texts/134",
+            "#/texts/136",
+            "#/texts/137",
+            "#/texts/138",
+            "#/texts/139",
+            "#/texts/140"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            13
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/131",
+            "#/texts/132",
+            "#/texts/133",
+            "#/texts/134",
+            "#/texts/136",
+            "#/texts/137",
+            "#/texts/138",
+            "#/texts/139",
+            "#/texts/140"
+          ]
+        },
+        "chunk_id": "33648595-0d0c-46ab-87e5-c06892d6df90",
+        "chunk_index": 13,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      },
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:8",
+        "content": "CYBER BULLYING\nCyber bullying is one of the common cyber threats being faced by children and young people. Though cyber bullying can impact anyone yet due to limited understanding about cyber threats, children become easy victims of cyber bullying.\nCyber bullying means using internet or mobile technology to intentionally harass or bully someone by sending rude, mean or hurtful messages, comments and images/videos. A cyber bully can use text messages, emails, social media platforms, web pages, chat rooms,etc. to bully others.\nDo you know that initially we don't even realize that someone is bullying us online? A cyber bully can be a known person, friend, relative or even an unknown person whom we met online on social media platform or a chat room, gaming portal, etc. The\nmagnitude of cyber bullying can range from sending rude and hurtful messages, spreading embarrassing rumours to direct threats, stalking, etc.\nThe consequences of cyber bullying on children are manifold. There can be physical, emotional and psychological consequences that can not only impact the academic performance of students but affect their daily life to agreat extent.\nConcerned about cyber bullying? Don't worry.…. with awareness and precautions you can use internet and mobile technology without any fear. You need to be careful and follow safeguards to protect yourself\nand your friends against cyber bullying.\nLet's discuss how you can protect yourself from becoming a victim of cyber bullying\nDon't accept friend requests from unknown people on social media platforms. Cyber bully can even create a fake account to befriend victims. As a rule of the thumb, only add people online whom you know offline",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "CYBER BULLYING",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 11,
+        "page_end": 12,
+        "dense_score": 0.6646846527505507,
+        "original_rank": 5,
+        "final_rank": 4,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "20eac4c20eb862264de45452886f34f028bbbffeb7aec4aaaf0b13291337ecba"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            11,
+            12
+          ],
+          "doc_item_refs": [
+            "#/texts/84",
+            "#/texts/85",
+            "#/texts/86",
+            "#/texts/87",
+            "#/texts/89",
+            "#/texts/90",
+            "#/texts/91",
+            "#/texts/92",
+            "#/texts/93"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            8
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/84",
+            "#/texts/85",
+            "#/texts/86",
+            "#/texts/87",
+            "#/texts/89",
+            "#/texts/90",
+            "#/texts/91",
+            "#/texts/92",
+            "#/texts/93"
+          ]
+        },
+        "chunk_id": "8895f072-59e7-42dc-a702-c0c38452f2bd",
+        "chunk_index": 8,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      },
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:28",
+        "content": "How it works?\nIf you find that your bank account or card details are compromised/stolen by someone or your debit or credit card is lost, call the bank immediately and block your card/account immediately. If unauthorized transactions have taken place, youmustlodgeaformal complaint at your nearest police station.\nSocial networking sites such as Facebook,Twitter, Instagram, Snapchat, etc., are extensively used by all of us. We love sharing an update or a selfie or pictures with our friends and relatives. We love receiving likes and comments on our posts/pictures and updates. While social networking sites have helped us in connecting with our friends and relatives easily, there are serious cyber threats that can impact us if we are not careful.\nHow it works?\nCyber criminals and cyber bullies can use social networking platforms to harm us. Let us learn about common cyber threats related to social networking\nsites which can impact anyone of us.\nCyber criminal can create your fake account on social media and use it to share negative things and inappropriate content to harm your image or for other illegal purposes. This is a very real threat and can impact anyone. It is easy to create a social media account using any email id. These days our pictures, email id, date of birth and other details are easily available online. Cyber criminals can use these details to create our fake account.\nCyber bullying is very common on social media platforms. Cyber bullies can use social media to send rude or hurtful messages to demean or hurt you.\nOnline frauds can be triggered through links shared on social networking sites. Cyber criminals share a post with a malicious link or a malware. If you click on the link, your computer or mobile can be infected or compromised.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 33,
+        "page_end": 35,
+        "dense_score": 0.6640910110419964,
+        "original_rank": 6,
+        "final_rank": 5,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "82e5e095d4656c518dcb413f9a8b5a7862cc3ec91d93217c1c665e75a85d48d2"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            33,
+            34,
+            35
+          ],
+          "doc_item_refs": [
+            "#/texts/280",
+            "#/texts/287",
+            "#/texts/288",
+            "#/texts/289",
+            "#/texts/290",
+            "#/texts/291",
+            "#/texts/293",
+            "#/texts/294"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            28
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/280",
+            "#/texts/287",
+            "#/texts/288",
+            "#/texts/289",
+            "#/texts/290",
+            "#/texts/291",
+            "#/texts/293",
+            "#/texts/294"
+          ]
+        },
+        "chunk_id": "27baea2f-3d03-48f3-8078-ae4286483f92",
+        "chunk_index": 28,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      }
+    ],
+    "diagnostics": {
+      "embedding_latency_ms": 619.9372000119183,
+      "retrieval_latency_ms": 107.06890001893044,
+      "reranking_latency_ms": 903.0938000069,
+      "total_latency_ms": 1630.3059000056237,
+      "candidate_count": 10,
+      "final_chunk_count": 5,
+      "reranking_attempted": true,
+      "reranking_applied": true,
+      "input_tokens": 3557,
+      "output_tokens": 116,
+      "fallback_reason": null
+    }
+  },
+  "context": {
+    "request_id": "d05de62f-ebcb-42b0-813c-d16d7774ee58",
+    "query": "How can students protect their privacy on social media?",
+    "context_json": "[{\"citation_id\":\"S1\",\"content\":\"How it works?\\nConcerned about cyber threats on social networking platforms? Don't worry… with awareness and precautions you can safeguard yourself and use social networking sites safely. You need to be\\ncareful and follow safeguards to protect yourself and your friends against such frauds.\\nLet's discuss how you can protect yourself and your social media accounts. Don't forget to share these suggestions with your family and friends.\\nFirst important step is to safeguard your own social networking account so that it is not hacked or compromised. For this you must use a complex password and change it periodically.\\nDo you know that most of the social media sites and email service providers give you an option of two factor authentication to login in to your account? You can go to settings and activate two factor authentication. This means you will need to type your password and One\\nTime Password (OTP) received on your mobile to login to your account. It is a good safety feature and should be used for all your accounts.\\nNever share password of your social media account with anyone. Sharing password may compromise your account.\\nWhatever you post on social networking sites can be visible to everyone unless you restrict the access of your posts to your friends/followers. You must change the privacy settings of your social media account and ensure that your updates/posts, etc. are visible to your friends/followers only.\\nAvoid accepting friend request from unknown people. Before accepting a friend request try to see how many other people are following or are in friend's list of the requestor.\\nCybercriminals can create fake account of your known person so be careful.\\nWhatever you post on social media generally remains there. Be careful before posting anything on social media. Think if the information can be shared with everyone. Never share your personal details such as address, phone number, date of birth, etc. on social media sites.\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"How it works?\",\"page_numbers\":[35,36]},{\"citation_id\":\"S2\",\"content\":\"CYBER BULLYING\\nDon't share your personal information like date of birth, address, and phone number on social media or other online platforms. You can go to privacy settings on social media platforms to select who can access your posts online. Try to restrict access of your profile to your friends only. Picture stories for example on a particular platform are public by default.\\nRemember what you post online remains there so it is important to be careful and not to share your phone number and other personal details in comments or posts on social mediaplatforms\\nNever install unwanted Software and Apps like dating App,\\n- online games, etc. from unknown sources. You should be very careful while chatting in the chat rooms. Never share\\npersonal details in the chat room and limit your identity.\\nIf you feel hurt after reading a post from a friend or a stranger, don't react with aggressive reply. It may encourage the bully to keep posting such messages. If hurtful post/message is from your friend, you can request him not to do it again. If you are repeatedly getting such messages/ post, please inform your parents or elders immediately so that they can support you.\\nAlso, please remember that as a good netizen you should never share mean comments or hurtful messages or embarrassing pictures/videos online. Please be careful and check if your post/comment /videos can be embarrassing for your friend or anyone else. If so, please don't post. You should not become a cyber bully yourself as it is a punishable offence. It adversely impacts the victim.\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"CYBER BULLYING\",\"page_numbers\":[12,13]},{\"citation_id\":\"S3\",\"content\":\"Cyber Grooming\\nDon't accept friend request from unknown people on social media platforms. Cyber groomer can even create a fake account to befriend victims.\\nDon't share your personal information like date of birth, address, phone number and school name on social media or other online platforms. You can go to privacy settings on social media platforms to select who can access your posts online. Try to restrict access of your profile to your friends only.\\nBe cautious when your chat partner gives you many compliments regarding your appearance in just a short span of your acquaintance.\\nAvoid talking to people who asks you questions related to your physical or sexual experiences. You can tell the person to stop asking you such questions as you feel uncomfortable. If they continue to do the same, immediately inform your parents.\\nDo not talk to people who ask you to share your sexually explicit photographs or videos. If you share your sexually explicit photos or videos with someone, the person can share those photos with others or post them on social media. They can also blackmail you.\\nNever turn on your webcam while your chat partner does not connects to the webcam\\nTalk to your elders or parents, if your chat partner suggests to keep your conversation with them a secret.\\nDo not go to meet a person whom you met online alone. Always take a friend or an elder person with you.\\nNever install unwanted Software and Apps like dating App, online games, etc. from unknown sources. You should be very careful while chatting in the chat rooms. Never share personal details in the chat room and limit your identity.\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"Cyber Grooming\",\"page_numbers\":[16,17]},{\"citation_id\":\"S4\",\"content\":\"CYBER BULLYING\\nCyber bullying is one of the common cyber threats being faced by children and young people. Though cyber bullying can impact anyone yet due to limited understanding about cyber threats, children become easy victims of cyber bullying.\\nCyber bullying means using internet or mobile technology to intentionally harass or bully someone by sending rude, mean or hurtful messages, comments and images/videos. A cyber bully can use text messages, emails, social media platforms, web pages, chat rooms,etc. to bully others.\\nDo you know that initially we don't even realize that someone is bullying us online? A cyber bully can be a known person, friend, relative or even an unknown person whom we met online on social media platform or a chat room, gaming portal, etc. The\\nmagnitude of cyber bullying can range from sending rude and hurtful messages, spreading embarrassing rumours to direct threats, stalking, etc.\\nThe consequences of cyber bullying on children are manifold. There can be physical, emotional and psychological consequences that can not only impact the academic performance of students but affect their daily life to agreat extent.\\nConcerned about cyber bullying? Don't worry.…. with awareness and precautions you can use internet and mobile technology without any fear. You need to be careful and follow safeguards to protect yourself\\nand your friends against cyber bullying.\\nLet's discuss how you can protect yourself from becoming a victim of cyber bullying\\nDon't accept friend requests from unknown people on social media platforms. Cyber bully can even create a fake account to befriend victims. As a rule of the thumb, only add people online whom you know offline\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"CYBER BULLYING\",\"page_numbers\":[11,12]},{\"citation_id\":\"S5\",\"content\":\"How it works?\\nIf you find that your bank account or card details are compromised/stolen by someone or your debit or credit card is lost, call the bank immediately and block your card/account immediately. If unauthorized transactions have taken place, youmustlodgeaformal complaint at your nearest police station.\\nSocial networking sites such as Facebook,Twitter, Instagram, Snapchat, etc., are extensively used by all of us. We love sharing an update or a selfie or pictures with our friends and relatives. We love receiving likes and comments on our posts/pictures and updates. While social networking sites have helped us in connecting with our friends and relatives easily, there are serious cyber threats that can impact us if we are not careful.\\nHow it works?\\nCyber criminals and cyber bullies can use social networking platforms to harm us. Let us learn about common cyber threats related to social networking\\nsites which can impact anyone of us.\\nCyber criminal can create your fake account on social media and use it to share negative things and inappropriate content to harm your image or for other illegal purposes. This is a very real threat and can impact anyone. It is easy to create a social media account using any email id. These days our pictures, email id, date of birth and other details are easily available online. Cyber criminals can use these details to create our fake account.\\nCyber bullying is very common on social media platforms. Cyber bullies can use social media to send rude or hurtful messages to demean or hurt you.\\nOnline frauds can be triggered through links shared on social networking sites. Cyber criminals share a post with a malicious link or a malware. If you click on the link, your computer or mobile can be infected or compromised.\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"How it works?\",\"page_numbers\":[33,34,35]}]",
+    "passages": [
+      {
+        "citation_id": "S1",
+        "content": "How it works?\nConcerned about cyber threats on social networking platforms? Don't worry… with awareness and precautions you can safeguard yourself and use social networking sites safely. You need to be\ncareful and follow safeguards to protect yourself and your friends against such frauds.\nLet's discuss how you can protect yourself and your social media accounts. Don't forget to share these suggestions with your family and friends.\nFirst important step is to safeguard your own social networking account so that it is not hacked or compromised. For this you must use a complex password and change it periodically.\nDo you know that most of the social media sites and email service providers give you an option of two factor authentication to login in to your account? You can go to settings and activate two factor authentication. This means you will need to type your password and One\nTime Password (OTP) received on your mobile to login to your account. It is a good safety feature and should be used for all your accounts.\nNever share password of your social media account with anyone. Sharing password may compromise your account.\nWhatever you post on social networking sites can be visible to everyone unless you restrict the access of your posts to your friends/followers. You must change the privacy settings of your social media account and ensure that your updates/posts, etc. are visible to your friends/followers only.\nAvoid accepting friend request from unknown people. Before accepting a friend request try to see how many other people are following or are in friend's list of the requestor.\nCybercriminals can create fake account of your known person so be careful.\nWhatever you post on social media generally remains there. Be careful before posting anything on social media. Think if the information can be shared with everyone. Never share your personal details such as address, phone number, date of birth, etc. on social media sites.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "page_numbers": [
+          35,
+          36
+        ]
+      },
+      {
+        "citation_id": "S2",
+        "content": "CYBER BULLYING\nDon't share your personal information like date of birth, address, and phone number on social media or other online platforms. You can go to privacy settings on social media platforms to select who can access your posts online. Try to restrict access of your profile to your friends only. Picture stories for example on a particular platform are public by default.\nRemember what you post online remains there so it is important to be careful and not to share your phone number and other personal details in comments or posts on social mediaplatforms\nNever install unwanted Software and Apps like dating App,\n- online games, etc. from unknown sources. You should be very careful while chatting in the chat rooms. Never share\npersonal details in the chat room and limit your identity.\nIf you feel hurt after reading a post from a friend or a stranger, don't react with aggressive reply. It may encourage the bully to keep posting such messages. If hurtful post/message is from your friend, you can request him not to do it again. If you are repeatedly getting such messages/ post, please inform your parents or elders immediately so that they can support you.\nAlso, please remember that as a good netizen you should never share mean comments or hurtful messages or embarrassing pictures/videos online. Please be careful and check if your post/comment /videos can be embarrassing for your friend or anyone else. If so, please don't post. You should not become a cyber bully yourself as it is a punishable offence. It adversely impacts the victim.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "CYBER BULLYING",
+        "page_numbers": [
+          12,
+          13
+        ]
+      },
+      {
+        "citation_id": "S3",
+        "content": "Cyber Grooming\nDon't accept friend request from unknown people on social media platforms. Cyber groomer can even create a fake account to befriend victims.\nDon't share your personal information like date of birth, address, phone number and school name on social media or other online platforms. You can go to privacy settings on social media platforms to select who can access your posts online. Try to restrict access of your profile to your friends only.\nBe cautious when your chat partner gives you many compliments regarding your appearance in just a short span of your acquaintance.\nAvoid talking to people who asks you questions related to your physical or sexual experiences. You can tell the person to stop asking you such questions as you feel uncomfortable. If they continue to do the same, immediately inform your parents.\nDo not talk to people who ask you to share your sexually explicit photographs or videos. If you share your sexually explicit photos or videos with someone, the person can share those photos with others or post them on social media. They can also blackmail you.\nNever turn on your webcam while your chat partner does not connects to the webcam\nTalk to your elders or parents, if your chat partner suggests to keep your conversation with them a secret.\nDo not go to meet a person whom you met online alone. Always take a friend or an elder person with you.\nNever install unwanted Software and Apps like dating App, online games, etc. from unknown sources. You should be very careful while chatting in the chat rooms. Never share personal details in the chat room and limit your identity.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "Cyber Grooming",
+        "page_numbers": [
+          16,
+          17
+        ]
+      },
+      {
+        "citation_id": "S4",
+        "content": "CYBER BULLYING\nCyber bullying is one of the common cyber threats being faced by children and young people. Though cyber bullying can impact anyone yet due to limited understanding about cyber threats, children become easy victims of cyber bullying.\nCyber bullying means using internet or mobile technology to intentionally harass or bully someone by sending rude, mean or hurtful messages, comments and images/videos. A cyber bully can use text messages, emails, social media platforms, web pages, chat rooms,etc. to bully others.\nDo you know that initially we don't even realize that someone is bullying us online? A cyber bully can be a known person, friend, relative or even an unknown person whom we met online on social media platform or a chat room, gaming portal, etc. The\nmagnitude of cyber bullying can range from sending rude and hurtful messages, spreading embarrassing rumours to direct threats, stalking, etc.\nThe consequences of cyber bullying on children are manifold. There can be physical, emotional and psychological consequences that can not only impact the academic performance of students but affect their daily life to agreat extent.\nConcerned about cyber bullying? Don't worry.…. with awareness and precautions you can use internet and mobile technology without any fear. You need to be careful and follow safeguards to protect yourself\nand your friends against cyber bullying.\nLet's discuss how you can protect yourself from becoming a victim of cyber bullying\nDon't accept friend requests from unknown people on social media platforms. Cyber bully can even create a fake account to befriend victims. As a rule of the thumb, only add people online whom you know offline",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "CYBER BULLYING",
+        "page_numbers": [
+          11,
+          12
+        ]
+      },
+      {
+        "citation_id": "S5",
+        "content": "How it works?\nIf you find that your bank account or card details are compromised/stolen by someone or your debit or credit card is lost, call the bank immediately and block your card/account immediately. If unauthorized transactions have taken place, youmustlodgeaformal complaint at your nearest police station.\nSocial networking sites such as Facebook,Twitter, Instagram, Snapchat, etc., are extensively used by all of us. We love sharing an update or a selfie or pictures with our friends and relatives. We love receiving likes and comments on our posts/pictures and updates. While social networking sites have helped us in connecting with our friends and relatives easily, there are serious cyber threats that can impact us if we are not careful.\nHow it works?\nCyber criminals and cyber bullies can use social networking platforms to harm us. Let us learn about common cyber threats related to social networking\nsites which can impact anyone of us.\nCyber criminal can create your fake account on social media and use it to share negative things and inappropriate content to harm your image or for other illegal purposes. This is a very real threat and can impact anyone. It is easy to create a social media account using any email id. These days our pictures, email id, date of birth and other details are easily available online. Cyber criminals can use these details to create our fake account.\nCyber bullying is very common on social media platforms. Cyber bullies can use social media to send rude or hurtful messages to demean or hurt you.\nOnline frauds can be triggered through links shared on social networking sites. Cyber criminals share a post with a malicious link or a malware. If you click on the link, your computer or mobile can be infected or compromised.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "page_numbers": [
+          33,
+          34,
+          35
+        ]
+      }
+    ],
+    "sources": {
+      "S1": {
+        "citation_id": "S1",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:29",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          35,
+          36
+        ],
+        "retrieval_rank": 1
+      },
+      "S2": {
+        "citation_id": "S2",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:9",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "CYBER BULLYING",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          12,
+          13
+        ],
+        "retrieval_rank": 2
+      },
+      "S3": {
+        "citation_id": "S3",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "Cyber Grooming",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          16,
+          17
+        ],
+        "retrieval_rank": 3
+      },
+      "S4": {
+        "citation_id": "S4",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:8",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "CYBER BULLYING",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          11,
+          12
+        ],
+        "retrieval_rank": 4
+      },
+      "S5": {
+        "citation_id": "S5",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:28",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          33,
+          34,
+          35
+        ],
+        "retrieval_rank": 5
+      }
+    },
+    "diagnostics": {
+      "input_chunk_count": 5,
+      "included_chunk_count": 5,
+      "duplicate_chunk_count": 0,
+      "omitted_chunk_count": 0,
+      "context_characters": 9450,
+      "character_budget": 16000
+    }
+  },
+  "response": {
+    "request_id": "d05de62f-ebcb-42b0-813c-d16d7774ee58",
+    "query": "How can students protect their privacy on social media?",
+    "status": "success",
+    "answer": "Students can protect their privacy on social media by:\n- Using a strong, unique password and changing it regularly [S1].\n- Enabling two‑factor authentication so a one‑time code is required in addition to the password [S1].\n- Keeping the password private and never sharing it with anyone [S1].\n- Adjusting privacy settings so that posts and profile information are visible only to friends or approved followers [S1, S2].\n- Restricting who can send friend requests and only accepting requests from people they know offline [S1, S4].\n- Avoiding the posting of personal details such as address, phone number, date of birth, or school name, because anything posted can remain online permanently [S1, S2, S3].\n- Thinking carefully before sharing any photo, video, or comment, and considering whether it could be embarrassing or used against them later [S1, S2].\n- Regularly reviewing account activity and revoking access for apps or services they no longer use [S1].",
+    "sources": [
+      {
+        "citation_id": "S1",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:29",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          35,
+          36
+        ],
+        "retrieval_rank": 1
+      },
+      {
+        "citation_id": "S2",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:9",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "CYBER BULLYING",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          12,
+          13
+        ],
+        "retrieval_rank": 2
+      },
+      {
+        "citation_id": "S4",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:8",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "CYBER BULLYING",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          11,
+          12
+        ],
+        "retrieval_rank": 4
+      },
+      {
+        "citation_id": "S3",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "Cyber Grooming",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          16,
+          17
+        ],
+        "retrieval_rank": 3
+      }
+    ],
+    "generation": {
+      "request_id": "d05de62f-ebcb-42b0-813c-d16d7774ee58",
+      "status": "success",
+      "answer": "Students can protect their privacy on social media by:\n- Using a strong, unique password and changing it regularly [S1].\n- Enabling two‑factor authentication so a one‑time code is required in addition to the password [S1].\n- Keeping the password private and never sharing it with anyone [S1].\n- Adjusting privacy settings so that posts and profile information are visible only to friends or approved followers [S1, S2].\n- Restricting who can send friend requests and only accepting requests from people they know offline [S1, S4].\n- Avoiding the posting of personal details such as address, phone number, date of birth, or school name, because anything posted can remain online permanently [S1, S2, S3].\n- Thinking carefully before sharing any photo, video, or comment, and considering whether it could be embarrassing or used against them later [S1, S2].\n- Regularly reviewing account activity and revoking access for apps or services they no longer use [S1].",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "cited_ids": [
+        "S1",
+        "S2",
+        "S4",
+        "S3"
+      ],
+      "error_code": null,
+      "diagnostics": {
+        "attempts": [
+          {
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "status": "success",
+            "latency_ms": 1198.602,
+            "error_code": null,
+            "usage": {
+              "input_tokens": 2755,
+              "output_tokens": 277,
+              "total_tokens": 3032
+            }
+          }
+        ],
+        "fallback_used": false,
+        "fallback_level": 0,
+        "total_latency_ms": 1199.273,
+        "prompt_version": "generation-v2"
+      }
+    },
+    "diagnostics": {
+      "retrieval_latency_ms": 1630.406,
+      "context_latency_ms": 0.685,
+      "generation_latency_ms": 1199.311,
+      "total_latency_ms": 2830.78,
+      "retrieved_chunk_count": 5,
+      "context_passage_count": 5,
+      "cited_source_count": 4,
+      "retrieval_strategy": "dense_reranked",
+      "retrieval_diagnostics": {
+        "embedding_latency_ms": 619.9372000119183,
+        "retrieval_latency_ms": 107.06890001893044,
+        "reranking_latency_ms": 903.0938000069,
+        "total_latency_ms": 1630.3059000056237,
+        "candidate_count": 10,
+        "final_chunk_count": 5,
+        "reranking_attempted": true,
+        "reranking_applied": true,
+        "input_tokens": 3557,
+        "output_tokens": 116,
+        "fallback_reason": null
+      },
+      "context_diagnostics": {
+        "input_chunk_count": 5,
+        "included_chunk_count": 5,
+        "duplicate_chunk_count": 0,
+        "omitted_chunk_count": 0,
+        "context_characters": 9450,
+        "character_budget": 16000
+      }
+    }
+  },
+  "corpus_scope": {
+    "a987a976-de85-4c1c-9de8-4267ee750001": [
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+      139
+    ],
+    "912452a9-2688-4ce3-9499-114d5ccfdaa7": [
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+      32
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+﻿question_id,question,mode,valid,error,trace_file,log_file,wall_ms,exit_code
+privacy,How can students protect their privacy on social media?,baseline,False,RuntimeError: Pipeline exit code 1,C:\Users\Lenovo\OneDrive\Desktop\Resume Project[RAG]\Backend\CyberShield_AI\data\evaluation\cache\benchmark_runs\20261219_163620-d1d97e45\traces\privacy_baseline.json,C:\Users\Lenovo\OneDrive\Desktop\Resume Project[RAG]\Backend\CyberShield_AI\data\evaluation\cache\benchmark_runs\20261219_163620-d1d97e45\logs\privacy_baseline.log,142293.791,1

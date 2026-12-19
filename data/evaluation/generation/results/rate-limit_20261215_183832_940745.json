@@ -1,0 +1,73 @@
+{
+  "scenario": "rate-limit",
+  "test_passed": true,
+  "elapsed_ms": 1153.81,
+  "provider_statistics": {
+    "groq": {
+      "real_api_calls": 0,
+      "injected_failures": 1
+    },
+    "gemini": {
+      "real_api_calls": 1,
+      "injected_failures": 0
+    }
+  },
+  "response": {
+    "request_id": "5ee77b6f-3dbf-4b5b-b1fa-4b5eb444ded9",
+    "status": "success",
+    "answer": "To identify and protect yourself from phishing emails: • Watch out for unexpected requests for passwords, banking details, or confidential data [S1]. • Verify the sender's email address and avoid opening suspicious links or attachments [S2]. • Independently contact the organization through a trusted channel if a message appears suspicious [S3].",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "cited_ids": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "error_code": null,
+    "diagnostics": {
+      "attempts": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "failed",
+          "latency_ms": 0.177,
+          "error_code": "unknown_rate_limit",
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "skipped",
+          "latency_ms": 0.0,
+          "error_code": "provider_temporarily_blocked",
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "latency_ms": 1153.103,
+          "error_code": null,
+          "usage": {
+            "input_tokens": 816,
+            "output_tokens": 98,
+            "total_tokens": 914
+          }
+        }
+      ],
+      "fallback_used": true,
+      "fallback_level": 2,
+      "total_latency_ms": 1153.756,
+      "prompt_version": "generation-v2"
+    }
+  },
+  "created_at": "2026-12-15T18:38:32.938783+00:00"
+}

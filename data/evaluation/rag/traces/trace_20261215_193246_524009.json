@@ -1,0 +1,482 @@
+{
+  "schema_version": "rag-trace-v1",
+  "created_at": "2026-12-15T19:32:46.523000Z",
+  "request": {
+    "query": "Why should organizations prepare cybersecurity incident response playbooks?",
+    "enable_reranking": false
+  },
+  "retrieval": {
+    "request_id": "cc7e4380-f542-4f5b-aa3c-594b4e5628e0",
+    "query": "Why should organizations prepare cybersecurity incident response playbooks?",
+    "strategy": "dense",
+    "embedding_model": "gemini-embedding-2",
+    "reranker_model": null,
+    "chunks": [
+      {
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:149",
+        "content": "Comprehensive Incident Response Playbooks\nPreparedness is critical. Standardized playbooks for responding to diverse cyber incidents ensure that teams act quickly, uniformly for the type of incident and decisively. These playbooks guide analysis, containment, and mitigation, reducing the chance of oversight during critical moments. By establishing predefined response protocols, organizations can streamline investigations, minimizing operational disruptions and financial losses.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "Comprehensive Incident Response Playbooks",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_start": 41,
+        "page_end": 41,
+        "dense_score": 0.821645572691141,
+        "original_rank": 1,
+        "final_rank": 1,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "d7f6c66f7f08702357e1fafceccaa5285fd90f08fe7bb1c5a35fe18fbe4a3bfb"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "digital-threat-report-2024.pdf",
+          "page_numbers": [
+            41
+          ],
+          "doc_item_refs": [
+            "#/texts/927"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            149
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/927"
+          ]
+        },
+        "chunk_id": "5ec4d0f7-b0f8-4c94-a0c7-fe5b45a87758",
+        "chunk_index": 149,
+        "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+      },
+      {
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:145",
+        "content": "STRENGTHENING CYBERSECURITY THROUGH PROACTIVE PROCESSES AND LAYERED DEFENSES\nEffective cybersecurity relies on processes that not only anticipate threats but also build resilience through continuous monitoring, adaptive defense strategies, and structured responses.\nBy embedding dynamic processes, organizations can minimize vulnerabilities, streamline detection, and respond swiftly to emerging threats.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "STRENGTHENING CYBERSECURITY THROUGH PROACTIVE PROCESSES AND LAYERED DEFENSES",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_start": 41,
+        "page_end": 41,
+        "dense_score": 0.7047243010340505,
+        "original_rank": 2,
+        "final_rank": 2,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "4ede4cfe83206f598322c03e3867868274d03ca77ce35b1f35dc24214369e328"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "digital-threat-report-2024.pdf",
+          "page_numbers": [
+            41
+          ],
+          "doc_item_refs": [
+            "#/texts/918",
+            "#/texts/919"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            145
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/918",
+            "#/texts/919"
+          ]
+        },
+        "chunk_id": "f20545c0-4c87-423c-9146-ed75c48bf226",
+        "chunk_index": 145,
+        "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+      },
+      {
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:137",
+        "content": "RECOMMENDATIONS: STRENGTHENING YOUR CYBERSECURITY POSTURE\nHaving explored the TTPs (Tactics, Techniques, and Procedures) used by attackers, examined unique case studies showcasing their stealth and evasion techniques, and gained a glimpse into the anticipated trends of 2025, it's time to focus on the critical question: What can organizations do to stay secure?\nThe solution lies in establishing effective, adaptable, and forward-thinking cybersecurity strategies.\nThe following section highlights the key controls organizations should implement, based on insights from audit and incident analysis findings, to strengthen defenses, mitigate vulnerabilities, and effectively protect sensitive data. These recommendations aim to empower organizations to stay ahead in an everevolving threat landscape while enhancing operational efficiency and resilience.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "RECOMMENDATIONS: STRENGTHENING YOUR CYBERSECURITY POSTURE",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_start": 39,
+        "page_end": 39,
+        "dense_score": 0.7011516512126728,
+        "original_rank": 3,
+        "final_rank": 3,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "e14fe8a1b2d609ba6feb84bafe59935166008a4d01ca699fbf5b2de96514722c"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "digital-threat-report-2024.pdf",
+          "page_numbers": [
+            39
+          ],
+          "doc_item_refs": [
+            "#/texts/853",
+            "#/texts/854",
+            "#/texts/855"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            137
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/853",
+            "#/texts/854",
+            "#/texts/855"
+          ]
+        },
+        "chunk_id": "5601ad50-805c-49a0-af6f-8045a9284180",
+        "chunk_index": 137,
+        "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+      },
+      {
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:25",
+        "content": "Illuminate Adversaries' Playbooks\nOffer insights into the methods, tactics, and procedures (TTPs) employed by threat actors, including how they exploit vulnerabilities, use AI to enhance their attacks, and target organizations through novel means.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "Illuminate Adversaries' Playbooks",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_start": 9,
+        "page_end": 9,
+        "dense_score": 0.6912397558235989,
+        "original_rank": 4,
+        "final_rank": 4,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "a0a53de2c7ab64c9258d32e202adc32af2945e37214960767c50739f61edc3bd"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "digital-threat-report-2024.pdf",
+          "page_numbers": [
+            9
+          ],
+          "doc_item_refs": [
+            "#/texts/167"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            25
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/167"
+          ]
+        },
+        "chunk_id": "588211b8-c7f5-4dd9-9d22-fce16b101a10",
+        "chunk_index": 25,
+        "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+      },
+      {
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:10",
+        "content": "PREFACE\nFinance sector not just in India but across the globe is undergoing rapid digital transformation and adopting new technology-driven solutions. Though, technology intervention helps streamline processes and customer service delivery, it also expands the security threat landscape, necessitating need for a robust and effective cyber security framework.\nAs the sector continues to adopt Fintech and digital solutions, cyberattacks are growing more sophisticated, frequent, and targeted. A cyberattack on a financial institution can have disastrous results. Cyberattacks in financial institutions can have systemic effects that are exacerbated by technological and financial ties between other financial and non-financial institutions, resulting in exponential losses.\nThus, efficient, and effective response to and rapid recovery from a cyber incident by financial organisations are essential to limit these financial stability risks. Further, considering the interconnectedness and interdependency of financial entities and the borderless nature of cyber incidents, the cyber risk of any given entity is no longer limited to the entity's owned or controlled systems, networks, and assets. Further entities which were not the primary target or source of disruption may also be affected. Hence, it becomes much more important for authorities to coordinate at sector/national level.\nCERT-In and CSIRT-Fin are playing a critical role by coordinating with various global &amp; national financial organisations, regulators, national CERTs and other government agencies in rendering a timely and efficient cyber incident response to contain, reduce, or even eliminate cyber risk.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "PREFACE",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_start": 3,
+        "page_end": 3,
+        "dense_score": 0.6900804865456207,
+        "original_rank": 5,
+        "final_rank": 5,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "0e7e60606375025383620c502f12be3ee381ca5ff4848809836ee5aaac3c0533"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "digital-threat-report-2024.pdf",
+          "page_numbers": [
+            3
+          ],
+          "doc_item_refs": [
+            "#/texts/72",
+            "#/texts/73",
+            "#/texts/74",
+            "#/texts/75"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            10
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/72",
+            "#/texts/73",
+            "#/texts/74",
+            "#/texts/75"
+          ]
+        },
+        "chunk_id": "4704ee8d-22ba-47d2-a8db-6ccf377b7bc9",
+        "chunk_index": 10,
+        "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+      }
+    ],
+    "diagnostics": {
+      "embedding_latency_ms": 1653.5006999911275,
+      "retrieval_latency_ms": 170.50540001946501,
+      "reranking_latency_ms": null,
+      "total_latency_ms": 1824.3289999954868,
+      "candidate_count": 10,
+      "final_chunk_count": 5,
+      "reranking_attempted": false,
+      "reranking_applied": false,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "fallback_reason": null
+    }
+  },
+  "context": {
+    "request_id": "cc7e4380-f542-4f5b-aa3c-594b4e5628e0",
+    "query": "Why should organizations prepare cybersecurity incident response playbooks?",
+    "context_json": "[{\"citation_id\":\"S1\",\"content\":\"Comprehensive Incident Response Playbooks\\nPreparedness is critical. Standardized playbooks for responding to diverse cyber incidents ensure that teams act quickly, uniformly for the type of incident and decisively. These playbooks guide analysis, containment, and mitigation, reducing the chance of oversight during critical moments. By establishing predefined response protocols, organizations can streamline investigations, minimizing operational disruptions and financial losses.\",\"document_title\":\"Digital Threat Report 2024 for the BFSI Sector\",\"section_title\":\"Comprehensive Incident Response Playbooks\",\"page_numbers\":[41]},{\"citation_id\":\"S2\",\"content\":\"STRENGTHENING CYBERSECURITY THROUGH PROACTIVE PROCESSES AND LAYERED DEFENSES\\nEffective cybersecurity relies on processes that not only anticipate threats but also build resilience through continuous monitoring, adaptive defense strategies, and structured responses.\\nBy embedding dynamic processes, organizations can minimize vulnerabilities, streamline detection, and respond swiftly to emerging threats.\",\"document_title\":\"Digital Threat Report 2024 for the BFSI Sector\",\"section_title\":\"STRENGTHENING CYBERSECURITY THROUGH PROACTIVE PROCESSES AND LAYERED DEFENSES\",\"page_numbers\":[41]},{\"citation_id\":\"S3\",\"content\":\"RECOMMENDATIONS: STRENGTHENING YOUR CYBERSECURITY POSTURE\\nHaving explored the TTPs (Tactics, Techniques, and Procedures) used by attackers, examined unique case studies showcasing their stealth and evasion techniques, and gained a glimpse into the anticipated trends of 2025, it's time to focus on the critical question: What can organizations do to stay secure?\\nThe solution lies in establishing effective, adaptable, and forward-thinking cybersecurity strategies.\\nThe following section highlights the key controls organizations should implement, based on insights from audit and incident analysis findings, to strengthen defenses, mitigate vulnerabilities, and effectively protect sensitive data. These recommendations aim to empower organizations to stay ahead in an everevolving threat landscape while enhancing operational efficiency and resilience.\",\"document_title\":\"Digital Threat Report 2024 for the BFSI Sector\",\"section_title\":\"RECOMMENDATIONS: STRENGTHENING YOUR CYBERSECURITY POSTURE\",\"page_numbers\":[39]},{\"citation_id\":\"S4\",\"content\":\"Illuminate Adversaries' Playbooks\\nOffer insights into the methods, tactics, and procedures (TTPs) employed by threat actors, including how they exploit vulnerabilities, use AI to enhance their attacks, and target organizations through novel means.\",\"document_title\":\"Digital Threat Report 2024 for the BFSI Sector\",\"section_title\":\"Illuminate Adversaries' Playbooks\",\"page_numbers\":[9]},{\"citation_id\":\"S5\",\"content\":\"PREFACE\\nFinance sector not just in India but across the globe is undergoing rapid digital transformation and adopting new technology-driven solutions. Though, technology intervention helps streamline processes and customer service delivery, it also expands the security threat landscape, necessitating need for a robust and effective cyber security framework.\\nAs the sector continues to adopt Fintech and digital solutions, cyberattacks are growing more sophisticated, frequent, and targeted. A cyberattack on a financial institution can have disastrous results. Cyberattacks in financial institutions can have systemic effects that are exacerbated by technological and financial ties between other financial and non-financial institutions, resulting in exponential losses.\\nThus, efficient, and effective response to and rapid recovery from a cyber incident by financial organisations are essential to limit these financial stability risks. Further, considering the interconnectedness and interdependency of financial entities and the borderless nature of cyber incidents, the cyber risk of any given entity is no longer limited to the entity's owned or controlled systems, networks, and assets. Further entities which were not the primary target or source of disruption may also be affected. Hence, it becomes much more important for authorities to coordinate at sector/national level.\\nCERT-In and CSIRT-Fin are playing a critical role by coordinating with various global &amp; national financial organisations, regulators, national CERTs and other government agencies in rendering a timely and efficient cyber incident response to contain, reduce, or even eliminate cyber risk.\",\"document_title\":\"Digital Threat Report 2024 for the BFSI Sector\",\"section_title\":\"PREFACE\",\"page_numbers\":[3]}]",
+    "passages": [
+      {
+        "citation_id": "S1",
+        "content": "Comprehensive Incident Response Playbooks\nPreparedness is critical. Standardized playbooks for responding to diverse cyber incidents ensure that teams act quickly, uniformly for the type of incident and decisively. These playbooks guide analysis, containment, and mitigation, reducing the chance of oversight during critical moments. By establishing predefined response protocols, organizations can streamline investigations, minimizing operational disruptions and financial losses.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "Comprehensive Incident Response Playbooks",
+        "page_numbers": [
+          41
+        ]
+      },
+      {
+        "citation_id": "S2",
+        "content": "STRENGTHENING CYBERSECURITY THROUGH PROACTIVE PROCESSES AND LAYERED DEFENSES\nEffective cybersecurity relies on processes that not only anticipate threats but also build resilience through continuous monitoring, adaptive defense strategies, and structured responses.\nBy embedding dynamic processes, organizations can minimize vulnerabilities, streamline detection, and respond swiftly to emerging threats.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "STRENGTHENING CYBERSECURITY THROUGH PROACTIVE PROCESSES AND LAYERED DEFENSES",
+        "page_numbers": [
+          41
+        ]
+      },
+      {
+        "citation_id": "S3",
+        "content": "RECOMMENDATIONS: STRENGTHENING YOUR CYBERSECURITY POSTURE\nHaving explored the TTPs (Tactics, Techniques, and Procedures) used by attackers, examined unique case studies showcasing their stealth and evasion techniques, and gained a glimpse into the anticipated trends of 2025, it's time to focus on the critical question: What can organizations do to stay secure?\nThe solution lies in establishing effective, adaptable, and forward-thinking cybersecurity strategies.\nThe following section highlights the key controls organizations should implement, based on insights from audit and incident analysis findings, to strengthen defenses, mitigate vulnerabilities, and effectively protect sensitive data. These recommendations aim to empower organizations to stay ahead in an everevolving threat landscape while enhancing operational efficiency and resilience.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "RECOMMENDATIONS: STRENGTHENING YOUR CYBERSECURITY POSTURE",
+        "page_numbers": [
+          39
+        ]
+      },
+      {
+        "citation_id": "S4",
+        "content": "Illuminate Adversaries' Playbooks\nOffer insights into the methods, tactics, and procedures (TTPs) employed by threat actors, including how they exploit vulnerabilities, use AI to enhance their attacks, and target organizations through novel means.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "Illuminate Adversaries' Playbooks",
+        "page_numbers": [
+          9
+        ]
+      },
+      {
+        "citation_id": "S5",
+        "content": "PREFACE\nFinance sector not just in India but across the globe is undergoing rapid digital transformation and adopting new technology-driven solutions. Though, technology intervention helps streamline processes and customer service delivery, it also expands the security threat landscape, necessitating need for a robust and effective cyber security framework.\nAs the sector continues to adopt Fintech and digital solutions, cyberattacks are growing more sophisticated, frequent, and targeted. A cyberattack on a financial institution can have disastrous results. Cyberattacks in financial institutions can have systemic effects that are exacerbated by technological and financial ties between other financial and non-financial institutions, resulting in exponential losses.\nThus, efficient, and effective response to and rapid recovery from a cyber incident by financial organisations are essential to limit these financial stability risks. Further, considering the interconnectedness and interdependency of financial entities and the borderless nature of cyber incidents, the cyber risk of any given entity is no longer limited to the entity's owned or controlled systems, networks, and assets. Further entities which were not the primary target or source of disruption may also be affected. Hence, it becomes much more important for authorities to coordinate at sector/national level.\nCERT-In and CSIRT-Fin are playing a critical role by coordinating with various global &amp; national financial organisations, regulators, national CERTs and other government agencies in rendering a timely and efficient cyber incident response to contain, reduce, or even eliminate cyber risk.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "PREFACE",
+        "page_numbers": [
+          3
+        ]
+      }
+    ],
+    "sources": {
+      "S1": {
+        "citation_id": "S1",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:149",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "Comprehensive Incident Response Playbooks",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          41
+        ],
+        "retrieval_rank": 1
+      },
+      "S2": {
+        "citation_id": "S2",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:145",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "STRENGTHENING CYBERSECURITY THROUGH PROACTIVE PROCESSES AND LAYERED DEFENSES",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          41
+        ],
+        "retrieval_rank": 2
+      },
+      "S3": {
+        "citation_id": "S3",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:137",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "RECOMMENDATIONS: STRENGTHENING YOUR CYBERSECURITY POSTURE",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          39
+        ],
+        "retrieval_rank": 3
+      },
+      "S4": {
+        "citation_id": "S4",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:25",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "Illuminate Adversaries' Playbooks",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          9
+        ],
+        "retrieval_rank": 4
+      },
+      "S5": {
+        "citation_id": "S5",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:10",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "PREFACE",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          3
+        ],
+        "retrieval_rank": 5
+      }
+    },
+    "diagnostics": {
+      "input_chunk_count": 5,
+      "included_chunk_count": 5,
+      "duplicate_chunk_count": 0,
+      "omitted_chunk_count": 0,
+      "context_characters": 4585,
+      "character_budget": 16000
+    }
+  },
+  "response": {
+    "request_id": "cc7e4380-f542-4f5b-aa3c-594b4e5628e0",
+    "query": "Why should organizations prepare cybersecurity incident response playbooks?",
+    "status": "success",
+    "answer": "Preparing cybersecurity incident response playbooks helps organizations act quickly and consistently during an attack, guiding analysis, containment, and mitigation to reduce oversights, operational disruption, and financial loss [S1]. By having predefined response protocols, they can streamline investigations and ensure rapid recovery, which is critical given the increasing sophistication and systemic impact of cyberattacks on sectors like finance [S5].",
+    "sources": [
+      {
+        "citation_id": "S1",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:149",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "Comprehensive Incident Response Playbooks",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          41
+        ],
+        "retrieval_rank": 1
+      },
+      {
+        "citation_id": "S5",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:10",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "PREFACE",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          3
+        ],
+        "retrieval_rank": 5
+      }
+    ],
+    "generation": {
+      "request_id": "cc7e4380-f542-4f5b-aa3c-594b4e5628e0",
+      "status": "success",
+      "answer": "Preparing cybersecurity incident response playbooks helps organizations act quickly and consistently during an attack, guiding analysis, containment, and mitigation to reduce oversights, operational disruption, and financial loss [S1]. By having predefined response protocols, they can streamline investigations and ensure rapid recovery, which is critical given the increasing sophistication and systemic impact of cyberattacks on sectors like finance [S5].",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "cited_ids": [
+        "S1",
+        "S5"
+      ],
+      "error_code": null,
+      "diagnostics": {
+        "attempts": [
+          {
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "status": "success",
+            "latency_ms": 1452.999,
+            "error_code": null,
+            "usage": {
+              "input_tokens": 1733,
+              "output_tokens": 142,
+              "total_tokens": 1875
+            }
+          }
+        ],
+        "fallback_used": false,
+        "fallback_level": 0,
+        "total_latency_ms": 1453.46,
+        "prompt_version": "generation-v2"
+      }
+    },
+    "diagnostics": {
+      "retrieval_latency_ms": 1824.522,
+      "context_latency_ms": 1.1,
+      "generation_latency_ms": 1453.605,
+      "total_latency_ms": 3279.918,
+      "retrieved_chunk_count": 5,
+      "context_passage_count": 5,
+      "cited_source_count": 2,
+      "retrieval_strategy": "dense",
+      "retrieval_diagnostics": {
+        "embedding_latency_ms": 1653.5006999911275,
+        "retrieval_latency_ms": 170.50540001946501,
+        "reranking_latency_ms": null,
+        "total_latency_ms": 1824.3289999954868,
+        "candidate_count": 10,
+        "final_chunk_count": 5,
+        "reranking_attempted": false,
+        "reranking_applied": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_reason": null
+      },
+      "context_diagnostics": {
+        "input_chunk_count": 5,
+        "included_chunk_count": 5,
+        "duplicate_chunk_count": 0,
+        "omitted_chunk_count": 0,
+        "context_characters": 4585,
+        "character_budget": 16000
+      }
+    }
+  },
+  "corpus_scope": {
+    "a987a976-de85-4c1c-9de8-4267ee750001": [
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+      139
+    ],
+    "912452a9-2688-4ce3-9499-114d5ccfdaa7": [
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+      32
+    ]
+  }
+}

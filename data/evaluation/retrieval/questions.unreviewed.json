@@ -1,0 +1,162 @@
+[
+  {
+    "id": "q01",
+    "split": "dev",
+    "category": "cyber_safety",
+    "question": "What is cyberbullying and how should a student respond?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q02",
+    "split": "dev",
+    "category": "cyber_safety",
+    "question": "How can students protect their privacy on social media?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q03",
+    "split": "dev",
+    "category": "cyber_safety",
+    "question": "What precautions should children take while gaming online?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q04",
+    "split": "test",
+    "category": "cyber_safety",
+    "question": "What is online grooming?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q05",
+    "split": "dev",
+    "category": "financial_fraud",
+    "question": "How can users protect their payment card information?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q06",
+    "split": "dev",
+    "category": "financial_fraud",
+    "question": "What security precautions are recommended for online transactions?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q07",
+    "split": "test",
+    "category": "financial_fraud",
+    "question": "What weaknesses were highlighted in the digital wallet exploitation case?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q08",
+    "split": "test",
+    "category": "financial_fraud",
+    "question": "What happened in the cashback manipulation case?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q09",
+    "split": "dev",
+    "category": "social_engineering",
+    "question": "How can I identify a suspicious email?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q10",
+    "split": "dev",
+    "category": "social_engineering",
+    "question": "How do attackers use social engineering to steal credentials?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q11",
+    "split": "test",
+    "category": "social_engineering",
+    "question": "How is artificial intelligence changing cyber threats?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q12",
+    "split": "test",
+    "category": "social_engineering",
+    "question": "What is business email compromise?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q13",
+    "split": "dev",
+    "category": "technical",
+    "question": "How do cloud misconfigurations introduce security risks?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q14",
+    "split": "dev",
+    "category": "technical",
+    "question": "What are the cybersecurity risks associated with third-party vendors?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q15",
+    "split": "test",
+    "category": "technical",
+    "question": "How was cross-site scripting involved in the webshell breach?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q16",
+    "split": "test",
+    "category": "technical",
+    "question": "What security risks are associated with vulnerable APIs?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q17",
+    "split": "dev",
+    "category": "scenario",
+    "question": "An unknown person asks a student for private photos online. What precautions should the student take?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q18",
+    "split": "dev",
+    "category": "scenario",
+    "question": "A bank depends on an external core banking provider. What security risks should it consider?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q19",
+    "split": "dev",
+    "category": "scenario",
+    "question": "An organization wants to improve cybersecurity across people, processes and technology. What should it focus on?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  },
+  {
+    "id": "q20",
+    "split": "test",
+    "category": "scenario",
+    "question": "A financial institution notices repeated low-value unauthorized transactions. Which case study describes a similar threat?",
+    "reviewed": false,
+    "relevant_chunks": {}
+  }
+]

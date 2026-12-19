@@ -1,0 +1,464 @@
+{
+  "schema_version": "rag-trace-v1",
+  "created_at": "2026-12-15T19:14:47.541046Z",
+  "request": {
+    "query": "What is the orbital period of Neptune?",
+    "enable_reranking": null
+  },
+  "retrieval": {
+    "request_id": "1c8d8ed5-fab1-4a5d-9db7-4da3172a02a7",
+    "query": "What is the orbital period of Neptune?",
+    "strategy": "dense_reranked",
+    "embedding_model": "gemini-embedding-2",
+    "reranker_model": "openai/gpt-oss-20b",
+    "chunks": [
+      {
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:113",
+        "content": "GAZING THROUGH THE CRYSTAL BALL FOR 2025 GAZING THROUGH THE CRYSTAL BALL FOR 2025\n32\n32\nDIGITAL THREAT REPORT 2024\nDIGITAL THREAT REPORT 2024\nVSIA",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "GAZING THROUGH THE CRYSTAL BALL FOR 2025 GAZING THROUGH THE CRYSTAL BALL FOR 2025",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_start": 32,
+        "page_end": 33,
+        "dense_score": 0.5274732741681815,
+        "original_rank": 1,
+        "final_rank": 1,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "34f17b633ae2e893ffa10f9f21f846a32427b6e398badb7128cc94322e5b22e9"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "digital-threat-report-2024.pdf",
+          "page_numbers": [
+            32,
+            33
+          ],
+          "doc_item_refs": [
+            "#/texts/674",
+            "#/texts/675",
+            "#/texts/676",
+            "#/texts/677",
+            "#/texts/679"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            113
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/674",
+            "#/texts/675",
+            "#/texts/676",
+            "#/texts/677",
+            "#/texts/679"
+          ]
+        },
+        "chunk_id": "6691bd8a-1229-4329-ab59-53ee3d26c04f",
+        "chunk_index": 113,
+        "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+      },
+      {
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:119",
+        "content": "of tomorrow. Quantum computing - A looming threat to cryptography\nQuantum advancements threaten to break current encryption methods, exposing sensitive data and enabling large-scale cyber espionage.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "of tomorrow. Quantum computing - A looming threat to cryptography",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_start": 33,
+        "page_end": 33,
+        "dense_score": 0.5227457623623268,
+        "original_rank": 2,
+        "final_rank": 2,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "2a6151eba8eae54ecc294ad0921bb33f901b204ba430b44c978c84549772b834"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "digital-threat-report-2024.pdf",
+          "page_numbers": [
+            33
+          ],
+          "doc_item_refs": [
+            "#/texts/745"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            119
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/745"
+          ]
+        },
+        "chunk_id": "4e381281-3fab-453a-a3e8-dec9e245529a",
+        "chunk_index": 119,
+        "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+      },
+      {
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:112",
+        "content": "VAPT (Vulnerability Assessment and Penetration Testing)\nInternal/External vulnerabilities and Penetration testing - Periodic vulnerability management and penetrations testing are not regularly followed by many financial institutions. Attackers routinely look for unpatched or vulnerable externally facing servers, which can be leveraged to launch a directed attack. Because external networks are at greater risk of compromise, external vulnerability scanning must be performed periodically.\nVSIS",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "VAPT (Vulnerability Assessment and Penetration Testing)",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_start": 31,
+        "page_end": 32,
+        "dense_score": 0.5222937829177934,
+        "original_rank": 3,
+        "final_rank": 3,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "2bd7079fc803487b5f9f95568e88118ac4caf7579645faf6cb5d6f9b8c3fb538"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "digital-threat-report-2024.pdf",
+          "page_numbers": [
+            31,
+            32
+          ],
+          "doc_item_refs": [
+            "#/texts/667",
+            "#/texts/670"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            112
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/667",
+            "#/texts/670"
+          ]
+        },
+        "chunk_id": "5598ed64-7a50-4656-8cda-7f559a794868",
+        "chunk_index": 112,
+        "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+      },
+      {
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:129",
+        "content": "QUANTUM COMPUTING - A LOOMING THREAT TO CRYPTOGRAPHY\nQuantum computing is set to revolutionize the world of information technology by introducing computational power that vastly exceeds current capabilities. With an exponential increase in processing speedsometimes described in astronomical terms like 2 to power of 3 to the power of 1000 -quantum computers can tackle complex problems that are practically unsolvable by classical computers.\nCurrent encryption methods, both asymmetric algorithms like RSA and symmetric algorithms such as Triple DES (3-DES) and certain key lengths of AES (like 64bit AES), rely on the computational difficulty of specific mathematical problems. Classical computers find it infeasible to solve these problems within a reasonable timeframe, which is why these encryption methods are considered secure.\nThe introduction of quantum computing poses a critical threat to all applications and communication channels that rely on public key infrastructure, digital certificates, and key exchange protocols.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "QUANTUM COMPUTING - A LOOMING THREAT TO CRYPTOGRAPHY",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_start": 36,
+        "page_end": 36,
+        "dense_score": 0.5205927826034121,
+        "original_rank": 4,
+        "final_rank": 4,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "4790bb8760564794ca0e04dc71fc55a59b14efc9b58dffb936f3e649a733559a"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "digital-threat-report-2024.pdf",
+          "page_numbers": [
+            36
+          ],
+          "doc_item_refs": [
+            "#/texts/802",
+            "#/texts/803",
+            "#/texts/804"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            129
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/802",
+            "#/texts/803",
+            "#/texts/804"
+          ]
+        },
+        "chunk_id": "17ce63be-a0ff-41b7-aaf9-c065e2586d46",
+        "chunk_index": 129,
+        "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+      },
+      {
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:135",
+        "content": "Hardware Trojans, chip backdoor & \"Movie-Style\" Attacks in real life 1\nHardware Trojans-malicious circuit modifications-can be inserted during chip fabrication or assembly. Attackers or nation-states can implant these rogue components that remain dormant until triggered. An extra chip can be concealed beneath a Ball Grid Array (BGA) package or masked with high-temperature adhesives, making detection nearly impossible without specialized forensics. These implants enable remote takeovers, allowing attackers to control infrastructure with a single command. In large-scale deployments, compromising one node can escalate to entire networks. Lack of PCB-level inspections leaves critical systems vulnerable to these stealthy attacks.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "Hardware Trojans, chip backdoor & \"Movie-Style\" Attacks in real life 1",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_start": 37,
+        "page_end": 37,
+        "dense_score": 0.5123313389417025,
+        "original_rank": 5,
+        "final_rank": 5,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "274691e1928b993e14d29cc405ae951b912e52aadbd80c11f86407895d5fc04e"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "digital-threat-report-2024.pdf",
+          "page_numbers": [
+            37
+          ],
+          "doc_item_refs": [
+            "#/texts/829"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            135
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/829"
+          ]
+        },
+        "chunk_id": "0e147fc7-992e-4873-89d3-1ef514ce53a5",
+        "chunk_index": 135,
+        "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+      }
+    ],
+    "diagnostics": {
+      "embedding_latency_ms": 859.4377000117674,
+      "retrieval_latency_ms": 91.66010000626557,
+      "reranking_latency_ms": 796.8074000091292,
+      "total_latency_ms": 1748.2699000102002,
+      "candidate_count": 10,
+      "final_chunk_count": 5,
+      "reranking_attempted": true,
+      "reranking_applied": true,
+      "input_tokens": 1580,
+      "output_tokens": 68,
+      "fallback_reason": null
+    }
+  },
+  "context": {
+    "request_id": "1c8d8ed5-fab1-4a5d-9db7-4da3172a02a7",
+    "query": "What is the orbital period of Neptune?",
+    "context_json": "[{\"citation_id\":\"S1\",\"content\":\"GAZING THROUGH THE CRYSTAL BALL FOR 2025 GAZING THROUGH THE CRYSTAL BALL FOR 2025\\n32\\n32\\nDIGITAL THREAT REPORT 2024\\nDIGITAL THREAT REPORT 2024\\nVSIA\",\"document_title\":\"Digital Threat Report 2024 for the BFSI Sector\",\"section_title\":\"GAZING THROUGH THE CRYSTAL BALL FOR 2025 GAZING THROUGH THE CRYSTAL BALL FOR 2025\",\"page_numbers\":[32,33]},{\"citation_id\":\"S2\",\"content\":\"of tomorrow. Quantum computing - A looming threat to cryptography\\nQuantum advancements threaten to break current encryption methods, exposing sensitive data and enabling large-scale cyber espionage.\",\"document_title\":\"Digital Threat Report 2024 for the BFSI Sector\",\"section_title\":\"of tomorrow. Quantum computing - A looming threat to cryptography\",\"page_numbers\":[33]},{\"citation_id\":\"S3\",\"content\":\"VAPT (Vulnerability Assessment and Penetration Testing)\\nInternal/External vulnerabilities and Penetration testing - Periodic vulnerability management and penetrations testing are not regularly followed by many financial institutions. Attackers routinely look for unpatched or vulnerable externally facing servers, which can be leveraged to launch a directed attack. Because external networks are at greater risk of compromise, external vulnerability scanning must be performed periodically.\\nVSIS\",\"document_title\":\"Digital Threat Report 2024 for the BFSI Sector\",\"section_title\":\"VAPT (Vulnerability Assessment and Penetration Testing)\",\"page_numbers\":[31,32]},{\"citation_id\":\"S4\",\"content\":\"QUANTUM COMPUTING - A LOOMING THREAT TO CRYPTOGRAPHY\\nQuantum computing is set to revolutionize the world of information technology by introducing computational power that vastly exceeds current capabilities. With an exponential increase in processing speedsometimes described in astronomical terms like 2 to power of 3 to the power of 1000 -quantum computers can tackle complex problems that are practically unsolvable by classical computers.\\nCurrent encryption methods, both asymmetric algorithms like RSA and symmetric algorithms such as Triple DES (3-DES) and certain key lengths of AES (like 64bit AES), rely on the computational difficulty of specific mathematical problems. Classical computers find it infeasible to solve these problems within a reasonable timeframe, which is why these encryption methods are considered secure.\\nThe introduction of quantum computing poses a critical threat to all applications and communication channels that rely on public key infrastructure, digital certificates, and key exchange protocols.\",\"document_title\":\"Digital Threat Report 2024 for the BFSI Sector\",\"section_title\":\"QUANTUM COMPUTING - A LOOMING THREAT TO CRYPTOGRAPHY\",\"page_numbers\":[36]},{\"citation_id\":\"S5\",\"content\":\"Hardware Trojans, chip backdoor & \\\"Movie-Style\\\" Attacks in real life 1\\nHardware Trojans-malicious circuit modifications-can be inserted during chip fabrication or assembly. Attackers or nation-states can implant these rogue components that remain dormant until triggered. An extra chip can be concealed beneath a Ball Grid Array (BGA) package or masked with high-temperature adhesives, making detection nearly impossible without specialized forensics. These implants enable remote takeovers, allowing attackers to control infrastructure with a single command. In large-scale deployments, compromising one node can escalate to entire networks. Lack of PCB-level inspections leaves critical systems vulnerable to these stealthy attacks.\",\"document_title\":\"Digital Threat Report 2024 for the BFSI Sector\",\"section_title\":\"Hardware Trojans, chip backdoor & \\\"Movie-Style\\\" Attacks in real life 1\",\"page_numbers\":[37]}]",
+    "passages": [
+      {
+        "citation_id": "S1",
+        "content": "GAZING THROUGH THE CRYSTAL BALL FOR 2025 GAZING THROUGH THE CRYSTAL BALL FOR 2025\n32\n32\nDIGITAL THREAT REPORT 2024\nDIGITAL THREAT REPORT 2024\nVSIA",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "GAZING THROUGH THE CRYSTAL BALL FOR 2025 GAZING THROUGH THE CRYSTAL BALL FOR 2025",
+        "page_numbers": [
+          32,
+          33
+        ]
+      },
+      {
+        "citation_id": "S2",
+        "content": "of tomorrow. Quantum computing - A looming threat to cryptography\nQuantum advancements threaten to break current encryption methods, exposing sensitive data and enabling large-scale cyber espionage.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "of tomorrow. Quantum computing - A looming threat to cryptography",
+        "page_numbers": [
+          33
+        ]
+      },
+      {
+        "citation_id": "S3",
+        "content": "VAPT (Vulnerability Assessment and Penetration Testing)\nInternal/External vulnerabilities and Penetration testing - Periodic vulnerability management and penetrations testing are not regularly followed by many financial institutions. Attackers routinely look for unpatched or vulnerable externally facing servers, which can be leveraged to launch a directed attack. Because external networks are at greater risk of compromise, external vulnerability scanning must be performed periodically.\nVSIS",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "VAPT (Vulnerability Assessment and Penetration Testing)",
+        "page_numbers": [
+          31,
+          32
+        ]
+      },
+      {
+        "citation_id": "S4",
+        "content": "QUANTUM COMPUTING - A LOOMING THREAT TO CRYPTOGRAPHY\nQuantum computing is set to revolutionize the world of information technology by introducing computational power that vastly exceeds current capabilities. With an exponential increase in processing speedsometimes described in astronomical terms like 2 to power of 3 to the power of 1000 -quantum computers can tackle complex problems that are practically unsolvable by classical computers.\nCurrent encryption methods, both asymmetric algorithms like RSA and symmetric algorithms such as Triple DES (3-DES) and certain key lengths of AES (like 64bit AES), rely on the computational difficulty of specific mathematical problems. Classical computers find it infeasible to solve these problems within a reasonable timeframe, which is why these encryption methods are considered secure.\nThe introduction of quantum computing poses a critical threat to all applications and communication channels that rely on public key infrastructure, digital certificates, and key exchange protocols.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "QUANTUM COMPUTING - A LOOMING THREAT TO CRYPTOGRAPHY",
+        "page_numbers": [
+          36
+        ]
+      },
+      {
+        "citation_id": "S5",
+        "content": "Hardware Trojans, chip backdoor & \"Movie-Style\" Attacks in real life 1\nHardware Trojans-malicious circuit modifications-can be inserted during chip fabrication or assembly. Attackers or nation-states can implant these rogue components that remain dormant until triggered. An extra chip can be concealed beneath a Ball Grid Array (BGA) package or masked with high-temperature adhesives, making detection nearly impossible without specialized forensics. These implants enable remote takeovers, allowing attackers to control infrastructure with a single command. In large-scale deployments, compromising one node can escalate to entire networks. Lack of PCB-level inspections leaves critical systems vulnerable to these stealthy attacks.",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "Hardware Trojans, chip backdoor & \"Movie-Style\" Attacks in real life 1",
+        "page_numbers": [
+          37
+        ]
+      }
+    ],
+    "sources": {
+      "S1": {
+        "citation_id": "S1",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:113",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "GAZING THROUGH THE CRYSTAL BALL FOR 2025 GAZING THROUGH THE CRYSTAL BALL FOR 2025",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          32,
+          33
+        ],
+        "retrieval_rank": 1
+      },
+      "S2": {
+        "citation_id": "S2",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:119",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "of tomorrow. Quantum computing - A looming threat to cryptography",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          33
+        ],
+        "retrieval_rank": 2
+      },
+      "S3": {
+        "citation_id": "S3",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:112",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "VAPT (Vulnerability Assessment and Penetration Testing)",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          31,
+          32
+        ],
+        "retrieval_rank": 3
+      },
+      "S4": {
+        "citation_id": "S4",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:129",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "QUANTUM COMPUTING - A LOOMING THREAT TO CRYPTOGRAPHY",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          36
+        ],
+        "retrieval_rank": 4
+      },
+      "S5": {
+        "citation_id": "S5",
+        "chunk_key": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e:135",
+        "document_title": "Digital Threat Report 2024 for the BFSI Sector",
+        "section_title": "Hardware Trojans, chip backdoor & \"Movie-Style\" Attacks in real life 1",
+        "source_url": "https://www.cert-in.org.in/PDF/Digital_Threat_Report_2024.pdf",
+        "page_numbers": [
+          37
+        ],
+        "retrieval_rank": 5
+      }
+    },
+    "diagnostics": {
+      "input_chunk_count": 5,
+      "included_chunk_count": 5,
+      "duplicate_chunk_count": 0,
+      "omitted_chunk_count": 0,
+      "context_characters": 3647,
+      "character_budget": 16000
+    }
+  },
+  "response": {
+    "request_id": "1c8d8ed5-fab1-4a5d-9db7-4da3172a02a7",
+    "query": "What is the orbital period of Neptune?",
+    "status": "abstained",
+    "answer": "I could not find enough verified information in the available knowledge base to answer this question.",
+    "sources": [],
+    "generation": {
+      "request_id": "1c8d8ed5-fab1-4a5d-9db7-4da3172a02a7",
+      "status": "abstained",
+      "answer": "I could not find enough verified information in the available knowledge base to answer this question.",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "cited_ids": [],
+      "error_code": null,
+      "diagnostics": {
+        "attempts": [
+          {
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "status": "success",
+            "latency_ms": 626.633,
+            "error_code": null,
+            "usage": {
+              "input_tokens": 1615,
+              "output_tokens": 47,
+              "total_tokens": 1662
+            }
+          }
+        ],
+        "fallback_used": false,
+        "fallback_level": 0,
+        "total_latency_ms": 626.991,
+        "prompt_version": "generation-v2"
+      }
+    },
+    "diagnostics": {
+      "retrieval_latency_ms": 1748.439,
+      "context_latency_ms": 0.8,
+      "generation_latency_ms": 627.082,
+      "total_latency_ms": 2376.821,
+      "retrieved_chunk_count": 5,
+      "context_passage_count": 5,
+      "cited_source_count": 0,
+      "retrieval_strategy": "dense_reranked",
+      "retrieval_diagnostics": {
+        "embedding_latency_ms": 859.4377000117674,
+        "retrieval_latency_ms": 91.66010000626557,
+        "reranking_latency_ms": 796.8074000091292,
+        "total_latency_ms": 1748.2699000102002,
+        "candidate_count": 10,
+        "final_chunk_count": 5,
+        "reranking_attempted": true,
+        "reranking_applied": true,
+        "input_tokens": 1580,
+        "output_tokens": 68,
+        "fallback_reason": null
+      },
+      "context_diagnostics": {
+        "input_chunk_count": 5,
+        "included_chunk_count": 5,
+        "duplicate_chunk_count": 0,
+        "omitted_chunk_count": 0,
+        "context_characters": 3647,
+        "character_budget": 16000
+      }
+    }
+  },
+  "corpus_scope": {
+    "a987a976-de85-4c1c-9de8-4267ee750001": [
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+      139
+    ],
+    "912452a9-2688-4ce3-9499-114d5ccfdaa7": [
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+      32
+    ]
+  }
+}

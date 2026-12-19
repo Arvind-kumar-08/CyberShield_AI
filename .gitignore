@@ -24,3 +24,6 @@ __pycache__/
 data/raw/
 data/processed/
 .venv-docling/
+
+# Local benchmark artifacts
+data/evaluation/rag/benchmark_runs/

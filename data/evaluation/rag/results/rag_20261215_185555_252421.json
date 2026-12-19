@@ -1,0 +1,107 @@
+{
+  "request_id": "68916996-ae71-4961-88eb-8fd5a4b40258",
+  "query": "How can users identify suspicious emails?",
+  "status": "success",
+  "answer": "To spot a suspicious email, users should:\n- Check the sender’s address for misspellings or slight changes that don’t match the legitimate domain (e.g., customersupport@gammingportal.com) [S1].\n- Be wary of unexpected offers such as lottery winnings, free gifts, or urgent financial help requests, especially if they ask for personal or bank details [S2, S3].\n- Avoid clicking links or opening attachments from unknown or unexpected sources; these may contain malware or lead to phishing sites [S1, S2].\n- Verify any email that claims to be from a service provider by contacting the provider through a known, official channel before taking action [S2].",
+  "sources": [
+    {
+      "citation_id": "S1",
+      "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:21",
+      "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+      "section_title": "How it works?",
+      "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+      "page_numbers": [
+        25
+      ],
+      "retrieval_rank": 1
+    },
+    {
+      "citation_id": "S2",
+      "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:24",
+      "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+      "section_title": "How it works?",
+      "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+      "page_numbers": [
+        28,
+        29
+      ],
+      "retrieval_rank": 2
+    },
+    {
+      "citation_id": "S3",
+      "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22",
+      "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+      "section_title": "How it works?",
+      "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+      "page_numbers": [
+        26,
+        27
+      ],
+      "retrieval_rank": 3
+    }
+  ],
+  "generation": {
+    "request_id": "68916996-ae71-4961-88eb-8fd5a4b40258",
+    "status": "success",
+    "answer": "To spot a suspicious email, users should:\n- Check the sender’s address for misspellings or slight changes that don’t match the legitimate domain (e.g., customersupport@gammingportal.com) [S1].\n- Be wary of unexpected offers such as lottery winnings, free gifts, or urgent financial help requests, especially if they ask for personal or bank details [S2, S3].\n- Avoid clicking links or opening attachments from unknown or unexpected sources; these may contain malware or lead to phishing sites [S1, S2].\n- Verify any email that claims to be from a service provider by contacting the provider through a known, official channel before taking action [S2].",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "cited_ids": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "error_code": null,
+    "diagnostics": {
+      "attempts": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "success",
+          "latency_ms": 1024.235,
+          "error_code": null,
+          "usage": {
+            "input_tokens": 2626,
+            "output_tokens": 218,
+            "total_tokens": 2844
+          }
+        }
+      ],
+      "fallback_used": false,
+      "fallback_level": 0,
+      "total_latency_ms": 1024.482,
+      "prompt_version": "generation-v2"
+    }
+  },
+  "diagnostics": {
+    "retrieval_latency_ms": 1018.541,
+    "context_latency_ms": 0.606,
+    "generation_latency_ms": 1024.549,
+    "total_latency_ms": 2043.801,
+    "retrieved_chunk_count": 5,
+    "context_passage_count": 5,
+    "cited_source_count": 3,
+    "retrieval_strategy": "dense_fallback",
+    "retrieval_diagnostics": {
+      "embedding_latency_ms": 959.0346000040881,
+      "retrieval_latency_ms": 59.09059999976307,
+      "reranking_latency_ms": 0.22739998530596495,
+      "total_latency_ms": 1018.4624000103213,
+      "candidate_count": 10,
+      "final_chunk_count": 5,
+      "reranking_attempted": true,
+      "reranking_applied": false,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "fallback_reason": "reranker_timeout"
+    },
+    "context_diagnostics": {
+      "input_chunk_count": 5,
+      "included_chunk_count": 5,
+      "duplicate_chunk_count": 0,
+      "omitted_chunk_count": 0,
+      "context_characters": 8892,
+      "character_budget": 16000
+    }
+  }
+}

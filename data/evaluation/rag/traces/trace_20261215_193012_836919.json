@@ -1,0 +1,525 @@
+{
+  "schema_version": "rag-trace-v1",
+  "created_at": "2026-12-15T19:30:12.835906Z",
+  "request": {
+    "query": "What should a student do if someone repeatedly sends bullying messages online?",
+    "enable_reranking": false
+  },
+  "retrieval": {
+    "request_id": "4a533cb8-dde4-49de-89b4-f58d2d176cf0",
+    "query": "What should a student do if someone repeatedly sends bullying messages online?",
+    "strategy": "dense",
+    "embedding_model": "gemini-embedding-2",
+    "reranker_model": null,
+    "chunks": [
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:10",
+        "content": "What can you do if you are a victim of cyber bullying?\nIf you feel that you are a victim of cyber bullying, please inform your elders so that they can intervene and support you. Following suggestions can be helpful in managing the situation.\nInform your parents/elders immediately: If someone is bullying you, you must inform your parents/elders immediately. Don't feel that your parents will restrict your online activity or ask you not to use your computer/smartphone. It is\nimportant to inform them so that they can support and guide you. Narrate the entire issue clearly to your parents/elders.\nIdentify the bully: Try to identify if the bully is a known person or a stranger. You should try to find out the reason why bully is bothering you. A bully can be your friend or a known person. You may seek help of your parents/teachers to reach out to the bully and ask him/her to stop bullying you.\nBlock the Bully: If bully is using social media platforms to bully you, you can block him/her. All the social media apps or services have the option to block a user.\nCollect and Save posts/messages: Save posts/messages that were used against you. Such messages/posts can be used as an evidence, if in case a legal action has to be taken.\nNever respond to a bully aggressively: Bully wants you to get aggressive and get into heated argument. This adds mileage to the information unwantedly. So the best way is to ask the person politely to stop it and if he/she becomes annoying, stop the chat/ block him/her\nIf your parents/elders feel the need, they can contact local police station to lodge a complaint against the bully",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "What can you do if you are a victim of cyber bullying?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 13,
+        "page_end": 14,
+        "dense_score": 0.765072596543993,
+        "original_rank": 1,
+        "final_rank": 1,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "adbdafddc6022ed2ac984887b7c1852ffcab4cc27847ddd11f3a805ccee97f45"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            13,
+            14
+          ],
+          "doc_item_refs": [
+            "#/texts/103",
+            "#/texts/104",
+            "#/texts/105",
+            "#/texts/106",
+            "#/texts/107",
+            "#/texts/110",
+            "#/texts/111",
+            "#/texts/112"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            10
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/103",
+            "#/texts/104",
+            "#/texts/105",
+            "#/texts/106",
+            "#/texts/107",
+            "#/texts/110",
+            "#/texts/111",
+            "#/texts/112"
+          ]
+        },
+        "chunk_id": "33ee2e83-c00e-418a-87fd-b5aa2fe4a957",
+        "chunk_index": 10,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      },
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:8",
+        "content": "CYBER BULLYING\nCyber bullying is one of the common cyber threats being faced by children and young people. Though cyber bullying can impact anyone yet due to limited understanding about cyber threats, children become easy victims of cyber bullying.\nCyber bullying means using internet or mobile technology to intentionally harass or bully someone by sending rude, mean or hurtful messages, comments and images/videos. A cyber bully can use text messages, emails, social media platforms, web pages, chat rooms,etc. to bully others.\nDo you know that initially we don't even realize that someone is bullying us online? A cyber bully can be a known person, friend, relative or even an unknown person whom we met online on social media platform or a chat room, gaming portal, etc. The\nmagnitude of cyber bullying can range from sending rude and hurtful messages, spreading embarrassing rumours to direct threats, stalking, etc.\nThe consequences of cyber bullying on children are manifold. There can be physical, emotional and psychological consequences that can not only impact the academic performance of students but affect their daily life to agreat extent.\nConcerned about cyber bullying? Don't worry.…. with awareness and precautions you can use internet and mobile technology without any fear. You need to be careful and follow safeguards to protect yourself\nand your friends against cyber bullying.\nLet's discuss how you can protect yourself from becoming a victim of cyber bullying\nDon't accept friend requests from unknown people on social media platforms. Cyber bully can even create a fake account to befriend victims. As a rule of the thumb, only add people online whom you know offline",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "CYBER BULLYING",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 11,
+        "page_end": 12,
+        "dense_score": 0.7403164041608102,
+        "original_rank": 2,
+        "final_rank": 2,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "20eac4c20eb862264de45452886f34f028bbbffeb7aec4aaaf0b13291337ecba"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            11,
+            12
+          ],
+          "doc_item_refs": [
+            "#/texts/84",
+            "#/texts/85",
+            "#/texts/86",
+            "#/texts/87",
+            "#/texts/89",
+            "#/texts/90",
+            "#/texts/91",
+            "#/texts/92",
+            "#/texts/93"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            8
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/84",
+            "#/texts/85",
+            "#/texts/86",
+            "#/texts/87",
+            "#/texts/89",
+            "#/texts/90",
+            "#/texts/91",
+            "#/texts/92",
+            "#/texts/93"
+          ]
+        },
+        "chunk_id": "8895f072-59e7-42dc-a702-c0c38452f2bd",
+        "chunk_index": 8,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      },
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:9",
+        "content": "CYBER BULLYING\nDon't share your personal information like date of birth, address, and phone number on social media or other online platforms. You can go to privacy settings on social media platforms to select who can access your posts online. Try to restrict access of your profile to your friends only. Picture stories for example on a particular platform are public by default.\nRemember what you post online remains there so it is important to be careful and not to share your phone number and other personal details in comments or posts on social mediaplatforms\nNever install unwanted Software and Apps like dating App,\n- online games, etc. from unknown sources. You should be very careful while chatting in the chat rooms. Never share\npersonal details in the chat room and limit your identity.\nIf you feel hurt after reading a post from a friend or a stranger, don't react with aggressive reply. It may encourage the bully to keep posting such messages. If hurtful post/message is from your friend, you can request him not to do it again. If you are repeatedly getting such messages/ post, please inform your parents or elders immediately so that they can support you.\nAlso, please remember that as a good netizen you should never share mean comments or hurtful messages or embarrassing pictures/videos online. Please be careful and check if your post/comment /videos can be embarrassing for your friend or anyone else. If so, please don't post. You should not become a cyber bully yourself as it is a punishable offence. It adversely impacts the victim.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "CYBER BULLYING",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 12,
+        "page_end": 13,
+        "dense_score": 0.7358925123246916,
+        "original_rank": 3,
+        "final_rank": 3,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "84822fb367c9202b1c0c4299a1354bd28faddb617e251a9c4ae54479a6d5188a"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            12,
+            13
+          ],
+          "doc_item_refs": [
+            "#/texts/100",
+            "#/texts/101",
+            "#/texts/94",
+            "#/texts/95",
+            "#/texts/96",
+            "#/texts/97",
+            "#/texts/99"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            9
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/100",
+            "#/texts/101",
+            "#/texts/94",
+            "#/texts/95",
+            "#/texts/96",
+            "#/texts/97",
+            "#/texts/99"
+          ]
+        },
+        "chunk_id": "a4e9b49b-f783-45b1-b015-81ec17c9a8a2",
+        "chunk_index": 9,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      },
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:11",
+        "content": "What can you do if you are a victim of cyber bullying?\nDo you know that it is both illegal and unethical to threaten someone online? Even if you send them offensive messages, call them vulgar names, make comments on how they look, etc., you may be calling for trouble.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "What can you do if you are a victim of cyber bullying?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 14,
+        "page_end": 14,
+        "dense_score": 0.729904381025361,
+        "original_rank": 4,
+        "final_rank": 4,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "9aa4e19df61c40fb93bf32360e2e67ba1840d2a22cf1e67f3624cca1897cf2dd"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            14
+          ],
+          "doc_item_refs": [
+            "#/texts/114"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            11
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/114"
+          ]
+        },
+        "chunk_id": "e49ffda1-05ac-421c-ba31-f1f79af3834e",
+        "chunk_index": 11,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      },
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:14",
+        "content": "What can you do if you are a victim of cyber grooming?\nIf you feel that you are a victim of cyber grooming, please inform your elders so that they can intervene and support you. Following suggestions can be helpful in managing the situation.\nInform your parents / elders immediately: If someone online is making you uncomfortable, you must inform your parents / elders immediately. Don't feel that your parents will restrict your online activity or ask you not to use your computer / smart phone. It is important to inform\nthem so that they can support and guide you. Narrate the entire issue clearly to your parents/elders.\nBlock the Groomer: If groomer is using social media platforms to groom you, you can block him/her. All the social media apps or services have the option to block a user.\nCollect and Save messages: Save messages, pictures or videos shared with you by the groomer. Such messages, pictures or videos can be used as an evidence to take a legal action against them.\nYour parents/elders can contact local police station to lodge a complaint against the groomer.\nDo you know that producing, publishing and transmitting sexually explicit material or Child Sexual Abuse Material (CSAM) is electronic form is a punishable offense under The Information Technology Act 2000 of India?",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "What can you do if you are a victim of cyber grooming?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 17,
+        "page_end": 18,
+        "dense_score": 0.7000357121239893,
+        "original_rank": 5,
+        "final_rank": 5,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "004d580b66daef8f10ea48364d2d416c7ef8a2dcb82a192a3ad790fbdbdc4545"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            17,
+            18
+          ],
+          "doc_item_refs": [
+            "#/texts/142",
+            "#/texts/143",
+            "#/texts/144",
+            "#/texts/146",
+            "#/texts/147",
+            "#/texts/148",
+            "#/texts/151"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            14
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/142",
+            "#/texts/143",
+            "#/texts/144",
+            "#/texts/146",
+            "#/texts/147",
+            "#/texts/148",
+            "#/texts/151"
+          ]
+        },
+        "chunk_id": "a3d588b8-4186-4e3f-a73f-fe2ee4de4e63",
+        "chunk_index": 14,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      }
+    ],
+    "diagnostics": {
+      "embedding_latency_ms": 665.7271000149194,
+      "retrieval_latency_ms": 66.70029999804683,
+      "reranking_latency_ms": null,
+      "total_latency_ms": 732.5306000129785,
+      "candidate_count": 10,
+      "final_chunk_count": 5,
+      "reranking_attempted": false,
+      "reranking_applied": false,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "fallback_reason": null
+    }
+  },
+  "context": {
+    "request_id": "4a533cb8-dde4-49de-89b4-f58d2d176cf0",
+    "query": "What should a student do if someone repeatedly sends bullying messages online?",
+    "context_json": "[{\"citation_id\":\"S1\",\"content\":\"What can you do if you are a victim of cyber bullying?\\nIf you feel that you are a victim of cyber bullying, please inform your elders so that they can intervene and support you. Following suggestions can be helpful in managing the situation.\\nInform your parents/elders immediately: If someone is bullying you, you must inform your parents/elders immediately. Don't feel that your parents will restrict your online activity or ask you not to use your computer/smartphone. It is\\nimportant to inform them so that they can support and guide you. Narrate the entire issue clearly to your parents/elders.\\nIdentify the bully: Try to identify if the bully is a known person or a stranger. You should try to find out the reason why bully is bothering you. A bully can be your friend or a known person. You may seek help of your parents/teachers to reach out to the bully and ask him/her to stop bullying you.\\nBlock the Bully: If bully is using social media platforms to bully you, you can block him/her. All the social media apps or services have the option to block a user.\\nCollect and Save posts/messages: Save posts/messages that were used against you. Such messages/posts can be used as an evidence, if in case a legal action has to be taken.\\nNever respond to a bully aggressively: Bully wants you to get aggressive and get into heated argument. This adds mileage to the information unwantedly. So the best way is to ask the person politely to stop it and if he/she becomes annoying, stop the chat/ block him/her\\nIf your parents/elders feel the need, they can contact local police station to lodge a complaint against the bully\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"What can you do if you are a victim of cyber bullying?\",\"page_numbers\":[13,14]},{\"citation_id\":\"S2\",\"content\":\"CYBER BULLYING\\nCyber bullying is one of the common cyber threats being faced by children and young people. Though cyber bullying can impact anyone yet due to limited understanding about cyber threats, children become easy victims of cyber bullying.\\nCyber bullying means using internet or mobile technology to intentionally harass or bully someone by sending rude, mean or hurtful messages, comments and images/videos. A cyber bully can use text messages, emails, social media platforms, web pages, chat rooms,etc. to bully others.\\nDo you know that initially we don't even realize that someone is bullying us online? A cyber bully can be a known person, friend, relative or even an unknown person whom we met online on social media platform or a chat room, gaming portal, etc. The\\nmagnitude of cyber bullying can range from sending rude and hurtful messages, spreading embarrassing rumours to direct threats, stalking, etc.\\nThe consequences of cyber bullying on children are manifold. There can be physical, emotional and psychological consequences that can not only impact the academic performance of students but affect their daily life to agreat extent.\\nConcerned about cyber bullying? Don't worry.…. with awareness and precautions you can use internet and mobile technology without any fear. You need to be careful and follow safeguards to protect yourself\\nand your friends against cyber bullying.\\nLet's discuss how you can protect yourself from becoming a victim of cyber bullying\\nDon't accept friend requests from unknown people on social media platforms. Cyber bully can even create a fake account to befriend victims. As a rule of the thumb, only add people online whom you know offline\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"CYBER BULLYING\",\"page_numbers\":[11,12]},{\"citation_id\":\"S3\",\"content\":\"CYBER BULLYING\\nDon't share your personal information like date of birth, address, and phone number on social media or other online platforms. You can go to privacy settings on social media platforms to select who can access your posts online. Try to restrict access of your profile to your friends only. Picture stories for example on a particular platform are public by default.\\nRemember what you post online remains there so it is important to be careful and not to share your phone number and other personal details in comments or posts on social mediaplatforms\\nNever install unwanted Software and Apps like dating App,\\n- online games, etc. from unknown sources. You should be very careful while chatting in the chat rooms. Never share\\npersonal details in the chat room and limit your identity.\\nIf you feel hurt after reading a post from a friend or a stranger, don't react with aggressive reply. It may encourage the bully to keep posting such messages. If hurtful post/message is from your friend, you can request him not to do it again. If you are repeatedly getting such messages/ post, please inform your parents or elders immediately so that they can support you.\\nAlso, please remember that as a good netizen you should never share mean comments or hurtful messages or embarrassing pictures/videos online. Please be careful and check if your post/comment /videos can be embarrassing for your friend or anyone else. If so, please don't post. You should not become a cyber bully yourself as it is a punishable offence. It adversely impacts the victim.\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"CYBER BULLYING\",\"page_numbers\":[12,13]},{\"citation_id\":\"S4\",\"content\":\"What can you do if you are a victim of cyber bullying?\\nDo you know that it is both illegal and unethical to threaten someone online? Even if you send them offensive messages, call them vulgar names, make comments on how they look, etc., you may be calling for trouble.\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"What can you do if you are a victim of cyber bullying?\",\"page_numbers\":[14]},{\"citation_id\":\"S5\",\"content\":\"What can you do if you are a victim of cyber grooming?\\nIf you feel that you are a victim of cyber grooming, please inform your elders so that they can intervene and support you. Following suggestions can be helpful in managing the situation.\\nInform your parents / elders immediately: If someone online is making you uncomfortable, you must inform your parents / elders immediately. Don't feel that your parents will restrict your online activity or ask you not to use your computer / smart phone. It is important to inform\\nthem so that they can support and guide you. Narrate the entire issue clearly to your parents/elders.\\nBlock the Groomer: If groomer is using social media platforms to groom you, you can block him/her. All the social media apps or services have the option to block a user.\\nCollect and Save messages: Save messages, pictures or videos shared with you by the groomer. Such messages, pictures or videos can be used as an evidence to take a legal action against them.\\nYour parents/elders can contact local police station to lodge a complaint against the groomer.\\nDo you know that producing, publishing and transmitting sexually explicit material or Child Sexual Abuse Material (CSAM) is electronic form is a punishable offense under The Information Technology Act 2000 of India?\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"What can you do if you are a victim of cyber grooming?\",\"page_numbers\":[17,18]}]",
+    "passages": [
+      {
+        "citation_id": "S1",
+        "content": "What can you do if you are a victim of cyber bullying?\nIf you feel that you are a victim of cyber bullying, please inform your elders so that they can intervene and support you. Following suggestions can be helpful in managing the situation.\nInform your parents/elders immediately: If someone is bullying you, you must inform your parents/elders immediately. Don't feel that your parents will restrict your online activity or ask you not to use your computer/smartphone. It is\nimportant to inform them so that they can support and guide you. Narrate the entire issue clearly to your parents/elders.\nIdentify the bully: Try to identify if the bully is a known person or a stranger. You should try to find out the reason why bully is bothering you. A bully can be your friend or a known person. You may seek help of your parents/teachers to reach out to the bully and ask him/her to stop bullying you.\nBlock the Bully: If bully is using social media platforms to bully you, you can block him/her. All the social media apps or services have the option to block a user.\nCollect and Save posts/messages: Save posts/messages that were used against you. Such messages/posts can be used as an evidence, if in case a legal action has to be taken.\nNever respond to a bully aggressively: Bully wants you to get aggressive and get into heated argument. This adds mileage to the information unwantedly. So the best way is to ask the person politely to stop it and if he/she becomes annoying, stop the chat/ block him/her\nIf your parents/elders feel the need, they can contact local police station to lodge a complaint against the bully",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "What can you do if you are a victim of cyber bullying?",
+        "page_numbers": [
+          13,
+          14
+        ]
+      },
+      {
+        "citation_id": "S2",
+        "content": "CYBER BULLYING\nCyber bullying is one of the common cyber threats being faced by children and young people. Though cyber bullying can impact anyone yet due to limited understanding about cyber threats, children become easy victims of cyber bullying.\nCyber bullying means using internet or mobile technology to intentionally harass or bully someone by sending rude, mean or hurtful messages, comments and images/videos. A cyber bully can use text messages, emails, social media platforms, web pages, chat rooms,etc. to bully others.\nDo you know that initially we don't even realize that someone is bullying us online? A cyber bully can be a known person, friend, relative or even an unknown person whom we met online on social media platform or a chat room, gaming portal, etc. The\nmagnitude of cyber bullying can range from sending rude and hurtful messages, spreading embarrassing rumours to direct threats, stalking, etc.\nThe consequences of cyber bullying on children are manifold. There can be physical, emotional and psychological consequences that can not only impact the academic performance of students but affect their daily life to agreat extent.\nConcerned about cyber bullying? Don't worry.…. with awareness and precautions you can use internet and mobile technology without any fear. You need to be careful and follow safeguards to protect yourself\nand your friends against cyber bullying.\nLet's discuss how you can protect yourself from becoming a victim of cyber bullying\nDon't accept friend requests from unknown people on social media platforms. Cyber bully can even create a fake account to befriend victims. As a rule of the thumb, only add people online whom you know offline",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "CYBER BULLYING",
+        "page_numbers": [
+          11,
+          12
+        ]
+      },
+      {
+        "citation_id": "S3",
+        "content": "CYBER BULLYING\nDon't share your personal information like date of birth, address, and phone number on social media or other online platforms. You can go to privacy settings on social media platforms to select who can access your posts online. Try to restrict access of your profile to your friends only. Picture stories for example on a particular platform are public by default.\nRemember what you post online remains there so it is important to be careful and not to share your phone number and other personal details in comments or posts on social mediaplatforms\nNever install unwanted Software and Apps like dating App,\n- online games, etc. from unknown sources. You should be very careful while chatting in the chat rooms. Never share\npersonal details in the chat room and limit your identity.\nIf you feel hurt after reading a post from a friend or a stranger, don't react with aggressive reply. It may encourage the bully to keep posting such messages. If hurtful post/message is from your friend, you can request him not to do it again. If you are repeatedly getting such messages/ post, please inform your parents or elders immediately so that they can support you.\nAlso, please remember that as a good netizen you should never share mean comments or hurtful messages or embarrassing pictures/videos online. Please be careful and check if your post/comment /videos can be embarrassing for your friend or anyone else. If so, please don't post. You should not become a cyber bully yourself as it is a punishable offence. It adversely impacts the victim.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "CYBER BULLYING",
+        "page_numbers": [
+          12,
+          13
+        ]
+      },
+      {
+        "citation_id": "S4",
+        "content": "What can you do if you are a victim of cyber bullying?\nDo you know that it is both illegal and unethical to threaten someone online? Even if you send them offensive messages, call them vulgar names, make comments on how they look, etc., you may be calling for trouble.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "What can you do if you are a victim of cyber bullying?",
+        "page_numbers": [
+          14
+        ]
+      },
+      {
+        "citation_id": "S5",
+        "content": "What can you do if you are a victim of cyber grooming?\nIf you feel that you are a victim of cyber grooming, please inform your elders so that they can intervene and support you. Following suggestions can be helpful in managing the situation.\nInform your parents / elders immediately: If someone online is making you uncomfortable, you must inform your parents / elders immediately. Don't feel that your parents will restrict your online activity or ask you not to use your computer / smart phone. It is important to inform\nthem so that they can support and guide you. Narrate the entire issue clearly to your parents/elders.\nBlock the Groomer: If groomer is using social media platforms to groom you, you can block him/her. All the social media apps or services have the option to block a user.\nCollect and Save messages: Save messages, pictures or videos shared with you by the groomer. Such messages, pictures or videos can be used as an evidence to take a legal action against them.\nYour parents/elders can contact local police station to lodge a complaint against the groomer.\nDo you know that producing, publishing and transmitting sexually explicit material or Child Sexual Abuse Material (CSAM) is electronic form is a punishable offense under The Information Technology Act 2000 of India?",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "What can you do if you are a victim of cyber grooming?",
+        "page_numbers": [
+          17,
+          18
+        ]
+      }
+    ],
+    "sources": {
+      "S1": {
+        "citation_id": "S1",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:10",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "What can you do if you are a victim of cyber bullying?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          13,
+          14
+        ],
+        "retrieval_rank": 1
+      },
+      "S2": {
+        "citation_id": "S2",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:8",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "CYBER BULLYING",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          11,
+          12
+        ],
+        "retrieval_rank": 2
+      },
+      "S3": {
+        "citation_id": "S3",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:9",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "CYBER BULLYING",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          12,
+          13
+        ],
+        "retrieval_rank": 3
+      },
+      "S4": {
+        "citation_id": "S4",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:11",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "What can you do if you are a victim of cyber bullying?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          14
+        ],
+        "retrieval_rank": 4
+      },
+      "S5": {
+        "citation_id": "S5",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:14",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "What can you do if you are a victim of cyber grooming?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          17,
+          18
+        ],
+        "retrieval_rank": 5
+      }
+    },
+    "diagnostics": {
+      "input_chunk_count": 5,
+      "included_chunk_count": 5,
+      "duplicate_chunk_count": 0,
+      "omitted_chunk_count": 0,
+      "context_characters": 7392,
+      "character_budget": 16000
+    }
+  },
+  "response": {
+    "request_id": "4a533cb8-dde4-49de-89b4-f58d2d176cf0",
+    "query": "What should a student do if someone repeatedly sends bullying messages online?",
+    "status": "success",
+    "answer": "If a student receives repeated bullying messages online, they should:\n- Inform parents or another trusted elder immediately so they can provide support and help intervene [S1].\n- Identify the bully, if possible, and consider involving teachers or school staff to address the behavior [S1].\n- Block the bully on the platform being used, as most social media apps have a block feature [S1].\n- Save and keep records of the abusive messages as evidence in case legal action becomes necessary [S1].\n- Avoid responding aggressively; instead, politely ask the person to stop or cease communication altogether [S1].\n- If the situation does not improve, parents or elders can contact the local police to lodge a complaint [S1].",
+    "sources": [
+      {
+        "citation_id": "S1",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:10",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "What can you do if you are a victim of cyber bullying?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          13,
+          14
+        ],
+        "retrieval_rank": 1
+      }
+    ],
+    "generation": {
+      "request_id": "4a533cb8-dde4-49de-89b4-f58d2d176cf0",
+      "status": "success",
+      "answer": "If a student receives repeated bullying messages online, they should:\n- Inform parents or another trusted elder immediately so they can provide support and help intervene [S1].\n- Identify the bully, if possible, and consider involving teachers or school staff to address the behavior [S1].\n- Block the bully on the platform being used, as most social media apps have a block feature [S1].\n- Save and keep records of the abusive messages as evidence in case legal action becomes necessary [S1].\n- Avoid responding aggressively; instead, politely ask the person to stop or cease communication altogether [S1].\n- If the situation does not improve, parents or elders can contact the local police to lodge a complaint [S1].",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "cited_ids": [
+        "S1"
+      ],
+      "error_code": null,
+      "diagnostics": {
+        "attempts": [
+          {
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "status": "success",
+            "latency_ms": 890.186,
+            "error_code": null,
+            "usage": {
+              "input_tokens": 2409,
+              "output_tokens": 194,
+              "total_tokens": 2603
+            }
+          }
+        ],
+        "fallback_used": false,
+        "fallback_level": 0,
+        "total_latency_ms": 890.439,
+        "prompt_version": "generation-v2"
+      }
+    },
+    "diagnostics": {
+      "retrieval_latency_ms": 732.613,
+      "context_latency_ms": 0.576,
+      "generation_latency_ms": 890.495,
+      "total_latency_ms": 1624.021,
+      "retrieved_chunk_count": 5,
+      "context_passage_count": 5,
+      "cited_source_count": 1,
+      "retrieval_strategy": "dense",
+      "retrieval_diagnostics": {
+        "embedding_latency_ms": 665.7271000149194,
+        "retrieval_latency_ms": 66.70029999804683,
+        "reranking_latency_ms": null,
+        "total_latency_ms": 732.5306000129785,
+        "candidate_count": 10,
+        "final_chunk_count": 5,
+        "reranking_attempted": false,
+        "reranking_applied": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_reason": null
+      },
+      "context_diagnostics": {
+        "input_chunk_count": 5,
+        "included_chunk_count": 5,
+        "duplicate_chunk_count": 0,
+        "omitted_chunk_count": 0,
+        "context_characters": 7392,
+        "character_budget": 16000
+      }
+    }
+  },
+  "corpus_scope": {
+    "a987a976-de85-4c1c-9de8-4267ee750001": [
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+      139
+    ],
+    "912452a9-2688-4ce3-9499-114d5ccfdaa7": [
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+      32
+    ]
+  }
+}

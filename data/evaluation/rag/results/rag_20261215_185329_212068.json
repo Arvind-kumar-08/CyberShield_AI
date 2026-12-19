@@ -1,0 +1,134 @@
+{
+  "request_id": "f00a9138-e195-48fe-ab46-de8e13617327",
+  "query": "How can students protect their privacy on social media?",
+  "status": "success",
+  "answer": "Students can protect their privacy on social media by:\n- Using a strong, complex password and changing it regularly, and enabling two‑factor authentication to add an extra login step [S1].\n- Keeping their accounts private: adjust privacy settings so that posts are visible only to friends or approved followers, and restrict who can view their profile [S1, S2].\n- Avoiding sharing personal details such as address, phone number, date of birth, or school name in posts, comments, or chat rooms [S1, S2, S5].\n- Not accepting friend requests or connection requests from people they do not know offline, as unknown users may be fake accounts or cyber bullies/groomers [S1, S4, S5].\n- Being cautious about what they post, remembering that anything shared online can remain publicly accessible forever, and thinking before posting any information or images [S1, S2].\n- Logging out of social media accounts on shared or public computers and never allowing the \"remember password\" option on devices that are not theirs [S3].\n- Reporting any suspicious activity, fake accounts, or bullying to the platform and informing parents or trusted adults for further support [S3, S4].",
+  "sources": [
+    {
+      "citation_id": "S1",
+      "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:29",
+      "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+      "section_title": "How it works?",
+      "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+      "page_numbers": [
+        35,
+        36
+      ],
+      "retrieval_rank": 1
+    },
+    {
+      "citation_id": "S2",
+      "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:9",
+      "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+      "section_title": "CYBER BULLYING",
+      "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+      "page_numbers": [
+        12,
+        13
+      ],
+      "retrieval_rank": 2
+    },
+    {
+      "citation_id": "S5",
+      "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:13",
+      "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+      "section_title": "Cyber Grooming",
+      "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+      "page_numbers": [
+        16,
+        17
+      ],
+      "retrieval_rank": 5
+    },
+    {
+      "citation_id": "S4",
+      "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:8",
+      "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+      "section_title": "CYBER BULLYING",
+      "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+      "page_numbers": [
+        11,
+        12
+      ],
+      "retrieval_rank": 4
+    },
+    {
+      "citation_id": "S3",
+      "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:30",
+      "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+      "section_title": "How it works?",
+      "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+      "page_numbers": [
+        36,
+        37
+      ],
+      "retrieval_rank": 3
+    }
+  ],
+  "generation": {
+    "request_id": "f00a9138-e195-48fe-ab46-de8e13617327",
+    "status": "success",
+    "answer": "Students can protect their privacy on social media by:\n- Using a strong, complex password and changing it regularly, and enabling two‑factor authentication to add an extra login step [S1].\n- Keeping their accounts private: adjust privacy settings so that posts are visible only to friends or approved followers, and restrict who can view their profile [S1, S2].\n- Avoiding sharing personal details such as address, phone number, date of birth, or school name in posts, comments, or chat rooms [S1, S2, S5].\n- Not accepting friend requests or connection requests from people they do not know offline, as unknown users may be fake accounts or cyber bullies/groomers [S1, S4, S5].\n- Being cautious about what they post, remembering that anything shared online can remain publicly accessible forever, and thinking before posting any information or images [S1, S2].\n- Logging out of social media accounts on shared or public computers and never allowing the \"remember password\" option on devices that are not theirs [S3].\n- Reporting any suspicious activity, fake accounts, or bullying to the platform and informing parents or trusted adults for further support [S3, S4].",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "cited_ids": [
+      "S1",
+      "S2",
+      "S5",
+      "S4",
+      "S3"
+    ],
+    "error_code": null,
+    "diagnostics": {
+      "attempts": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "success",
+          "latency_ms": 2886.949,
+          "error_code": null,
+          "usage": {
+            "input_tokens": 2739,
+            "output_tokens": 307,
+            "total_tokens": 3046
+          }
+        }
+      ],
+      "fallback_used": false,
+      "fallback_level": 0,
+      "total_latency_ms": 2887.42,
+      "prompt_version": "generation-v2"
+    }
+  },
+  "diagnostics": {
+    "retrieval_latency_ms": 2180.609,
+    "context_latency_ms": 4.209,
+    "generation_latency_ms": 2887.504,
+    "total_latency_ms": 5072.438,
+    "retrieved_chunk_count": 5,
+    "context_passage_count": 5,
+    "cited_source_count": 5,
+    "retrieval_strategy": "dense_reranked",
+    "retrieval_diagnostics": {
+      "embedding_latency_ms": 962.8560999990441,
+      "retrieval_latency_ms": 247.27160000475124,
+      "reranking_latency_ms": 970.1102000253741,
+      "total_latency_ms": 2180.4441999993287,
+      "candidate_count": 10,
+      "final_chunk_count": 5,
+      "reranking_attempted": true,
+      "reranking_applied": true,
+      "input_tokens": 3557,
+      "output_tokens": 154,
+      "fallback_reason": null
+    },
+    "context_diagnostics": {
+      "input_chunk_count": 5,
+      "included_chunk_count": 5,
+      "duplicate_chunk_count": 0,
+      "omitted_chunk_count": 0,
+      "context_characters": 9430,
+      "character_budget": 16000
+    }
+  }
+}

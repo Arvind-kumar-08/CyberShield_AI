@@ -1,0 +1,128 @@
+STDOUT:
+
+======================================================================
+CYBERSHIELD AI — LIVE RAG PIPELINE
+======================================================================
+Question: How can students protect their privacy on social media?
+Corpus mode: evaluation_snapshot
+Reranking enabled: True
+Embedding cache enabled: True
+Retrieval cache enabled: True
+Answer cache enabled: False
+Evaluation trace enabled: True
+
+Generation routes:
+0: groq | openai/gpt-oss-120b
+1: groq | openai/gpt-oss-20b
+2: gemini | gemini-3.5-flash-lite
+
+======================================================================
+GENERATED ANSWER
+======================================================================
+
+Request ID: b3533a52-00fb-4b8d-acc2-3415f714d36a
+Status: success
+Provider: ProviderName.GROQ
+Model: openai/gpt-oss-120b
+
+Answer:
+
+Students can protect their privacy on social media by:
+- Using a strong, complex password and changing it regularly, and enabling two‑factor authentication to add an extra login step [S1].
+- Keeping their account settings private so that posts are visible only to friends or approved followers, and regularly reviewing privacy controls [S1, S2].
+- Never sharing personal details such as address, phone number, date of birth, or school name in profiles, posts, comments, or chats [S1, S2, S4].
+- Rejecting friend requests from people they do not know in real life and being cautious of fake accounts that may be created by cyber‑groomers or bullies [S1, S4, S5].
+- Logging out of accounts and avoiding the "remember password" option on shared or public computers, and signing out after each session [S3].
+- Being careful about the content they post, remembering that anything shared online can remain permanently accessible, and avoiding posting sensitive or embarrassing material [S1, S2].
+
+======================================================================
+CITED SOURCES
+======================================================================
+
+[S1]
+Document: A Handbook for Adolescents/Students on Cyber Safety
+Section: How it works?
+Pages: [35, 36]
+Source URL: https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf
+
+[S2]
+Document: A Handbook for Adolescents/Students on Cyber Safety
+Section: CYBER BULLYING
+Pages: [12, 13]
+Source URL: https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf
+
+[S4]
+Document: A Handbook for Adolescents/Students on Cyber Safety
+Section: Cyber Grooming
+Pages: [16, 17]
+Source URL: https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf
+
+[S5]
+Document: A Handbook for Adolescents/Students on Cyber Safety
+Section: CYBER BULLYING
+Pages: [11, 12]
+Source URL: https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf
+
+[S3]
+Document: A Handbook for Adolescents/Students on Cyber Safety
+Section: How it works?
+Pages: [36, 37]
+Source URL: https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf
+
+======================================================================
+PERFORMANCE SUMMARY
+======================================================================
+Retrieval: 224.86 ms
+Context assembly: 2.72 ms
+Generation: 1606.58 ms
+Total pipeline: 1835.24 ms
+Retrieved chunks: 5
+Context passages: 5
+Cited sources: 5
+Retrieval strategy: dense_reranked
+Generation fallback used: False
+
+EMBEDDING CACHE
+Hits: 0
+Misses: 0
+Read errors: 0
+Write errors: 0
+Invalid entries: 0
+TTL: 3600 seconds
+
+RETRIEVAL CACHE
+Hits: 1
+Misses: 0
+Read errors: 0
+Write errors: 0
+Invalid entries: 0
+Writes: 0
+Skipped writes: 0
+TTL: 900 seconds
+Lookup latency: 224.64 ms
+Reranker tokens this request: 0 + 0
+
+======================================================================
+GENERATION ATTEMPTS
+======================================================================
+
+Model: openai/gpt-oss-120b
+Status: success
+Latency: 1605.50 ms
+Error: None
+Input tokens: 2739
+Output tokens: 265
+
+======================================================================
+EVALUATION TRACE
+======================================================================
+Evaluation trace saved: C:\Users\Lenovo\OneDrive\Desktop\Resume Project[RAG]\Backend\CyberShield_AI\data\evaluation\cache\benchmark_runs\20261219_104054-7f582432\traces\privacy_warm_retrieval.json
+Trace schema version: rag-trace-v1
+Request ID: b3533a52-00fb-4b8d-acc2-3415f714d36a
+Captured context passages: 5
+Captured source mappings: 5
+Corpus versions: 2
+Answer status: success
+Output file size: 49613 bytes
+
+STDERR:

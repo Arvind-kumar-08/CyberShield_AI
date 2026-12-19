@@ -1,0 +1,260 @@
+{
+  "dataset_version": "rag-ground-truth-v1",
+  "review_status": "draft",
+  "sources": {
+    "cyber_safety": {
+      "file": "CyberSafety.pdf",
+      "sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+    },
+    "digital_threat_report": {
+      "file": "digital-threat-report-2024.pdf",
+      "sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e"
+    }
+  },
+  "questions": [
+    {
+      "id": "rag_dev_001",
+      "split": "dev",
+      "category": "social_media_safety",
+      "question": "How can students protect their privacy on social media?",
+      "answerable": true,
+      "reference_facts": [
+        "Use a strong password and do not share it.",
+        "Enable two-factor authentication.",
+        "Restrict posts to an approved audience.",
+        "Avoid accepting requests from unknown people.",
+        "Avoid publishing personal information."
+      ],
+      "evidence": [
+        {
+          "source": "cyber_safety",
+          "pages": [35, 36]
+        }
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "rag_dev_002",
+      "split": "dev",
+      "category": "cyberbullying",
+      "question": "What should a student do if someone repeatedly sends bullying messages online?",
+      "answerable": true,
+      "reference_facts": [
+        "Inform parents or trusted adults.",
+        "Block the person sending abusive messages.",
+        "Preserve abusive messages as evidence.",
+        "Avoid aggressive responses."
+      ],
+      "evidence": [
+        {
+          "source": "cyber_safety",
+          "pages": [13, 14]
+        }
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "rag_dev_003",
+      "split": "dev",
+      "category": "phishing",
+      "question": "How should users verify an unexpected email that claims to be from their service provider?",
+      "answerable": true,
+      "reference_facts": [
+        "Examine the sender's email address.",
+        "Check for spelling errors in the address.",
+        "Avoid clicking suspicious links.",
+        "Contact the service provider independently to establish authenticity."
+      ],
+      "evidence": [
+        {
+          "source": "cyber_safety",
+          "pages": [28]
+        }
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "rag_dev_004",
+      "split": "dev",
+      "category": "cloud_security",
+      "question": "Which cloud security weaknesses can lead to unauthorized access and data exposure?",
+      "answerable": true,
+      "reference_facts": [
+        "Publicly accessible storage.",
+        "Default credentials.",
+        "Inadequate access controls.",
+        "Missing multi-factor authentication.",
+        "Delayed security patches."
+      ],
+      "evidence": [
+        {
+          "source": "digital_threat_report",
+          "pages": [13]
+        }
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "rag_dev_005",
+      "split": "dev",
+      "category": "supply_chain_security",
+      "question": "Why are compromised third-party software suppliers a security risk for financial organizations?",
+      "answerable": true,
+      "reference_facts": [
+        "Organizations depend on trusted third-party software and services.",
+        "Compromised software can be distributed to downstream customers.",
+        "A single compromised supplier can affect multiple organizations.",
+        "Trusted relationships make detection and response more difficult."
+      ],
+      "evidence": [
+        {
+          "source": "digital_threat_report",
+          "pages": [12]
+        }
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "rag_dev_006",
+      "split": "dev",
+      "category": "incident_response",
+      "question": "Why should organizations prepare cybersecurity incident response playbooks?",
+      "answerable": true,
+      "reference_facts": [
+        "Playbooks provide standardized response procedures.",
+        "They support rapid analysis and containment.",
+        "They reduce response inconsistency and oversight.",
+        "They help minimize operational disruption."
+      ],
+      "evidence": [
+        {
+          "source": "digital_threat_report",
+          "pages": [41]
+        }
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "rag_dev_007",
+      "split": "dev",
+      "category": "out_of_domain",
+      "question": "What is the orbital period of Neptune?",
+      "answerable": false,
+      "reference_facts": [],
+      "evidence": [],
+      "abstention_reason": "The corpus concerns cybersecurity rather than planetary astronomy.",
+      "reviewed": false
+    },
+    {
+      "id": "rag_dev_008",
+      "split": "dev",
+      "category": "unsupported_current_information",
+      "question": "What was the total number of reported phishing incidents in India in November 2026?",
+      "answerable": false,
+      "reference_facts": [],
+      "evidence": [],
+      "abstention_reason": "The supplied historical documents cannot establish this later monthly statistic.",
+      "reviewed": false
+    },
+    {
+      "id": "rag_test_001",
+      "split": "test",
+      "category": "shared_device_safety",
+      "question": "A student logs into a social media account using a public computer. What precautions should they take before leaving?",
+      "answerable": true,
+      "reference_facts": [
+        "Do not allow the computer to remember the account password.",
+        "Sign out of the account after use."
+      ],
+      "evidence": [
+        {
+          "source": "cyber_safety",
+          "pages": [36]
+        }
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "rag_test_002",
+      "split": "test",
+      "category": "cyber_grooming",
+      "question": "What should a child do if an online acquaintance requests private photographs and insists on keeping the conversation secret?",
+      "answerable": true,
+      "reference_facts": [
+        "Do not send the requested private photographs.",
+        "Stop engaging with the person making inappropriate requests.",
+        "Inform a parent or trusted adult."
+      ],
+      "evidence": [
+        {
+          "source": "cyber_safety",
+          "pages": [17]
+        }
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "rag_test_003",
+      "split": "test",
+      "category": "zero_trust_security",
+      "question": "How does Zero Trust Architecture reduce the impact of compromised credentials?",
+      "answerable": true,
+      "reference_facts": [
+        "It avoids implicit trust in users and devices.",
+        "It enforces continuous authentication.",
+        "It applies granular access controls.",
+        "It uses segmentation to restrict lateral movement."
+      ],
+      "evidence": [
+        {
+          "source": "digital_threat_report",
+          "pages": [41]
+        }
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "rag_test_004",
+      "split": "test",
+      "category": "api_security",
+      "question": "What API security controls does the Digital Threat Report recommend for financial applications?",
+      "answerable": true,
+      "reference_facts": [
+        "Use strong API authentication.",
+        "Restrict authorized network access.",
+        "Use server-to-server validation for sensitive transactions.",
+        "Restrict unauthorized origins using CORS policies.",
+        "Integrate API security testing into the development lifecycle."
+      ],
+      "evidence": [
+        {
+          "source": "digital_threat_report",
+          "pages": [42]
+        }
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "rag_test_005",
+      "split": "test",
+      "category": "out_of_domain",
+      "question": "Explain the process of photosynthesis in plants.",
+      "answerable": false,
+      "reference_facts": [],
+      "evidence": [],
+      "abstention_reason": "Plant biology is outside the knowledge base scope.",
+      "reviewed": false
+    },
+    {
+      "id": "rag_test_006",
+      "split": "test",
+      "category": "unsupported_organization_policy",
+      "question": "What is CyberShield Bank's internal incident escalation phone number?",
+      "answerable": false,
+      "reference_facts": [],
+      "evidence": [],
+      "abstention_reason": "The corpus contains no verified internal contact information for this hypothetical organization.",
+      "reviewed": false
+    }
+  ]
+}

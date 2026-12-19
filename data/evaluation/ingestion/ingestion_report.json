@@ -1,0 +1,40 @@
+{
+  "status": "complete",
+  "mode": "apply",
+  "documents": [
+    {
+      "source_file": "digital-threat-report-2024.pdf",
+      "source_sha256": "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+      "document_id": "6bd96335-e07f-4740-9fff-e4de9f8c4308",
+      "version_id": "a987a976-de85-4c1c-9de8-4267ee750001",
+      "version_number": 1,
+      "status": "ready",
+      "is_current": false,
+      "inserted_chunks": 139,
+      "verified_chunks": 139,
+      "embedding_model": "gemini-embedding-2",
+      "embedding_dimension": 768,
+      "embeddings_sha256": "44347cadc0421600bd13e6bea9c50882712cb30e5878ca54589324ccbfba3cae"
+    },
+    {
+      "source_file": "CyberSafety.pdf",
+      "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+      "document_id": "b22e30ee-1216-4a51-b5cb-5fcb2db8b868",
+      "version_id": "912452a9-2688-4ce3-9499-114d5ccfdaa7",
+      "version_number": 1,
+      "status": "ready",
+      "is_current": false,
+      "inserted_chunks": 32,
+      "verified_chunks": 32,
+      "embedding_model": "gemini-embedding-2",
+      "embedding_dimension": 768,
+      "embeddings_sha256": "77fcaef98253cd47a4d1f25d8eaad2ee61732b797ef458de934c86f6670de665"
+    }
+  ],
+  "total_verified_chunks": 171,
+  "total_inserted_chunks": 171,
+  "knowledge_base_revision": 2,
+  "publication_status": "not_published",
+  "retrieval_quality_status": "not_evaluated",
+  "completed_at": "2026-12-14T17:29:39.963004+00:00"
+}

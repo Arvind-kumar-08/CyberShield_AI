@@ -4,6 +4,7 @@ from fastapi import Depends, HTTPException, Request, status
 from sqlmodel import Session
 from redis import Redis
 
+from app.api.auth_dependencies import CurrentUserDep
 from app.schemas.rag import AskRequest
 from app.db.database import get_session
 from app.db.redis import get_redis
@@ -22,8 +23,11 @@ RedisDep = Annotated[Redis, Depends(get_redis)]
 
 async def get_rag_service(
     request: Request,
+    user: CurrentUserDep,
     payload: AskRequest,
 ) -> AsyncIterator[RAGService]:
+    # Authenticate before attempting a lease (even if the factory is called
+    # from another route). The auth service closes its DB transaction first.
     # Use the same named body parameter as the ask route. FastAPI validates
     # this dependency's body before opening a resource lease, so malformed
     # questions do not occupy the sole pipeline slot.

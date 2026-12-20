@@ -16,6 +16,9 @@ from httpx import ASGITransport, AsyncClient
 from redis.exceptions import RedisError
 
 from app.main import app
+from app.api.auth_dependencies import get_auth_service
+from app.schemas.auth import PublicUser
+from app.services.auth.auth_service import AuthService, InvalidCredentials
 from app.services.rag.rag_resources import RAGResources
 
 
@@ -51,6 +54,13 @@ class TestRAGAPIIntegration(unittest.TestCase):
         self.addCleanup(self.stack.close)
         self.events = []
         self.adapters = []
+        self.auth_service = Mock(spec=AuthService)
+        self.auth_service.authenticate.return_value = PublicUser(
+            id=uuid4(), email="test@example.com", full_name="Synthetic", role="user", is_active=True,
+        )
+        self.stack.enter_context(patch.dict(app.dependency_overrides, {
+            get_auth_service: lambda: self.auth_service,
+        }))
 
         self.owner = RAGResources(
             embedder=Mock(name="embedder"),
@@ -141,7 +151,7 @@ class TestRAGAPIIntegration(unittest.TestCase):
             adapter.close.assert_awaited_once()
 
     def test_lifecycle_success_and_request_isolation(self):
-        with TestClient(app) as client:
+        with TestClient(app, headers={"Authorization": "Bearer synthetic-token"}) as client:
             self.startup_snapshot.assert_called_once()
             self.assertIs(app.state.rag_resources, self.owner)
             self.assertEqual(app.state.rag_scope, SCOPE)
@@ -155,6 +165,7 @@ class TestRAGAPIIntegration(unittest.TestCase):
             self.assertNotEqual(first.headers["X-Request-ID"], second.headers["X-Request-ID"])
             self.assertNotEqual(first.json()["request_id"], second.json()["request_id"])
             self.assertEqual(self.pipeline.call_count, 2)
+            self.assertEqual(self.auth_service.authenticate.call_count, 2)
             self.assertEqual(len(self.adapters), 6)
             self.assert_drained()
             self.dispose.assert_not_called()
@@ -168,7 +179,7 @@ class TestRAGAPIIntegration(unittest.TestCase):
         self.assertEqual(self.events[-3:], ["owner_close", "redis_close", "db_close"])
 
     def test_validation_never_opens_a_service(self):
-        with TestClient(app) as client:
+        with TestClient(app, headers={"Authorization": "Bearer synthetic-token"}) as client:
             for payload in ({}, {"query": ""}, {"query": 123}, {"query": "x" * 501}):
                 self.assert_error(client.post(PATH, json=payload), 422, "validation_error")
             self.embedding.assert_not_called()
@@ -179,7 +190,7 @@ class TestRAGAPIIntegration(unittest.TestCase):
     def test_abstention_drains_adapters(self):
         self.run.side_effect = None
         self.run.return_value = result(Status.ABSTAINED)
-        with TestClient(app) as client:
+        with TestClient(app, headers={"Authorization": "Bearer synthetic-token"}) as client:
             response = client.post(PATH, json=QUESTION)
             self.assertEqual(response.status_code, 200)
             self.assertEqual(response.json()["status"], "abstained")
@@ -189,7 +200,7 @@ class TestRAGAPIIntegration(unittest.TestCase):
 
     def test_failed_generation_recovers_on_next_request(self):
         self.run.side_effect = [result(Status.FAILED), result()]
-        with TestClient(app) as client:
+        with TestClient(app, headers={"Authorization": "Bearer synthetic-token"}) as client:
             self.assert_error(client.post(PATH, json=QUESTION), 503, "service_unavailable")
             self.assert_drained()
             self.assertEqual(client.post(PATH, json=QUESTION).status_code, 200)
@@ -197,7 +208,7 @@ class TestRAGAPIIntegration(unittest.TestCase):
 
     def test_timeout_releases_slot(self):
         self.run.side_effect = [TimeoutError("private detail"), result()]
-        with TestClient(app) as client:
+        with TestClient(app, headers={"Authorization": "Bearer synthetic-token"}) as client:
             response = client.post(PATH, json=QUESTION)
             self.assert_error(response, 503, "service_unavailable")
             self.assertNotIn("private detail", response.text)
@@ -208,7 +219,7 @@ class TestRAGAPIIntegration(unittest.TestCase):
     def test_partial_construction_failure_releases_slot(self):
         create_dense = self.dense.side_effect
         self.dense.side_effect = RuntimeError("private initialization detail")
-        with TestClient(app) as client:
+        with TestClient(app, headers={"Authorization": "Bearer synthetic-token"}) as client:
             response = client.post(PATH, json=QUESTION)
             self.assert_error(response, 500, "internal_server_error")
             self.assertNotIn("private initialization detail", response.text)
@@ -222,7 +233,7 @@ class TestRAGAPIIntegration(unittest.TestCase):
         bad = result()
         bad.generation.cited_ids = ["S99"]
         self.run.side_effect = [bad, result()]
-        with TestClient(app) as client:
+        with TestClient(app, headers={"Authorization": "Bearer synthetic-token"}) as client:
             self.assert_error(client.post(PATH, json=QUESTION), 500, "internal_server_error")
             self.assert_drained()
             self.assertEqual(client.post(PATH, json=QUESTION).status_code, 200)
@@ -230,7 +241,7 @@ class TestRAGAPIIntegration(unittest.TestCase):
 
     def test_redis_degraded_does_not_disable_uncached_rag(self):
         self.redis_health.side_effect = RedisError("offline")
-        with TestClient(app) as client:
+        with TestClient(app, headers={"Authorization": "Bearer synthetic-token"}) as client:
             self.assertEqual(client.get("/health/ready").json()["status"], "degraded")
             self.assertEqual(client.post(PATH, json=QUESTION).status_code, 200)
             self.assert_drained()
@@ -255,7 +266,8 @@ class TestRAGAPIIntegration(unittest.TestCase):
 
             self.run.side_effect = blocked_run
             async with AsyncClient(transport=ASGITransport(app=app),
-                                   base_url="http://testserver") as http:
+                                   base_url="http://testserver",
+                                   headers={"Authorization": "Bearer synthetic-token"}) as http:
                 first = asyncio.create_task(http.post(PATH, json=QUESTION))
                 try:
                     await asyncio.wait_for(entered.wait(), timeout=5)
@@ -276,8 +288,30 @@ class TestRAGAPIIntegration(unittest.TestCase):
                 self.assert_drained()
 
         with patch.object(RAGResources, "lease", new=short_lease):
-            with TestClient(app) as client:
+            with TestClient(app, headers={"Authorization": "Bearer synthetic-token"}) as client:
                 client.portal.call(exercise)
+
+
+    def test_no_auth_never_constructs_pipeline_or_adapters(self):
+        with TestClient(app) as client:
+            self.assert_error(client.post(PATH, json=QUESTION), 401, "unauthorized")
+            self.embedding.assert_not_called()
+            self.pipeline.assert_not_called()
+            self.run.assert_not_awaited()
+            self.auth_service.authenticate.assert_not_called()
+            self.assert_drained()
+            self.assertEqual(client.get("/health/live").status_code, 200)
+            self.assertEqual(client.get("/health/ready").status_code, 200)
+
+    def test_revocation_between_requests_is_observed(self):
+        with TestClient(app, headers={"Authorization": "Bearer synthetic-token"}) as client:
+            self.assertEqual(client.post(PATH, json=QUESTION).status_code, 200)
+            self.auth_service.authenticate.side_effect = InvalidCredentials("revoked")
+            self.assert_error(client.post(PATH, json=QUESTION), 401, "unauthorized")
+            self.assertEqual(self.pipeline.call_count, 1)
+            self.assertEqual(self.run.await_count, 1)
+            self.assertEqual(self.auth_service.authenticate.call_count, 2)
+            self.assert_drained()
 
 
 if __name__ == "__main__":

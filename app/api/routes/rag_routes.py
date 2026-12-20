@@ -2,14 +2,16 @@
 
 import logging
 
-from fastapi import APIRouter, HTTPException, Response, status
+from fastapi import APIRouter, HTTPException, Request, Response, status
 
 from app.api.dependencies import RAGServiceDep
+from app.api.auth_dependencies import CurrentUserDep
 from app.api.rag_mapper import (
     InvalidRAGResult,
     RAGExecutionFailed,
     to_ask_response,
 )
+from app.schemas.error import ErrorResponse
 from app.schemas.rag import AskRequest, AskResponse
 from app.services.rag.rag_schemas import RAGRequest
 
@@ -24,13 +26,17 @@ router = APIRouter(prefix="/rag", tags=["RAG"])
     status_code=status.HTTP_200_OK,
     summary="Ask a cybersecurity question",
     responses={
-        503: {"description": "RAG service temporarily unavailable"},
-        500: {"description": "Unexpected server error"},
+        401: {"model": ErrorResponse, "description": "Authentication required"},
+        422: {"model": ErrorResponse, "description": "Invalid request"},
+        503: {"model": ErrorResponse, "description": "RAG service temporarily unavailable"},
+        500: {"model": ErrorResponse, "description": "Unexpected server error"},
     },
 )
 async def ask(
     payload: AskRequest,
+    user: CurrentUserDep,
     service: RAGServiceDep,
+    request: Request,
     response: Response,
 ) -> AskResponse:
     """Return a grounded answer or a safe abstention.
@@ -44,7 +50,16 @@ async def ask(
 
     try:
         result = await service.run(RAGRequest(query=payload.query))
-        return to_ask_response(result)
+        public_response = to_ask_response(result)
+
+        logger.info(
+            "rag_completed http_request_id=%s rag_request_id=%s status=%s",
+            getattr(request.state, "http_request_id", "unknown"),
+            public_response.request_id,
+            public_response.status,
+        )
+
+        return public_response
 
     except HTTPException:
         raise

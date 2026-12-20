@@ -1,6 +1,11 @@
 name: cybershield
 
 services:
+
+  # ==================================================
+  # PostgreSQL + pgvector
+  # ==================================================
+
   postgres:
     image: pgvector/pgvector:pg16
     container_name: cybershield-postgres
@@ -23,6 +28,10 @@ services:
       timeout: 5s
       retries: 5
 
+  # ==================================================
+  # Redis
+  # ==================================================
+
   redis:
     image: redis:7-alpine
     container_name: cybershield-redis
@@ -42,6 +51,88 @@ services:
       timeout: 5s
       retries: 5
 
+  # ==================================================
+  # Grafana Loki — Centralized log storage
+  # ==================================================
+
+  loki:
+    image: grafana/loki:3.7.0
+    container_name: cybershield-loki
+    restart: unless-stopped
+
+    command:
+      - "-config.file=/etc/loki/cybershield.yaml"
+
+    ports:
+      - "127.0.0.1:3100:3100"
+
+    volumes:
+      - ./infrastructure/observability/loki/loki-config.yaml:/etc/loki/cybershield.yaml:ro
+      - loki_data:/loki
+
+    networks:
+      - observability
+
+    stop_grace_period: 30s
+
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ==================================================
+  # Grafana Alloy — Log collection and forwarding
+  # ==================================================
+
+  alloy:
+    image: grafana/alloy:v1.19.2
+    container_name: cybershield-alloy
+    restart: unless-stopped
+
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - --disable-reporting
+      - /etc/alloy/config.alloy
+
+    ports:
+      - "127.0.0.1:12345:12345"
+
+    volumes:
+      - ./infrastructure/observability/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - ./infrastructure/observability/runtime/logs:/var/log/cybershield:ro
+      - alloy_data:/var/lib/alloy/data
+
+    depends_on:
+      - loki
+
+    networks:
+      - observability
+
+    stop_grace_period: 30s
+
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# ==================================================
+# Persistent volumes
+# ==================================================
+
 volumes:
   postgres_data:
   redis_data:
+  loki_data:
+  alloy_data:
+
+# ==================================================
+# Networks
+# ==================================================
+
+networks:
+  observability:
+    driver: bridge

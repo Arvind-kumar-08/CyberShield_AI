@@ -80,4 +80,7 @@ def create_monitoring_router(admin_dependency, payload_access_enabled, client_fa
         logger.info("admin_payload_read admin_id=%s target_http_request_id=%s", admin.id, request_id)
         return payload
 
+    from app.api.analytics_routes import register_analytics_routes
+    register_analytics_routes(router, admin_dependency, client_factory)
+
     return router

@@ -10,13 +10,13 @@ from sqlalchemy.exc import OperationalError, TimeoutError as DBPoolTimeout
 from app.core.auth_config import get_auth_settings
 from app.core.config import settings
 from app.db.database import engine
-from app.schemas.auth import LoginRequest, LoginResponse, PublicUser, RegisterRequest
+from app.schemas.auth import LoginRequest, LoginResponse, PublicUser, RegisterRequest, RefreshRequest
 from app.schemas.error import ErrorResponse
 from app.services.auth.auth_service import AuthService, DuplicateEmail, InvalidCredentials
 
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
-# Shared by both sync handlers within a worker. Not a distributed rate limiter.
+# Shared by sync handlers within a worker. Not a distributed rate limiter.
 _AUTH_SLOTS = BoundedSemaphore(2)
 
 
@@ -71,6 +71,21 @@ def login(payload: LoginRequest, response: Response, service: AuthServiceDep) ->
     with auth_slot():
         try:
             return service.login(payload)
+        except InvalidCredentials:
+            raise HTTPException(401, detail="Invalid credentials.",
+                                headers={"WWW-Authenticate": "Bearer"}) from None
+
+
+@router.post(
+    "/refresh", response_model=LoginResponse,
+    responses={401: {"model": ErrorResponse}, 422: {"model": ErrorResponse},
+               503: {"model": ErrorResponse}, 500: {"model": ErrorResponse}},
+)
+def refresh(payload: RefreshRequest, response: Response, service: AuthServiceDep) -> LoginResponse:
+    response.headers["Cache-Control"] = "no-store"
+    with auth_slot():
+        try:
+            return service.refresh(payload)
         except InvalidCredentials:
             raise HTTPException(401, detail="Invalid credentials.",
                                 headers={"WWW-Authenticate": "Bearer"}) from None

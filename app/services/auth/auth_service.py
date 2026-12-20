@@ -1,6 +1,8 @@
-"""Synchronous registration/login with explicit transaction ownership."""
+"""Registration, login and refresh with explicit transaction ownership."""
+import logging
 from datetime import datetime, timezone
 
+from sqlalchemy import text
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, select
@@ -12,9 +14,13 @@ from app.core.passwords import (
 )
 from app.core.security import (
     calculate_session_expiry, create_access_token, generate_refresh_token,
+    hash_refresh_token, InvalidRefreshToken,
 )
 from app.models import User, AuthSession, RefreshToken
-from app.schemas.auth import LoginRequest, LoginResponse, PublicUser, RegisterRequest
+from app.schemas.auth import LoginRequest, LoginResponse, PublicUser, RegisterRequest, RefreshRequest
+
+
+logger = logging.getLogger(__name__)
 
 
 class DuplicateEmail(ValueError):
@@ -115,4 +121,105 @@ class AuthService:
                 session_expires_at=expires,
             )
         # All rows (and rehash, if needed) committed atomically.
+        return response
+
+    def refresh(self, request: RefreshRequest) -> LoginResponse:
+        """Rotate a single-use refresh token, or revoke its session on replay."""
+        try:
+            digest = hash_refresh_token(request.refresh_token.get_secret_value())
+        except InvalidRefreshToken:
+            raise InvalidCredentials("Invalid credentials.") from None
+
+        response = None
+        replay = False
+        with Session(self.engine) as session, session.begin():
+            # This transaction deliberately requires PostgreSQL READ COMMITTED.
+            # All refresh/logout/account-security writers must lock in the
+            # order User -> AuthSession -> RefreshToken.
+            session.execute(text("SET TRANSACTION ISOLATION LEVEL READ COMMITTED"))
+            session.execute(text("SET LOCAL lock_timeout = '5000ms'"))
+            session.execute(text("SET LOCAL statement_timeout = '10000ms'"))
+
+            # Read immutable identifiers only; do not preload ORM objects that
+            # could remain stale after waiting for another transaction's lock.
+            scope = session.exec(
+                select(RefreshToken.session_id, AuthSession.user_id)
+                .join(AuthSession, AuthSession.id == RefreshToken.session_id)
+                .where(RefreshToken.token_hash == digest)
+            ).one_or_none()
+            if scope is None:
+                raise InvalidCredentials("Invalid credentials.")
+            session_id, user_id = scope
+
+            user = session.exec(
+                select(User).where(User.id == user_id).with_for_update()
+            ).one_or_none()
+            if user is None or not user.is_active:
+                raise InvalidCredentials("Invalid credentials.")
+
+            auth_session = session.exec(
+                select(AuthSession).where(
+                    AuthSession.id == session_id,
+                    AuthSession.user_id == user_id,
+                ).with_for_update()
+            ).one_or_none()
+            if auth_session is None:
+                raise InvalidCredentials("Invalid credentials.")
+
+            token = session.exec(
+                select(RefreshToken).where(
+                    RefreshToken.token_hash == digest,
+                    RefreshToken.session_id == session_id,
+                ).with_for_update()
+            ).one_or_none()
+
+            # Calculate time AFTER all locks, never before waiting for them.
+            now = datetime.now(timezone.utc)
+            if (token is None or auth_session.revoked_at is not None
+                    or now < auth_session.created_at or now < token.created_at
+                    or now >= auth_session.expires_at):
+                raise InvalidCredentials("Invalid credentials.")
+
+            if token.used_at is not None:
+                # A previously consumed token belonging to a live session was
+                # presented again. Keep all history, invalidate the entire
+                # session, then COMMIT before returning a generic 401.
+                auth_session.revoked_at = now
+                replay = True
+            else:
+                expires = min(token.expires_at, auth_session.expires_at)
+                # JWT NumericDate is second-granular; no almost-expired JWT.
+                if int(expires.timestamp()) <= int(now.timestamp()):
+                    raise InvalidCredentials("Invalid credentials.")
+                if (auth_session.last_used_at is not None
+                        and now < auth_session.last_used_at):
+                    raise InvalidCredentials("Invalid credentials.")
+
+                token.used_at = now
+                auth_session.last_used_at = now
+                # Release the partial unique index's unconsumed-token slot
+                # BEFORE inserting the successor (same transaction).
+                session.flush()
+                successor = generate_refresh_token()
+                session.add(RefreshToken(
+                    session_id=session_id, token_hash=successor.token_hash,
+                    created_at=now, expires_at=expires,
+                ))
+                session.flush()
+                access = create_access_token(
+                    user_id, session_id, expires, settings=self.settings, now=now,
+                )
+                response = LoginResponse(
+                    user=_public_user(user), access_token=access.token,
+                    refresh_token=successor.raw_token,
+                    access_expires_at=access.expires_at,
+                    session_expires_at=auth_session.expires_at,
+                )
+
+        # A raise inside the replay branch would roll back revocation.
+        if replay:
+            logger.warning("auth_refresh_reuse_detected session_revoked=true")
+            raise InvalidCredentials("Invalid credentials.")
+        if response is None:
+            raise RuntimeError("Refresh transaction produced no result.")
         return response

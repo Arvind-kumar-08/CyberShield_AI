@@ -76,3 +76,11 @@ class LoginResponse(BaseModel):
     token_type: Literal["bearer"] = "bearer"
     access_expires_at: datetime
     session_expires_at: datetime
+
+
+class RefreshRequest(BaseModel):
+    """Opaque bearer credential. Format verification belongs to security.py."""
+    model_config = ConfigDict(extra="forbid", strict=True, hide_input_in_errors=True,
+                              frozen=True)
+
+    refresh_token: SecretStr = Field(min_length=1, max_length=512)

@@ -84,5 +84,7 @@ def create_monitoring_router(admin_dependency, payload_access_enabled, client_fa
     register_analytics_routes(router, admin_dependency, client_factory)
     from app.api.usage_routes import register_usage_routes
     register_usage_routes(router, admin_dependency, client_factory)
+    from app.api.reliability_routes import register_reliability_routes
+    register_reliability_routes(router, admin_dependency, client_factory)
 
     return router

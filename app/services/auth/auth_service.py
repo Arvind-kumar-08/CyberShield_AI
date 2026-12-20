@@ -1,8 +1,8 @@
-"""Registration, login and refresh with explicit transaction ownership."""
+"""Registration, login, refresh and logout with explicit transaction ownership."""
 import logging
 from datetime import datetime, timezone
 
-from sqlalchemy import text
+from sqlalchemy import text, update, func
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, select
@@ -15,6 +15,7 @@ from app.core.passwords import (
 from app.core.security import (
     calculate_session_expiry, create_access_token, generate_refresh_token,
     hash_refresh_token, InvalidRefreshToken,
+    decode_access_token, InvalidAccessToken,
 )
 from app.models import User, AuthSession, RefreshToken
 from app.schemas.auth import LoginRequest, LoginResponse, PublicUser, RegisterRequest, RefreshRequest
@@ -223,3 +224,66 @@ class AuthService:
         if response is None:
             raise RuntimeError("Refresh transaction produced no result.")
         return response
+
+    def logout(self, access_token: str, *, all_sessions: bool = False) -> None:
+        """Revoke the current session or every live session of its owner.
+
+        A still-valid JWT for an already revoked session may repeat current
+        logout (no-op), but cannot revoke other or newly created sessions.
+        """
+        try:
+            claims = decode_access_token(access_token, settings=self.settings)
+        except InvalidAccessToken:
+            raise InvalidCredentials("Invalid credentials.") from None
+
+        with Session(self.engine) as session, session.begin():
+            session.execute(text("SET TRANSACTION ISOLATION LEVEL READ COMMITTED"))
+            session.execute(text("SET LOCAL lock_timeout = '5000ms'"))
+            session.execute(text("SET LOCAL statement_timeout = '10000ms'"))
+
+            # Same lock order as refresh/login; derive identity only from
+            # verified claims, never a user ID submitted in the request body.
+            user = session.exec(
+                select(User).where(User.id == claims.user_id).with_for_update()
+            ).one_or_none()
+            if user is None or not user.is_active:
+                raise InvalidCredentials("Invalid credentials.")
+
+            auth_session = session.exec(
+                select(AuthSession).where(
+                    AuthSession.id == claims.session_id,
+                    AuthSession.user_id == claims.user_id,
+                ).with_for_update()
+            ).one_or_none()
+            now = datetime.now(timezone.utc)
+            # JWT may have expired while waiting for a row lock.
+            if (auth_session is None or now >= claims.expires_at
+                    or now < claims.issued_at
+                    or now < auth_session.created_at
+                    or now >= auth_session.expires_at
+                    or claims.expires_at > auth_session.expires_at):
+                raise InvalidCredentials("Invalid credentials.")
+
+            if auth_session.revoked_at is not None:
+                if all_sessions:
+                    raise InvalidCredentials("Invalid credentials.")
+                return  # Idempotent current-session logout; no changes.
+
+            if all_sessions:
+                # Every writer to a user's sessions first locks the user.
+                # Retain token history; the revoked session gates all tokens.
+                session.execute(
+                    update(AuthSession)
+                    .where(
+                        AuthSession.user_id == claims.user_id,
+                        AuthSession.revoked_at.is_(None),
+                        AuthSession.expires_at > now,
+                    )
+                    .values(revoked_at=func.greatest(AuthSession.created_at, now))
+                    .execution_options(synchronize_session=False)
+                )
+            else:
+                auth_session.revoked_at = now
+
+        # Commit must succeed before responding.
+        logger.info("auth_logout_completed scope=%s", "all" if all_sessions else "current")

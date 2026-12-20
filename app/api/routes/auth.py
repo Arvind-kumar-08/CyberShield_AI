@@ -3,11 +3,13 @@ from contextlib import contextmanager
 from threading import BoundedSemaphore
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, Security, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import ValidationError
 from sqlalchemy.exc import OperationalError, TimeoutError as DBPoolTimeout
 
 from app.core.auth_config import get_auth_settings
+from app.core.security import MAX_ACCESS_TOKEN_LENGTH
 from app.core.config import settings
 from app.db.database import engine
 from app.schemas.auth import LoginRequest, LoginResponse, PublicUser, RegisterRequest, RefreshRequest
@@ -89,3 +91,53 @@ def refresh(payload: RefreshRequest, response: Response, service: AuthServiceDep
         except InvalidCredentials:
             raise HTTPException(401, detail="Invalid credentials.",
                                 headers={"WWW-Authenticate": "Bearer"}) from None
+
+
+bearer_scheme = HTTPBearer(auto_error=False, scheme_name="CyberShieldAccessToken")
+
+
+def get_bearer_token(
+    request: Request,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Security(bearer_scheme)],
+) -> str:
+    """Read a single Bearer header; cryptographic verification is in service."""
+    if (len(request.headers.getlist("authorization")) != 1
+            or credentials is None
+            or credentials.scheme.casefold() != "bearer"
+            or not credentials.credentials
+            or len(credentials.credentials) > MAX_ACCESS_TOKEN_LENGTH
+            or any(ch.isspace() for ch in credentials.credentials)):
+        raise HTTPException(401, detail="Invalid credentials.",
+                            headers={"WWW-Authenticate": "Bearer"})
+    return credentials.credentials
+
+
+BearerTokenDep = Annotated[str, Depends(get_bearer_token)]
+
+
+def _logout(service: AuthService, token: str, *, all_sessions: bool) -> Response:
+    with auth_slot():
+        try:
+            service.logout(token, all_sessions=all_sessions)
+        except InvalidCredentials:
+            raise HTTPException(401, detail="Invalid credentials.",
+                                headers={"WWW-Authenticate": "Bearer"}) from None
+    return Response(status_code=204, headers={"Cache-Control": "no-store"})
+
+
+@router.post(
+    "/logout", status_code=204, response_class=Response, response_model=None,
+    responses={401: {"model": ErrorResponse}, 503: {"model": ErrorResponse},
+               500: {"model": ErrorResponse}},
+)
+def logout(token: BearerTokenDep, service: AuthServiceDep) -> Response:
+    return _logout(service, token, all_sessions=False)
+
+
+@router.post(
+    "/logout-all", status_code=204, response_class=Response, response_model=None,
+    responses={401: {"model": ErrorResponse}, 503: {"model": ErrorResponse},
+               500: {"model": ErrorResponse}},
+)
+def logout_all(token: BearerTokenDep, service: AuthServiceDep) -> Response:
+    return _logout(service, token, all_sessions=True)

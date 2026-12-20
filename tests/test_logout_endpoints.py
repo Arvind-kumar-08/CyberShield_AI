@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 
 from app.api.http_middleware import configure_http
 from app.api.routes import auth
+from app.api import auth_dependencies as auth_deps
 from app.services.auth.auth_service import AuthService, InvalidCredentials
 
 
@@ -16,7 +17,7 @@ class LogoutEndpointsTests(unittest.TestCase):
         app = FastAPI()
         configure_http(app)
         app.include_router(auth.router, prefix="/api/v1")
-        app.dependency_overrides[auth.get_auth_service] = lambda: self.service
+        app.dependency_overrides[auth_deps.get_auth_service] = lambda: self.service
         self.app = app
         self.client = TestClient(app, raise_server_exceptions=False)
         self.addCleanup(self.client.close)
@@ -71,8 +72,8 @@ class LogoutEndpointsTests(unittest.TestCase):
 
     def test_busy(self):
         for _ in range(2):
-            self.assertTrue(auth._AUTH_SLOTS.acquire(blocking=False))
-            self.addCleanup(auth._AUTH_SLOTS.release)
+            self.assertTrue(auth_deps._AUTH_SLOTS.acquire(blocking=False))
+            self.addCleanup(auth_deps._AUTH_SLOTS.release)
         self.assert_error(self.post(), 503, "service_unavailable")
         self.service.logout.assert_not_called()
 
@@ -84,7 +85,7 @@ class LogoutEndpointsTests(unittest.TestCase):
 
     def test_production_guard(self):
         self.app.dependency_overrides.clear()
-        with patch.object(auth, "settings", Mock(APP_ENV="production")):
+        with patch.object(auth_deps, "settings", Mock(APP_ENV="production")):
             self.assert_error(self.post(), 503, "service_unavailable")
 
     def test_openapi_has_bearer_security(self):

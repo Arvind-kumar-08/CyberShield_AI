@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from app.api.http_middleware import configure_http
 from app.api.routes import auth
+from app.api import auth_dependencies as auth_deps
 from app.schemas.auth import LoginRequest, RegisterRequest, PublicUser, LoginResponse
 from app.services.auth.auth_service import AuthService, DuplicateEmail, InvalidCredentials
 
@@ -58,7 +59,7 @@ class AuthEndpointTests(unittest.TestCase):
         app = FastAPI()
         configure_http(app)
         app.include_router(auth.router, prefix="/api/v1")
-        app.dependency_overrides[auth.get_auth_service] = lambda: self.service
+        app.dependency_overrides[auth_deps.get_auth_service] = lambda: self.service
         self.app = app
         self.client = TestClient(app, raise_server_exceptions=False)
         self.addCleanup(self.client.close)
@@ -107,10 +108,10 @@ class AuthEndpointTests(unittest.TestCase):
         self.service.register.assert_not_called()
 
     def test_busy_limit(self):
-        self.assertTrue(auth._AUTH_SLOTS.acquire(blocking=False))
-        self.addCleanup(auth._AUTH_SLOTS.release)
-        self.assertTrue(auth._AUTH_SLOTS.acquire(blocking=False))
-        self.addCleanup(auth._AUTH_SLOTS.release)
+        self.assertTrue(auth_deps._AUTH_SLOTS.acquire(blocking=False))
+        self.addCleanup(auth_deps._AUTH_SLOTS.release)
+        self.assertTrue(auth_deps._AUTH_SLOTS.acquire(blocking=False))
+        self.addCleanup(auth_deps._AUTH_SLOTS.release)
         response = self.client.post("/api/v1/auth/login", json=self.login_body)
         self.assert_error(response, 503, "service_unavailable")
         self.assertEqual(response.headers["retry-after"], "1")
@@ -125,7 +126,7 @@ class AuthEndpointTests(unittest.TestCase):
 
     def test_production_guard(self):
         self.app.dependency_overrides.clear()
-        with patch.object(auth, "settings", Mock(APP_ENV="production")):
+        with patch.object(auth_deps, "settings", Mock(APP_ENV="production")):
             self.assert_error(self.client.post("/api/v1/auth/login", json=self.login_body),
                               503, "service_unavailable")
 

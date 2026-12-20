@@ -287,3 +287,47 @@ class AuthService:
 
         # Commit must succeed before responding.
         logger.info("auth_logout_completed scope=%s", "all" if all_sessions else "current")
+
+    def authenticate(self, access_token: str) -> PublicUser:
+        """Return only current public identity after JWT AND session validation.
+
+        One joined projection avoids loading credential hashes, detached ORM
+        objects, and inconsistent user/session reads. No writes or cross-request
+        cache. Authorization is a point-in-time check; mutations that need
+        race-free authorization must recheck inside their own transaction.
+        """
+        try:
+            claims = decode_access_token(access_token, settings=self.settings)
+        except InvalidAccessToken:
+            raise InvalidCredentials("Invalid credentials.") from None
+
+        with Session(self.engine) as session, session.begin():
+            session.execute(text("SET TRANSACTION ISOLATION LEVEL READ COMMITTED, READ ONLY"))
+            session.execute(text("SET LOCAL statement_timeout = '5000ms'"))
+            row = session.exec(
+                select(
+                    User.id, User.email, User.full_name, User.role, User.is_active,
+                    AuthSession.created_at, AuthSession.expires_at, AuthSession.revoked_at,
+                )
+                .select_from(User)
+                .join(AuthSession, AuthSession.user_id == User.id)
+                .where(User.id == claims.user_id, AuthSession.id == claims.session_id)
+            ).one_or_none()
+            if row is None:
+                raise InvalidCredentials("Invalid credentials.")
+
+            user_id, email, full_name, role, active, created, expires, revoked = row
+            # Recheck the JWT clock after DB/pool waits. JWT iat is truncated
+            # to integer seconds, whereas PostgreSQL stores microseconds.
+            now = datetime.now(timezone.utc)
+            if (not active or role not in {"user", "admin"} or revoked is not None
+                    or now < created or now < claims.issued_at
+                    or now >= expires or now >= claims.expires_at
+                    or claims.expires_at > expires
+                    or claims.issued_at < created.replace(microsecond=0)):
+                raise InvalidCredentials("Invalid credentials.")
+
+            identity = PublicUser(
+                id=user_id, email=email, full_name=full_name, role=role, is_active=active,
+            )
+        return identity

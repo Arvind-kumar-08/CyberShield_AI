@@ -1,0 +1,40 @@
+// Only explicitly selected application files. Never read .env or Docker socket.
+logging {
+  level = "info"
+  format = "logfmt"
+}
+
+local.file_match "cybershield" {
+  path_targets = [
+    {"__path__" = "/var/log/cybershield/events.jsonl", "service" = "cybershield-api", "environment" = "local", "log_type" = "event"},
+    {"__path__" = "/var/log/cybershield/payloads.jsonl", "service" = "cybershield-api", "environment" = "local", "log_type" = "payload"},
+    {"__path__" = "/var/log/cybershield/smoke.jsonl", "service" = "cybershield-api", "environment" = "local", "log_type" = "smoke"},
+  ]
+  sync_period = "5s"
+}
+
+loki.source.file "cybershield" {
+  targets = local.file_match.cybershield.targets
+  forward_to = [loki.process.cybershield.receiver]
+  tail_from_end = false
+}
+
+loki.process "cybershield" {
+  // Future producer writes UTC ISO timestamps and bounded JSON lines.
+  // No unique request IDs, model names or payload content become index labels.
+  stage.json {
+    expressions = {timestamp = "timestamp"}
+  }
+  stage.timestamp {
+    source = "timestamp"
+    format = "RFC3339Nano"
+    action_on_failure = "skip"
+  }
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

@@ -14,6 +14,7 @@ from app.api.rag_mapper import (
 from app.schemas.error import ErrorResponse
 from app.schemas.rag import AskRequest, AskResponse
 from app.services.rag.rag_schemas import RAGRequest
+from app.services.observability.http_instrumentation import observe_rag_run, observe_public_answer
 
 
 logger = logging.getLogger(__name__)
@@ -49,8 +50,9 @@ async def ask(
     response.headers["Cache-Control"] = "no-store"
 
     try:
-        result = await service.run(RAGRequest(query=payload.query))
+        result = await observe_rag_run(request, user, service, RAGRequest(query=payload.query))
         public_response = to_ask_response(result)
+        observe_public_answer(request, payload.query, public_response)
 
         logger.info(
             "rag_completed http_request_id=%s rag_request_id=%s status=%s",

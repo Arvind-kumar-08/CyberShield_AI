@@ -6,6 +6,7 @@ from app.core.config import settings
 from app.core.lifespan import lifespan
 from app.api.router import api_router
 from app.api.http_middleware import configure_http
+from app.services.observability.http_instrumentation import RAGObservationMiddleware, observed_lifespan
 
 
 # --------------------------------------------------
@@ -28,7 +29,7 @@ logging.basicConfig(
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
-    lifespan=lifespan,
+    lifespan=observed_lifespan(lifespan, app_env=settings.APP_ENV),
 )
 
 
@@ -36,6 +37,7 @@ app = FastAPI(
 # API router registration
 # --------------------------------------------------
 configure_http(app)
+app.add_middleware(RAGObservationMiddleware)
 app.include_router(api_router)
 
 

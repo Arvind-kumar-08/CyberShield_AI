@@ -4,12 +4,19 @@ import unittest
 from contextlib import asynccontextmanager
 from enum import Enum
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, Mock, patch
+from uuid import uuid4
+
+from sqlalchemy.exc import OperationalError
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.api.router import api_router
+from app.api.auth_dependencies import get_auth_service
+from app.api.dependencies import get_rag_service
+from app.schemas.auth import PublicUser
+from app.services.auth.auth_service import AuthService, InvalidCredentials
 from app.api.http_middleware import configure_http
 from app.api.rag_mapper import ABSTENTION_MESSAGE
 from app.services.rag.rag_resources import RAGResourceBusy
@@ -61,6 +68,17 @@ class TestRAGEndpoint(unittest.TestCase):
         self.app.state.rag_options = object()
         self.app.state.rag_scope = {"snapshot": ("hash", 1)}
         self.events = []
+        self.timeline = []
+        self.user = PublicUser(id=uuid4(), email="test@example.com",
+                               full_name="Synthetic", role="user", is_active=True)
+        self.auth_service = Mock(spec=AuthService)
+
+        def authenticate(token):
+            self.timeline.append("authenticated")
+            return self.user
+
+        self.auth_service.authenticate.side_effect = authenticate
+        self.app.dependency_overrides[get_auth_service] = lambda: self.auth_service
         self.service = SimpleNamespace(run=AsyncMock(return_value=internal_result()))
         self.acquire_error = None
 
@@ -68,6 +86,7 @@ class TestRAGEndpoint(unittest.TestCase):
         async def fake_open(*args, **kwargs):
             if self.acquire_error is not None:
                 raise self.acquire_error
+            self.timeline.append("lease")
             self.events.append("open")
             try:
                 yield self.service
@@ -79,7 +98,7 @@ class TestRAGEndpoint(unittest.TestCase):
         )
         self.factory_patch.start()
         self.addCleanup(self.factory_patch.stop)
-        self.client = TestClient(self.app)
+        self.client = TestClient(self.app, headers={"Authorization": "Bearer synthetic-token"})
         self.addCleanup(self.client.close)
 
     def test_successful_question(self):
@@ -93,6 +112,8 @@ class TestRAGEndpoint(unittest.TestCase):
         self.assertEqual(result.headers["Cache-Control"], "no-store")
         self.assertEqual(self.events, ["open", "close"])
         self.service.run.assert_awaited_once()
+        self.auth_service.authenticate.assert_called_once_with("synthetic-token")
+        self.assertEqual(self.timeline, ["authenticated", "lease"])
 
     def test_normalized_query_forwarded(self):
         result = self.client.post(PATH, json={"query": "  What is phishing?  "})
@@ -186,9 +207,63 @@ class TestRAGEndpoint(unittest.TestCase):
         operation = self.client.get("/openapi.json").json()["paths"][PATH]["post"]
         body_schema = operation["requestBody"]["content"]["application/json"]["schema"]
         self.assertTrue(body_schema["$ref"].endswith("/AskRequest"))
-        for code in ("200", "422", "503", "500"):
+        self.assertIn({"CyberShieldAccessToken": []}, operation["security"])
+        for code in ("200", "401", "422", "503", "500"):
             self.assertIn(code, operation["responses"])
         self.assertEqual(self.events, [])
+
+
+    def assert_denied_without_lease(self, response, status_code, error_code):
+        self.assertEqual(response.status_code, status_code)
+        self.assertEqual(response.json()["error_code"], error_code)
+        self.assertEqual(response.headers["Cache-Control"], "no-store")
+        self.assertEqual(response.json()["request_id"], response.headers["X-Request-ID"])
+        self.assertEqual(self.events, [])
+        self.service.run.assert_not_awaited()
+
+    def test_missing_bearer_never_leases(self):
+        self.client.headers.pop("Authorization")
+        response = self.client.post(PATH, json={"query": "Phishing?"})
+        self.assert_denied_without_lease(response, 401, "unauthorized")
+        self.assertEqual(response.headers["WWW-Authenticate"], "Bearer")
+        self.auth_service.authenticate.assert_not_called()
+
+    def test_route_retains_auth_when_resource_dependency_overridden(self):
+        factory = Mock(return_value=self.service)
+        self.app.dependency_overrides[get_rag_service] = lambda: factory()
+        self.client.headers.pop("Authorization")
+        response = self.client.post(PATH, json={"query": "Phishing?"})
+        self.assert_denied_without_lease(response, 401, "unauthorized")
+        factory.assert_not_called()
+
+    def test_invalid_or_revoked_bearer_never_leases(self):
+        self.auth_service.authenticate.side_effect = InvalidCredentials("private token")
+        response = self.client.post(PATH, json={"query": "Phishing?"})
+        self.assert_denied_without_lease(response, 401, "unauthorized")
+        self.assertNotIn("private token", response.text)
+
+    def test_wrong_scheme_never_leases(self):
+        response = self.client.post(PATH, json={"query": "Phishing?"},
+                                    headers={"Authorization": "Basic synthetic-token"})
+        self.assert_denied_without_lease(response, 401, "unauthorized")
+        self.auth_service.authenticate.assert_not_called()
+
+    def test_auth_db_failure_never_leases(self):
+        self.auth_service.authenticate.side_effect = OperationalError("private detail", {}, Exception("down"))
+        response = self.client.post(PATH, json={"query": "Phishing?"})
+        self.assert_denied_without_lease(response, 503, "service_unavailable")
+        self.assertNotIn("private detail", response.text)
+
+    def test_admin_can_ask(self):
+        self.user = self.user.model_copy(update={"role": "admin"})
+        response = self.client.post(PATH, json={"query": "Phishing?"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.timeline, ["authenticated", "lease"])
+        self.auth_service.authenticate.assert_called_once()
+
+    def test_client_supplied_identity_rejected(self):
+        response = self.client.post(PATH, json={"query": "Phishing?", "user_id": str(uuid4())})
+        self.assert_denied_without_lease(response, 422, "validation_error")
 
 
 if __name__ == "__main__":

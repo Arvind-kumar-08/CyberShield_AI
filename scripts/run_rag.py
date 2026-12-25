@@ -136,6 +136,8 @@ async def run_pipeline(args):
         print(
             f"Status: {response.status.value}"
         )
+        import json
+        print("Guardrails:", json.dumps(response.diagnostics.guardrails, sort_keys=True))
 
         print(
             f"Provider: {response.generation.provider}"
@@ -617,9 +619,15 @@ def main():
     if args.trace_output is not None:
         args.save_trace = True
 
-    successful = asyncio.run(
-        run_pipeline(args)
-    )
+    from app.services.guardrails.integration import GuardrailRejected
+    try:
+        successful = asyncio.run(run_pipeline(args))
+    except GuardrailRejected as exc:
+        import json
+        print(json.dumps({"status": "guardrail_rejected", "error_code": exc.code,
+                          "stage": exc.stage, "guardrails": exc.diagnostics,
+                          "detail": str(exc)}))
+        raise SystemExit(2) from None
 
     if not successful:
 

@@ -68,6 +68,7 @@ class TestRAGAPIIntegration(unittest.TestCase):
             reranker_model="test-reranker",
             generation_config=Mock(name="generation_config"),
             providers={"test": Mock(name="provider")},
+            guardrails=Mock(name="guardrails"),
         )
         config = SimpleNamespace(
             enable_reranking=True, reranker_model="test-reranker",

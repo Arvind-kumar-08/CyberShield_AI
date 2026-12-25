@@ -87,4 +87,7 @@ def create_monitoring_router(admin_dependency, payload_access_enabled, client_fa
     from app.api.reliability_routes import register_reliability_routes
     register_reliability_routes(router, admin_dependency, client_factory)
 
+    from app.api.guardrail_monitoring_routes import register_guardrail_routes
+    register_guardrail_routes(router, admin_dependency, client_factory)
+
     return router

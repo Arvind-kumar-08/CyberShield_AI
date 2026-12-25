@@ -9,7 +9,11 @@ from uuid import UUID
 
 from app.schemas.monitoring import RequestEvent, RequestPayload, RequestPage, RequestSummary
 
-LOKI_URL = "http://127.0.0.1:3100"
+# Local development and the fixed Compose DNS service are the only destinations.
+import os as _compose_os
+LOKI_URL = _compose_os.environ.get("CYBERSHIELD_LOKI_URL", "http://127.0.0.1:3100")
+if LOKI_URL not in {"http://127.0.0.1:3100", "http://loki:3100"}:
+    raise ValueError("Invalid CYBERSHIELD_LOKI_URL")
 MAX_REPLY_BYTES = 8 * 1024 * 1024
 MAX_LINES = 101
 MAX_LINE_BYTES = 48 * 1024

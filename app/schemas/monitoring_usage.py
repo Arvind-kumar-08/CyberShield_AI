@@ -52,10 +52,36 @@ class FallbackUsage(MetricModel):
     no_attempt_requests_reporting_fallback: int
 
 
+class QueryRewriteUsage(MetricModel):
+    observed_requests: int
+    unknown_requests: int
+    disabled_requests: int
+    enabled_requests: int
+    skipped_requests: int
+    attempted_requests: int
+    rewritten_requests: int
+    kept_requests: int
+    fallback_requests: int
+    fallback_without_attempt: int
+    successful_attempts: int
+    skip_rate_percent: float | None
+    attempted_success_rate_percent: float | None
+    fallback_rate_percent: float | None
+    known_input_tokens: int
+    known_output_tokens: int
+    known_reported_total_tokens: int
+    attempts_missing_input: int
+    attempts_missing_output: int
+    attempts_missing_total: int
+    stage_latency: LatencyStats
+    attempted_stage_latency: LatencyStats
+
+
 class UsageBucket(MetricModel):
     start: datetime
     end: datetime
     returned_requests: int
+    query_rewriting: QueryRewriteUsage | None = None
     generation_attempted_routes: int
     generation_known_input_tokens: int
     generation_known_output_tokens: int
@@ -79,6 +105,7 @@ class TokenUsageAnalytics(MetricModel):
     requests_without_generation_attempts: int
     answer_cache_hit_requests: int
     generation: RouteUsage
+    query_rewriting: QueryRewriteUsage | None = None
     providers: list[ProviderUsage]
     models: list[ModelUsage]
     reranking: RerankerUsage

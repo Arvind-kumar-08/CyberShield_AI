@@ -72,4 +72,8 @@ class RequestContextMiddleware:
 def configure_http(app: FastAPI) -> None:
     """Register once, before the application starts serving requests."""
     register_exception_handlers(app)
+    from app.api.request_limits import RequestBodyLimitMiddleware
+    app.add_middleware(RequestBodyLimitMiddleware)
     app.add_middleware(RequestContextMiddleware)
+    from app.api.web_security import configure_web_security
+    configure_web_security(app)

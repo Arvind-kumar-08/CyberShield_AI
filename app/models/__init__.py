@@ -10,7 +10,13 @@ from app.models.auth_session import AuthSession
 from app.models.refresh_token import RefreshToken
 
 
+from app.models.ingestion_job import IngestionJob
+
+from app.models.evaluation_job import EvaluationJob
+
 __all__ = [
+    "EvaluationJob",
+    "IngestionJob",
     "KnowledgeSource",
     "Document",
     "DocumentVersion",

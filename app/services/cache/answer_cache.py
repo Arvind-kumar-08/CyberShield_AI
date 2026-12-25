@@ -163,12 +163,15 @@ class CachedAnswerGenerator:
     def _elapsed_ms(started: float) -> float:
         return round((perf_counter() - started) * 1000, 3)
 
-    async def generate(self, context: ContextBundle) -> GenerationResponse:
+    async def generate(self, context: ContextBundle, *, validate_output=None) -> GenerationResponse:
         started = perf_counter()
 
         # Preserve the orchestrator's input validation and no-evidence policy.
         if not context.query.strip() or not context.passages:
-            return await self.generator.generate(context)
+            response = await self.generator.generate(context)
+            if validate_output is not None:
+                await validate_output(response)
+            return response
 
         # Build the same prompt the orchestrator will use on a miss.
         prompt = self.generator.prompt_builder.build(context)
@@ -179,7 +182,7 @@ class CachedAnswerGenerator:
             if self._is_valid(cached, context, prompt):
                 self.stats.hits += 1
                 elapsed = self._elapsed_ms(started)
-                return GenerationResponse(
+                response = GenerationResponse(
                     request_id=str(context.request_id),
                     status=GenerationStatus.SUCCESS,
                     answer=cached.answer,
@@ -196,12 +199,18 @@ class CachedAnswerGenerator:
                         cache_lookup_ms=elapsed,
                     ),
                 )
+                if validate_output is not None:
+                    await validate_output(response)
+                return response
             self.stats.invalid_entries += 1
 
         self.stats.misses += 1
         lookup_ms = self._elapsed_ms(started)
         response = await self.generator.generate(context)
         response.diagnostics.cache_lookup_ms = lookup_ms
+        # Approval is mandatory BEFORE any cache write when a guard is supplied.
+        if validate_output is not None:
+            await validate_output(response)
 
         # Only cache successful primary-model responses.
         # A fallback success is valid for the live request, but must not

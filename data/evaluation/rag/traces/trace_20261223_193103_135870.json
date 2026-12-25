@@ -1,0 +1,577 @@
+{
+  "schema_version": "rag-trace-v1",
+  "created_at": "2026-12-23T19:31:03.128890Z",
+  "request": {
+    "query": "fake mails help",
+    "enable_reranking": null
+  },
+  "retrieval": {
+    "request_id": "ce77abb3-b56f-4401-bd5d-7e6f5600fa15",
+    "query": "Help with fake emails",
+    "strategy": "dense_reranked",
+    "embedding_model": "gemini-embedding-2",
+    "reranker_model": "openai/gpt-oss-20b",
+    "chunks": [
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:21",
+        "content": "How it works?\nThere are many ways a cybercriminal can use an email to trigger an attack on your system or collect your important personal information. You may have heard about phishing, vishing, etc. You can read about these online but here let's try to understand in a very simple way how email frauds can happen\nA cybercriminal sitting anywhere in the world can send you an email from a fake account which looks like a genuine account. For example, you may receive a mail from your gaming portal or social media platform where spelling of service provider or email id will be slightly changed - customersupport@gammingportal.com. Have you noticed that spelling of \"gaming\" is incorrect? These emails contain links which would direct you to another page where you would be asked to enter passwords/ credential for technological upgrade, compliance or other fake reasons (which may sound genuine). And finally you end up giving your credentials to cybercriminals.\nAnother way commonly used by cyber criminals is sending an email with a document (word or excel file) with malware (dangerous program that can impact your computer) attached to it. The title of the email or document can be very appealing to you such as tips to win famous online game or tips to receive free coins for a famous online game or any other appealing title. If you open such document the malware may get installed to your computer or mobile. This malwares could send important credentials from your computer like password, login id, etc., to the cyber criminals on regular intervals.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 25,
+        "page_end": 25,
+        "dense_score": 0.7429142952085304,
+        "original_rank": 1,
+        "final_rank": 1,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "08e9828969a48a44abb8836dd9ed116b975a5724a826c42a893ea904be21629a"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            25
+          ],
+          "doc_item_refs": [
+            "#/texts/194",
+            "#/texts/195",
+            "#/texts/196"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            21
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/194",
+            "#/texts/195",
+            "#/texts/196"
+          ]
+        },
+        "chunk_id": "5b2dcf3c-a150-4cd1-a349-d6f49053517a",
+        "chunk_index": 21,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      },
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22",
+        "content": "How it works?\nAnother common email fraud is when a cyber criminal sends you an email informing that you have won a lottery ora surprise gift or your distant relative overseas has left a fortune for you. The offer is so lucrative that you open the email and respond to it. The cyber criminal asks for your personal details and bank details for transferring the winning amount. They may also ask you to deposit a processing fee to enable them to transfer the winning amount. All such emails are generally fake and intention is to get your personal details or money from you. As a child you may not have bank account but you may still receive such emails. You should also share about such emails with your parents so that they can protectthemselves.\nEmail account hacking is another common way used by cyber criminals. They may use malware or other tricks to obtain your email id and password. Once your email account is hacked, cybercriminals can use it to get access to your critical information like social media accounts, bank accounts, etc. They can also send offensive emails to all your contacts.\nAnother common trick used by cyber criminals is to hack your email and impersonating your profile and seeking financial help from all your family and friends who are in your email addressbook.Haveyouever received an email from someone known to you asking for financial help as he or she is in emergency with limited access to phone or his/her bank account?\nConcerned about email frauds? Don't worry... with awareness and precautions you can use email without any fear. You need to be careful and follow safeguards to protect yourself and your friends against email frauds.\nLet's discuss how you can protect yourself from becoming a victim of email frauds. Don't forget to share these suggestions with your family and friends.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 26,
+        "page_end": 27,
+        "dense_score": 0.7144897793932918,
+        "original_rank": 3,
+        "final_rank": 2,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "e900339153d40437a1bbcf2f1bcab2b3f0666d1817af409bc67f94721d39c6a5"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            26,
+            27
+          ],
+          "doc_item_refs": [
+            "#/texts/198",
+            "#/texts/199",
+            "#/texts/200",
+            "#/texts/203",
+            "#/texts/205"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            22
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/198",
+            "#/texts/199",
+            "#/texts/200",
+            "#/texts/203",
+            "#/texts/205"
+          ]
+        },
+        "chunk_id": "c8579cc8-6b48-4517-87fc-0800e61a40d3",
+        "chunk_index": 22,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      },
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:24",
+        "content": "How it works?\nNever install unwanted software and apps from unknown sources. Never click on links or files received from unknown person on your email or over message. This may be an attempt to infect your computer/ phone with malware.\nIf you receive an email about winning a lottery or great offer, please don't respond to it or share your personal information like name, address, bank account details, etc. If you receive an email from your service provider about an update or any other genuine reason, verify the sender's email id carefully. Check if there is any spelling mistake. Avoid clicking on links from such emails. Try to connect with service provider to check if the email is genuine.\nIf you receive an emergency email from your friend or relative asking for financial help, try to connect with that person over phone or through other known people to validate the authenticity of the email. There may be a possibility that his or her account has been hacked and used to send such email.\nBe watchful and develop a habit to change passwords at regular intervals, ignore emails from unknown sources, and restrict yourself from sharing personal details on email and clicking links/documents received from unknown sources.\nDo you know cheating people using communication devices or otherwise is a punishable offence\nwwwwwww Though most of you may not be using banking services such as debit card, credit card, net banking, etc., at this stage but as you grow up you may start using these services. Moreover, as a smart citizen you must understand how online transaction frauds can happen so that you can teach other's in your family and friend circle.\nOnline transaction fraud means illegally withdrawing or transferring money from your account to another account by a cyber criminal. Online transaction frauds can happen when your login credentials or bank account details or credit card details are stolen by a cyber criminal.\nHow it works?",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 28,
+        "page_end": 29,
+        "dense_score": 0.693780285890352,
+        "original_rank": 5,
+        "final_rank": 3,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "bd8b2f0c90acd258a07acdea6a2c8c4e09f7d71ce22f26915710631174698dbd"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            28,
+            29
+          ],
+          "doc_item_refs": [
+            "#/texts/213",
+            "#/texts/214",
+            "#/texts/215",
+            "#/texts/216",
+            "#/texts/217",
+            "#/texts/218",
+            "#/texts/224",
+            "#/texts/225"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            24
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/213",
+            "#/texts/214",
+            "#/texts/215",
+            "#/texts/216",
+            "#/texts/217",
+            "#/texts/218",
+            "#/texts/224",
+            "#/texts/225"
+          ]
+        },
+        "chunk_id": "b1421355-7458-446e-82eb-aef1df6fa816",
+        "chunk_index": 24,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      },
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:25",
+        "content": "How it works?\nThere are many ways used by cybercriminals to cheat people online.\nCyber criminals can send an email to you from a fake account which appears to be from your bank or credit card service provider. When you click on link provided in the email it takes you to a page where your sensitive information like bank account details, card details, card verification value (CVV), expiry date, etc., is asked. Once you share these details, your account can be compromised.\nCyberc riminals may fake his/her identity and call you posing as a bank employee and try to obtain credit card or bank details such as account number, personal identification number (PIN), CVV, expiry date, date of birth, etc. Once such details are given, the account can be compromised.\nDo you know your debit/credit card PIN is unique 4 number which is required to access your card on X ATM or for other online transactions? You can change your PIN number easily. It is a good practice to change your PIN periodically.\nUsually, our mobile number is linked with our bank account. Cyber criminals may also call you, posing as an employee of mobile service provider and inform you that your mobile number will be disconnected if you don't update your Subscriber Identification Module (SIM). For updating the SIM, they will send you a link or ask you to send an SMS from your number to service provider. Actually, they are attempting to make you send an SMS to your mobile service provider to block the existing SIM and issue a duplicate SIM. They obtain the duplicate SIM from service provide and use it to transact online using your mobile number and banking app.\nDo you know that bank would bear the loss of banking frauds only if negligence or security laps is found at bank's end?",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 29,
+        "page_end": 31,
+        "dense_score": 0.6690492833658226,
+        "original_rank": 7,
+        "final_rank": 4,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "bf479dd24ae7fadd7aa822c5e90255bf03ab99a33c41f466408b438a306c7ec0"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            29,
+            30,
+            31
+          ],
+          "doc_item_refs": [
+            "#/texts/226",
+            "#/texts/227",
+            "#/texts/247",
+            "#/texts/248",
+            "#/texts/249",
+            "#/texts/251"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            25
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/226",
+            "#/texts/227",
+            "#/texts/247",
+            "#/texts/248",
+            "#/texts/249",
+            "#/texts/251"
+          ]
+        },
+        "chunk_id": "a6c00013-09a4-4b53-9f9a-60b52d7da272",
+        "chunk_index": 25,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      },
+      {
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:23",
+        "content": "How it works?\nFirst important step is to safeguard your own email id so that it is not hacked or compromised. For this, you must use a complex password and change it periodically. A simple password like Password 123 or your name or date of birth is too easy for cybercriminals to guess. Use alphanumeric combination to set a strong password.\nYou can use two factor authentication for login. This feature is provided by most of the email service providers. Two factor authentication allows you to login to your account with a password plus OTP received on your mobile phone. This is a good security feature and may help you in keeping your account safe.\nNever share password of your email account with anyone. Sharing password may compromise your email account. Don'tclickonlinkor attachment from unknownsender.\nIf you are using computer of your friend or a computer in a cyber café to access your email account, make sure you don't click yes on \"remember password popup\" which generally comes when you login from a new computer. You must never allow any computer to remember your password (this means password will not be required to login to your account on that system). Always remember to sign off from your email account after using it. Always change your password once it has been accessed from a public computer like in a cyber café.\nIf you are accessing email on your mobile phone, remember to keep a strong password to access your phone.\nIf your email account is hacked/compromised, send an alert email or message to all your contacts about the same and warn them not to open the links/ attachment from your email id. Immediately reach out to your email service provider through help page and request them to temporarily block your email account. Try to retrieve your password and change your password immediately.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_start": 27,
+        "page_end": 28,
+        "dense_score": 0.7166778827705313,
+        "original_rank": 2,
+        "final_rank": 5,
+        "metadata": {
+          "embedding": {
+            "dimension": 768,
+            "input_format": "qa-v1",
+            "input_sha256": "5fe4b02800aba3445a863280f23a16790fccae52e3aaf69faba63de83a5389f7"
+          },
+          "tokenizer": "BAAI/bge-base-en-v1.5",
+          "max_tokens": 384,
+          "source_file": "CyberSafety.pdf",
+          "page_numbers": [
+            27,
+            28
+          ],
+          "doc_item_refs": [
+            "#/texts/206",
+            "#/texts/207",
+            "#/texts/208",
+            "#/texts/209",
+            "#/texts/210",
+            "#/texts/212"
+          ],
+          "review_reason": null,
+          "review_status": "structural_candidate",
+          "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+          "visual_annotation": null,
+          "page_visual_review": false,
+          "extraction_pipeline": "docling-v1",
+          "preparation_changes": [],
+          "origin_chunk_indices": [
+            23
+          ],
+          "origin_doc_item_refs": [
+            "#/texts/206",
+            "#/texts/207",
+            "#/texts/208",
+            "#/texts/209",
+            "#/texts/210",
+            "#/texts/212"
+          ]
+        },
+        "chunk_id": "8f360af2-aa5c-4db1-bde6-7a3b2db261e7",
+        "chunk_index": 23,
+        "source_sha256": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4"
+      }
+    ],
+    "diagnostics": {
+      "cache_hit": false,
+      "cache_lookup_ms": 0.0,
+      "embedding_latency_ms": 1359.4595000031404,
+      "retrieval_latency_ms": 118.55829999694834,
+      "reranking_latency_ms": 1668.3914000022924,
+      "total_latency_ms": 3146.6012000018964,
+      "candidate_count": 10,
+      "final_chunk_count": 5,
+      "reranking_attempted": true,
+      "reranking_applied": true,
+      "input_tokens": 7067,
+      "output_tokens": 411,
+      "fallback_reason": null
+    }
+  },
+  "context": {
+    "request_id": "ce77abb3-b56f-4401-bd5d-7e6f5600fa15",
+    "query": "fake mails help",
+    "context_json": "[{\"citation_id\":\"S1\",\"content\":\"How it works?\\nThere are many ways a cybercriminal can use an email to trigger an attack on your system or collect your important personal information. You may have heard about phishing, vishing, etc. You can read about these online but here let's try to understand in a very simple way how email frauds can happen\\nA cybercriminal sitting anywhere in the world can send you an email from a fake account which looks like a genuine account. For example, you may receive a mail from your gaming portal or social media platform where spelling of service provider or email id will be slightly changed - customersupport@gammingportal.com. Have you noticed that spelling of \\\"gaming\\\" is incorrect? These emails contain links which would direct you to another page where you would be asked to enter passwords/ credential for technological upgrade, compliance or other fake reasons (which may sound genuine). And finally you end up giving your credentials to cybercriminals.\\nAnother way commonly used by cyber criminals is sending an email with a document (word or excel file) with malware (dangerous program that can impact your computer) attached to it. The title of the email or document can be very appealing to you such as tips to win famous online game or tips to receive free coins for a famous online game or any other appealing title. If you open such document the malware may get installed to your computer or mobile. This malwares could send important credentials from your computer like password, login id, etc., to the cyber criminals on regular intervals.\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"How it works?\",\"page_numbers\":[25]},{\"citation_id\":\"S2\",\"content\":\"How it works?\\nAnother common email fraud is when a cyber criminal sends you an email informing that you have won a lottery ora surprise gift or your distant relative overseas has left a fortune for you. The offer is so lucrative that you open the email and respond to it. The cyber criminal asks for your personal details and bank details for transferring the winning amount. They may also ask you to deposit a processing fee to enable them to transfer the winning amount. All such emails are generally fake and intention is to get your personal details or money from you. As a child you may not have bank account but you may still receive such emails. You should also share about such emails with your parents so that they can protectthemselves.\\nEmail account hacking is another common way used by cyber criminals. They may use malware or other tricks to obtain your email id and password. Once your email account is hacked, cybercriminals can use it to get access to your critical information like social media accounts, bank accounts, etc. They can also send offensive emails to all your contacts.\\nAnother common trick used by cyber criminals is to hack your email and impersonating your profile and seeking financial help from all your family and friends who are in your email addressbook.Haveyouever received an email from someone known to you asking for financial help as he or she is in emergency with limited access to phone or his/her bank account?\\nConcerned about email frauds? Don't worry... with awareness and precautions you can use email without any fear. You need to be careful and follow safeguards to protect yourself and your friends against email frauds.\\nLet's discuss how you can protect yourself from becoming a victim of email frauds. Don't forget to share these suggestions with your family and friends.\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"How it works?\",\"page_numbers\":[26,27]},{\"citation_id\":\"S3\",\"content\":\"How it works?\\nNever install unwanted software and apps from unknown sources. Never click on links or files received from unknown person on your email or over message. This may be an attempt to infect your computer/ phone with malware.\\nIf you receive an email about winning a lottery or great offer, please don't respond to it or share your personal information like name, address, bank account details, etc. If you receive an email from your service provider about an update or any other genuine reason, verify the sender's email id carefully. Check if there is any spelling mistake. Avoid clicking on links from such emails. Try to connect with service provider to check if the email is genuine.\\nIf you receive an emergency email from your friend or relative asking for financial help, try to connect with that person over phone or through other known people to validate the authenticity of the email. There may be a possibility that his or her account has been hacked and used to send such email.\\nBe watchful and develop a habit to change passwords at regular intervals, ignore emails from unknown sources, and restrict yourself from sharing personal details on email and clicking links/documents received from unknown sources.\\nDo you know cheating people using communication devices or otherwise is a punishable offence\\nwwwwwww Though most of you may not be using banking services such as debit card, credit card, net banking, etc., at this stage but as you grow up you may start using these services. Moreover, as a smart citizen you must understand how online transaction frauds can happen so that you can teach other's in your family and friend circle.\\nOnline transaction fraud means illegally withdrawing or transferring money from your account to another account by a cyber criminal. Online transaction frauds can happen when your login credentials or bank account details or credit card details are stolen by a cyber criminal.\\nHow it works?\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"How it works?\",\"page_numbers\":[28,29]},{\"citation_id\":\"S4\",\"content\":\"How it works?\\nThere are many ways used by cybercriminals to cheat people online.\\nCyber criminals can send an email to you from a fake account which appears to be from your bank or credit card service provider. When you click on link provided in the email it takes you to a page where your sensitive information like bank account details, card details, card verification value (CVV), expiry date, etc., is asked. Once you share these details, your account can be compromised.\\nCyberc riminals may fake his/her identity and call you posing as a bank employee and try to obtain credit card or bank details such as account number, personal identification number (PIN), CVV, expiry date, date of birth, etc. Once such details are given, the account can be compromised.\\nDo you know your debit/credit card PIN is unique 4 number which is required to access your card on X ATM or for other online transactions? You can change your PIN number easily. It is a good practice to change your PIN periodically.\\nUsually, our mobile number is linked with our bank account. Cyber criminals may also call you, posing as an employee of mobile service provider and inform you that your mobile number will be disconnected if you don't update your Subscriber Identification Module (SIM). For updating the SIM, they will send you a link or ask you to send an SMS from your number to service provider. Actually, they are attempting to make you send an SMS to your mobile service provider to block the existing SIM and issue a duplicate SIM. They obtain the duplicate SIM from service provide and use it to transact online using your mobile number and banking app.\\nDo you know that bank would bear the loss of banking frauds only if negligence or security laps is found at bank's end?\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"How it works?\",\"page_numbers\":[29,30,31]},{\"citation_id\":\"S5\",\"content\":\"How it works?\\nFirst important step is to safeguard your own email id so that it is not hacked or compromised. For this, you must use a complex password and change it periodically. A simple password like Password 123 or your name or date of birth is too easy for cybercriminals to guess. Use alphanumeric combination to set a strong password.\\nYou can use two factor authentication for login. This feature is provided by most of the email service providers. Two factor authentication allows you to login to your account with a password plus OTP received on your mobile phone. This is a good security feature and may help you in keeping your account safe.\\nNever share password of your email account with anyone. Sharing password may compromise your email account. Don'tclickonlinkor attachment from unknownsender.\\nIf you are using computer of your friend or a computer in a cyber café to access your email account, make sure you don't click yes on \\\"remember password popup\\\" which generally comes when you login from a new computer. You must never allow any computer to remember your password (this means password will not be required to login to your account on that system). Always remember to sign off from your email account after using it. Always change your password once it has been accessed from a public computer like in a cyber café.\\nIf you are accessing email on your mobile phone, remember to keep a strong password to access your phone.\\nIf your email account is hacked/compromised, send an alert email or message to all your contacts about the same and warn them not to open the links/ attachment from your email id. Immediately reach out to your email service provider through help page and request them to temporarily block your email account. Try to retrieve your password and change your password immediately.\",\"document_title\":\"A Handbook for Adolescents/Students on Cyber Safety\",\"section_title\":\"How it works?\",\"page_numbers\":[27,28]}]",
+    "passages": [
+      {
+        "citation_id": "S1",
+        "content": "How it works?\nThere are many ways a cybercriminal can use an email to trigger an attack on your system or collect your important personal information. You may have heard about phishing, vishing, etc. You can read about these online but here let's try to understand in a very simple way how email frauds can happen\nA cybercriminal sitting anywhere in the world can send you an email from a fake account which looks like a genuine account. For example, you may receive a mail from your gaming portal or social media platform where spelling of service provider or email id will be slightly changed - customersupport@gammingportal.com. Have you noticed that spelling of \"gaming\" is incorrect? These emails contain links which would direct you to another page where you would be asked to enter passwords/ credential for technological upgrade, compliance or other fake reasons (which may sound genuine). And finally you end up giving your credentials to cybercriminals.\nAnother way commonly used by cyber criminals is sending an email with a document (word or excel file) with malware (dangerous program that can impact your computer) attached to it. The title of the email or document can be very appealing to you such as tips to win famous online game or tips to receive free coins for a famous online game or any other appealing title. If you open such document the malware may get installed to your computer or mobile. This malwares could send important credentials from your computer like password, login id, etc., to the cyber criminals on regular intervals.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "page_numbers": [
+          25
+        ]
+      },
+      {
+        "citation_id": "S2",
+        "content": "How it works?\nAnother common email fraud is when a cyber criminal sends you an email informing that you have won a lottery ora surprise gift or your distant relative overseas has left a fortune for you. The offer is so lucrative that you open the email and respond to it. The cyber criminal asks for your personal details and bank details for transferring the winning amount. They may also ask you to deposit a processing fee to enable them to transfer the winning amount. All such emails are generally fake and intention is to get your personal details or money from you. As a child you may not have bank account but you may still receive such emails. You should also share about such emails with your parents so that they can protectthemselves.\nEmail account hacking is another common way used by cyber criminals. They may use malware or other tricks to obtain your email id and password. Once your email account is hacked, cybercriminals can use it to get access to your critical information like social media accounts, bank accounts, etc. They can also send offensive emails to all your contacts.\nAnother common trick used by cyber criminals is to hack your email and impersonating your profile and seeking financial help from all your family and friends who are in your email addressbook.Haveyouever received an email from someone known to you asking for financial help as he or she is in emergency with limited access to phone or his/her bank account?\nConcerned about email frauds? Don't worry... with awareness and precautions you can use email without any fear. You need to be careful and follow safeguards to protect yourself and your friends against email frauds.\nLet's discuss how you can protect yourself from becoming a victim of email frauds. Don't forget to share these suggestions with your family and friends.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "page_numbers": [
+          26,
+          27
+        ]
+      },
+      {
+        "citation_id": "S3",
+        "content": "How it works?\nNever install unwanted software and apps from unknown sources. Never click on links or files received from unknown person on your email or over message. This may be an attempt to infect your computer/ phone with malware.\nIf you receive an email about winning a lottery or great offer, please don't respond to it or share your personal information like name, address, bank account details, etc. If you receive an email from your service provider about an update or any other genuine reason, verify the sender's email id carefully. Check if there is any spelling mistake. Avoid clicking on links from such emails. Try to connect with service provider to check if the email is genuine.\nIf you receive an emergency email from your friend or relative asking for financial help, try to connect with that person over phone or through other known people to validate the authenticity of the email. There may be a possibility that his or her account has been hacked and used to send such email.\nBe watchful and develop a habit to change passwords at regular intervals, ignore emails from unknown sources, and restrict yourself from sharing personal details on email and clicking links/documents received from unknown sources.\nDo you know cheating people using communication devices or otherwise is a punishable offence\nwwwwwww Though most of you may not be using banking services such as debit card, credit card, net banking, etc., at this stage but as you grow up you may start using these services. Moreover, as a smart citizen you must understand how online transaction frauds can happen so that you can teach other's in your family and friend circle.\nOnline transaction fraud means illegally withdrawing or transferring money from your account to another account by a cyber criminal. Online transaction frauds can happen when your login credentials or bank account details or credit card details are stolen by a cyber criminal.\nHow it works?",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "page_numbers": [
+          28,
+          29
+        ]
+      },
+      {
+        "citation_id": "S4",
+        "content": "How it works?\nThere are many ways used by cybercriminals to cheat people online.\nCyber criminals can send an email to you from a fake account which appears to be from your bank or credit card service provider. When you click on link provided in the email it takes you to a page where your sensitive information like bank account details, card details, card verification value (CVV), expiry date, etc., is asked. Once you share these details, your account can be compromised.\nCyberc riminals may fake his/her identity and call you posing as a bank employee and try to obtain credit card or bank details such as account number, personal identification number (PIN), CVV, expiry date, date of birth, etc. Once such details are given, the account can be compromised.\nDo you know your debit/credit card PIN is unique 4 number which is required to access your card on X ATM or for other online transactions? You can change your PIN number easily. It is a good practice to change your PIN periodically.\nUsually, our mobile number is linked with our bank account. Cyber criminals may also call you, posing as an employee of mobile service provider and inform you that your mobile number will be disconnected if you don't update your Subscriber Identification Module (SIM). For updating the SIM, they will send you a link or ask you to send an SMS from your number to service provider. Actually, they are attempting to make you send an SMS to your mobile service provider to block the existing SIM and issue a duplicate SIM. They obtain the duplicate SIM from service provide and use it to transact online using your mobile number and banking app.\nDo you know that bank would bear the loss of banking frauds only if negligence or security laps is found at bank's end?",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "page_numbers": [
+          29,
+          30,
+          31
+        ]
+      },
+      {
+        "citation_id": "S5",
+        "content": "How it works?\nFirst important step is to safeguard your own email id so that it is not hacked or compromised. For this, you must use a complex password and change it periodically. A simple password like Password 123 or your name or date of birth is too easy for cybercriminals to guess. Use alphanumeric combination to set a strong password.\nYou can use two factor authentication for login. This feature is provided by most of the email service providers. Two factor authentication allows you to login to your account with a password plus OTP received on your mobile phone. This is a good security feature and may help you in keeping your account safe.\nNever share password of your email account with anyone. Sharing password may compromise your email account. Don'tclickonlinkor attachment from unknownsender.\nIf you are using computer of your friend or a computer in a cyber café to access your email account, make sure you don't click yes on \"remember password popup\" which generally comes when you login from a new computer. You must never allow any computer to remember your password (this means password will not be required to login to your account on that system). Always remember to sign off from your email account after using it. Always change your password once it has been accessed from a public computer like in a cyber café.\nIf you are accessing email on your mobile phone, remember to keep a strong password to access your phone.\nIf your email account is hacked/compromised, send an alert email or message to all your contacts about the same and warn them not to open the links/ attachment from your email id. Immediately reach out to your email service provider through help page and request them to temporarily block your email account. Try to retrieve your password and change your password immediately.",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "page_numbers": [
+          27,
+          28
+        ]
+      }
+    ],
+    "sources": {
+      "S1": {
+        "citation_id": "S1",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:21",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          25
+        ],
+        "retrieval_rank": 1
+      },
+      "S2": {
+        "citation_id": "S2",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          26,
+          27
+        ],
+        "retrieval_rank": 2
+      },
+      "S3": {
+        "citation_id": "S3",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:24",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          28,
+          29
+        ],
+        "retrieval_rank": 3
+      },
+      "S4": {
+        "citation_id": "S4",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:25",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          29,
+          30,
+          31
+        ],
+        "retrieval_rank": 4
+      },
+      "S5": {
+        "citation_id": "S5",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:23",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          27,
+          28
+        ],
+        "retrieval_rank": 5
+      }
+    },
+    "diagnostics": {
+      "input_chunk_count": 5,
+      "included_chunk_count": 5,
+      "duplicate_chunk_count": 0,
+      "omitted_chunk_count": 0,
+      "context_characters": 9746,
+      "character_budget": 16000
+    }
+  },
+  "response": {
+    "request_id": "ce77abb3-b56f-4401-bd5d-7e6f5600fa15",
+    "query": "fake mails help",
+    "status": "success",
+    "answer": "Fake or fraudulent emails can trick you into giving away personal information or installing malware. To protect yourself:\n- Check the sender’s address for misspellings or unusual domains (e.g., customersupport@gammingportal.com) [S1].\n- Do not click links or open attachments from unknown senders; they may contain malware that steals credentials [S1, S3].\n- Treat offers that sound too good to be true (lottery wins, free coins, surprise gifts) with suspicion and never share personal or bank details in response [S2, S3].\n- Verify any emergency request for money by contacting the person through a known phone number or other trusted channel before responding [S2, S3].\n- Use a strong, unique password for your email account and change it regularly; enable two‑factor authentication for added security [S5].\n- If you suspect your email has been compromised, alert your contacts, change your password immediately, and contact your email provider to secure the account [S5].",
+    "sources": [
+      {
+        "citation_id": "S1",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:21",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          25
+        ],
+        "retrieval_rank": 1
+      },
+      {
+        "citation_id": "S3",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:24",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          28,
+          29
+        ],
+        "retrieval_rank": 3
+      },
+      {
+        "citation_id": "S2",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:22",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          26,
+          27
+        ],
+        "retrieval_rank": 2
+      },
+      {
+        "citation_id": "S5",
+        "chunk_key": "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4:23",
+        "document_title": "A Handbook for Adolescents/Students on Cyber Safety",
+        "section_title": "How it works?",
+        "source_url": "https://www.mha.gov.in/files/downloads_documents/CyberSafety_English_Web_03122018_0.pdf",
+        "page_numbers": [
+          27,
+          28
+        ],
+        "retrieval_rank": 5
+      }
+    ],
+    "generation": {
+      "request_id": "ce77abb3-b56f-4401-bd5d-7e6f5600fa15",
+      "status": "success",
+      "answer": "Fake or fraudulent emails can trick you into giving away personal information or installing malware. To protect yourself:\n- Check the sender’s address for misspellings or unusual domains (e.g., customersupport@gammingportal.com) [S1].\n- Do not click links or open attachments from unknown senders; they may contain malware that steals credentials [S1, S3].\n- Treat offers that sound too good to be true (lottery wins, free coins, surprise gifts) with suspicion and never share personal or bank details in response [S2, S3].\n- Verify any emergency request for money by contacting the person through a known phone number or other trusted channel before responding [S2, S3].\n- Use a strong, unique password for your email account and change it regularly; enable two‑factor authentication for added security [S5].\n- If you suspect your email has been compromised, alert your contacts, change your password immediately, and contact your email provider to secure the account [S5].",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "cited_ids": [
+        "S1",
+        "S3",
+        "S2",
+        "S5"
+      ],
+      "error_code": null,
+      "diagnostics": {
+        "attempts": [
+          {
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "status": "success",
+            "latency_ms": 879.873,
+            "error_code": null,
+            "usage": {
+              "input_tokens": 2812,
+              "output_tokens": 278,
+              "total_tokens": 3090
+            }
+          }
+        ],
+        "fallback_used": false,
+        "fallback_level": 0,
+        "total_latency_ms": 880.248,
+        "prompt_version": "generation-v2",
+        "cache_hit": false,
+        "cache_lookup_ms": 0.0
+      }
+    },
+    "diagnostics": {
+      "query_rewriting": {
+        "status": "rewritten",
+        "reason": "validated_format",
+        "attempted": true,
+        "latency_ms": 809.183,
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": "rewrite-v1",
+        "usage": {
+          "input_tokens": 249,
+          "output_tokens": 258,
+          "total_tokens": 507
+        }
+      },
+      "retrieval_latency_ms": 3146.758,
+      "context_latency_ms": 4.576,
+      "generation_latency_ms": 880.314,
+      "total_latency_ms": 4841.478,
+      "retrieved_chunk_count": 5,
+      "context_passage_count": 5,
+      "cited_source_count": 4,
+      "retrieval_strategy": "dense_reranked",
+      "retrieval_diagnostics": {
+        "cache_hit": false,
+        "cache_lookup_ms": 0.0,
+        "embedding_latency_ms": 1359.4595000031404,
+        "retrieval_latency_ms": 118.55829999694834,
+        "reranking_latency_ms": 1668.3914000022924,
+        "total_latency_ms": 3146.6012000018964,
+        "candidate_count": 10,
+        "final_chunk_count": 5,
+        "reranking_attempted": true,
+        "reranking_applied": true,
+        "input_tokens": 7067,
+        "output_tokens": 411,
+        "fallback_reason": null
+      },
+      "context_diagnostics": {
+        "input_chunk_count": 5,
+        "included_chunk_count": 5,
+        "duplicate_chunk_count": 0,
+        "omitted_chunk_count": 0,
+        "context_characters": 9746,
+        "character_budget": 16000
+      }
+    }
+  },
+  "corpus_scope": {
+    "a987a976-de85-4c1c-9de8-4267ee750001": [
+      "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+      139
+    ],
+    "912452a9-2688-4ce3-9499-114d5ccfdaa7": [
+      "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+      32
+    ]
+  }
+}

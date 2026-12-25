@@ -13,6 +13,11 @@ from pathlib import Path
 from statistics import mean
 from uuid import uuid4
 
+from dotenv import load_dotenv
+from scripts.rewrite_benchmark_contract import (
+    config_for_mode, child_rewrite_env, validate_rewrite, file_sha, rewrite_summary, p95, page_evidence,
+)
+
 
 DATASET_PATH = Path(
     "data/evaluation/rag/datasets/"
@@ -199,6 +204,7 @@ def validate_trace(
     question: dict,
     expected_hashes: set[str],
     expected_scope: dict | None,
+    rewrite_config: dict | None = None,
 ):
 
     if trace["schema_version"] != "rag-trace-v1":
@@ -224,6 +230,8 @@ def validate_trace(
         raise ValueError(
             "Response query mismatch"
         )
+
+    validate_rewrite(trace, question["question"].strip(), rewrite_config)
 
     request_ids = {
 
@@ -313,12 +321,16 @@ def execute_question(
         str(trace_path.resolve()),
         "--rerank-timeout",
         str(args.rerank_timeout),
+        "--retrieval-timeout",
+        str(args.retrieval_timeout),
     ]
 
     if args.no_rerank:
         command.append("--no-rerank")
 
     env = os.environ.copy()
+
+    env.update(child_rewrite_env(args.rewrite_config))
 
     env["PYTHONUTF8"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
@@ -635,6 +647,8 @@ def summarize(rows: list[dict]):
         ),
 
         "semantic_quality_evaluated": False,
+        "query_rewriting": rewrite_summary(rows),
+        "p95_pipeline_latency_ms": p95(latencies),
     }
 
 
@@ -643,6 +657,9 @@ def summarize(rows: list[dict]):
 # ---------------------------------------------------------
 
 def run_benchmark(args):
+
+    load_dotenv(override=False)
+    args.rewrite_config = config_for_mode(args.rewrite_mode)
 
     dataset, dataset_hash = load_dataset(
         args.dataset
@@ -656,14 +673,21 @@ def run_benchmark(args):
 
         if question["split"] == args.split
     ]
+    if args.split == "test" and args.limit is not None:
+        raise ValueError("Held-out comparison requires the complete test split")
     if args.limit is not None:
-     questions = questions[:args.limit]
+        questions = questions[:args.limit]
 
     if not questions:
 
         raise ValueError(
             "No questions found for selected split"
         )
+
+    if dataset.get("review_status") not in {"draft", "reviewed", "frozen"}:
+        raise ValueError("Invalid dataset review status")
+    if args.split == "dev" and dataset["review_status"] == "draft" and not args.allow_draft:
+        raise ValueError("Draft dev data requires --allow-draft")
 
     # Never accidentally benchmark unreviewed test labels
     # as finalized ground truth.
@@ -757,6 +781,11 @@ def run_benchmark(args):
             "question_timeout_seconds": args.question_timeout,
 
             "delay_seconds": args.delay,
+            "retrieval_timeout_seconds": args.retrieval_timeout,
+            "query_rewriting": args.rewrite_config,
+            "cache_embeddings": False,
+            "cache_retrieval": False,
+            "cache_answers": False,
         },
 
         "planned_questions": len(questions),
@@ -822,6 +851,7 @@ def run_benchmark(args):
                     expected_hashes=expected_hashes,
 
                     expected_scope=manifest["corpus_scope"],
+                    rewrite_config=args.rewrite_config,
                 )
 
                 if manifest["corpus_scope"] is None:
@@ -840,6 +870,12 @@ def run_benchmark(args):
 
                     wall_time_ms=wall_time_ms,
                 )
+
+                result["query_rewriting"] = validate_rewrite(
+                    trace, question["question"].strip(), args.rewrite_config
+                )
+                result["trace_sha256"] = file_sha(trace_path)
+                result["retrieval_page_evidence"] = page_evidence(trace, question, dataset["sources"])
 
                 print(
                     f"Status: {result['actual_status']} | "
@@ -1005,7 +1041,13 @@ def main():
     default=None,
     help="Maximum number of questions to execute",
 )
+    parser.add_argument("--rewrite-mode", choices=["off", "conditional", "always"],
+                        default="off", help="Explicit rewrite experiment mode; ignores .env mode")
+    parser.add_argument("--retrieval-timeout", type=float, default=20.0)
+
     args = parser.parse_args()
+    if not 0 < args.retrieval_timeout <= 180:
+        parser.error("--retrieval-timeout must be >0 and <=180")
     if args.limit is not None and args.limit <= 0:
      parser.error("--limit must be positive")
 

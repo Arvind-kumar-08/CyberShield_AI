@@ -45,6 +45,10 @@ class RAGRequest(BaseModel):
 
 class RAGDiagnostics(BaseModel):
 
+    # Numeric/fixed metadata only; raw effective query resides in private trace.
+    query_rewriting: dict[str, Any] = Field(default_factory=dict)
+    guardrails: dict[str, Any] = Field(default_factory=dict)
+
     retrieval_latency_ms: float = Field(
         default=0,
         ge=0,

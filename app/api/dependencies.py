@@ -5,6 +5,7 @@ from sqlmodel import Session
 from redis import Redis
 
 from app.api.auth_dependencies import CurrentUserDep
+from app.api.rate_limits import enforce_rag_limit
 from app.schemas.rag import AskRequest
 from app.db.database import get_session
 from app.db.redis import get_redis
@@ -31,6 +32,7 @@ async def get_rag_service(
     # Use the same named body parameter as the ask route. FastAPI validates
     # this dependency's body before opening a resource lease, so malformed
     # questions do not occupy the sole pipeline slot.
+    await enforce_rag_limit(request, user.id)
     owner = getattr(request.app.state, "rag_resources", None)
     options = getattr(request.app.state, "rag_options", None)
     scope = getattr(request.app.state, "rag_scope", None)

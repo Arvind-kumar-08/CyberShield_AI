@@ -123,11 +123,101 @@ services:
 # Persistent volumes
 # ==================================================
 
+  # BEGIN CYBERSHIELD APPLICATION (42.4)
+  api:
+    image: cybershield-api:phase42.4
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    env_file: [.env]
+    environment:
+      CYBERSHIELD_LOKI_URL: http://loki:3100
+    entrypoint: ["python", "/opt/cybershield/container_entrypoint.py"]
+    command: ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--no-access-log"]
+    ports:
+      - "127.0.0.1:${CYBERSHIELD_API_PORT:-8001}:8000"
+    volumes:
+      - ./data:/srv/cybershield/data
+      - ./infrastructure/observability/runtime/logs:/srv/cybershield/infrastructure/observability/runtime/logs
+      - ./scripts/container_entrypoint.py:/opt/cybershield/container_entrypoint.py:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      alloy:
+        condition: service_started
+    networks: [default, observability]
+    stop_grace_period: 60s
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  ingestion-worker:
+    image: cybershield-ingestion:phase42.3
+    profiles: [workers]
+    restart: unless-stopped
+    init: true
+    env_file: [.env]
+    entrypoint: ["python", "/opt/cybershield/container_entrypoint.py"]
+    command: ["python", "-m", "scripts.run_ingestion_worker", "--threads", "4"]
+    volumes:
+      - ./data:/srv/cybershield/data
+      - ./scripts/container_entrypoint.py:/opt/cybershield/container_entrypoint.py:ro
+      - docling_model_cache:/home/cybershield/.cache
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [default]
+    healthcheck:
+      disable: true
+    stop_grace_period: 40m
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  evaluation-worker:
+    image: cybershield-api:phase42.4
+    profiles: [workers]
+    restart: unless-stopped
+    init: true
+    env_file: [.env]
+    entrypoint: ["python", "/opt/cybershield/container_entrypoint.py"]
+    command: ["python", "-m", "scripts.run_evaluation_worker", "--allow-model-calls", "--delay", "60"]
+    volumes:
+      - ./data:/srv/cybershield/data
+      - ./scripts/container_entrypoint.py:/opt/cybershield/container_entrypoint.py:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [default]
+    healthcheck:
+      disable: true
+    stop_grace_period: 30m
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+  # END CYBERSHIELD APPLICATION (42.4)
+
+
 volumes:
   postgres_data:
   redis_data:
   loki_data:
   alloy_data:
+  docling_model_cache:
 
 # ==================================================
 # Networks
@@ -136,3 +226,4 @@ volumes:
 networks:
   observability:
     driver: bridge
+    

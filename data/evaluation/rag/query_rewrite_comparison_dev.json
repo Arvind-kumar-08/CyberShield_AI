@@ -1,0 +1,383 @@
+{
+  "identity": {
+    "dataset_sha256": "11aab038d93b90a3c289bd3d4ba715d2fa071e10f87848fcfa5ea8e3baee1678",
+    "split": "dev",
+    "corpus_scope": {
+      "a987a976-de85-4c1c-9de8-4267ee750001": [
+        "8e222744e648b2d694c98b3e4781bbd60de4ca9cea441af986daf28258a5da4e",
+        139
+      ],
+      "912452a9-2688-4ce3-9499-114d5ccfdaa7": [
+        "e9dff11c3d63a03ee5244309ac04233cc9efbbb74d1536edefb6acfb59786bc4",
+        32
+      ]
+    },
+    "pipeline_config": {
+      "reranking_enabled": true,
+      "rerank_timeout_seconds": 10.0,
+      "question_timeout_seconds": 180.0,
+      "delay_seconds": 30.0,
+      "retrieval_timeout_seconds": 20.0,
+      "cache_embeddings": false,
+      "cache_retrieval": false,
+      "cache_answers": false,
+      "query_rewriting": {
+        "model": "openai/gpt-oss-20b",
+        "timeout_seconds": 5.0,
+        "max_output_tokens": 512,
+        "prompt_version": "rewrite-v1"
+      }
+    },
+    "judge_config": {
+      "judge_model": "gemini-3.5-flash-lite",
+      "judge_prompt_version": "rag-judge-v1",
+      "evaluator_version": "semantic-evaluator-v1",
+      "temperature": 0.0,
+      "dataset_sha256": "11aab038d93b90a3c289bd3d4ba715d2fa071e10f87848fcfa5ea8e3baee1678"
+    }
+  },
+  "modes": {
+    "off": {
+      "operational": {
+        "question_count": 8,
+        "successes": 6,
+        "abstentions": 2,
+        "failed": 0,
+        "execution_errors": 0,
+        "status_match_rate": 1.0,
+        "mean_pipeline_ms": 3188.86,
+        "p95_pipeline_ms": 3710.657,
+        "rewrite": {
+          "observed_questions": 8,
+          "unobserved_questions": 0,
+          "statuses": {
+            "disabled": 8
+          },
+          "attempted_questions": 0,
+          "mean_attempted_latency_ms": null,
+          "p95_attempted_latency_ms": null,
+          "known_tokens": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0
+          },
+          "missing_usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        "retrieval_page_evidence": {
+          "evaluated_questions": 6,
+          "answerable_questions": 6,
+          "hit_rate": 1,
+          "mean_page_recall": 1.0,
+          "mean_reciprocal_rank": 1.0
+        },
+        "known_generation_input_tokens": 17946,
+        "known_generation_output_tokens": 1457,
+        "generation_attempts_with_unknown_usage": 0,
+        "reported_reranker_input_tokens": 21645,
+        "reported_reranker_output_tokens": 1294,
+        "actual_generator_models": [
+          "openai/gpt-oss-120b"
+        ]
+      },
+      "semantic_summary": {
+        "total_questions": 8,
+        "semantically_evaluated": 6,
+        "not_applicable": 2,
+        "evaluation_errors": 0,
+        "pending_questions": 0,
+        "expected_unanswerable_questions": 2,
+        "correct_abstentions": 2,
+        "abstention_accuracy": 1.0,
+        "answerable_success_rate": 1.0,
+        "average_judge_latency_ms": 4785.512,
+        "known_judge_total_tokens": 20506,
+        "evaluated_with_unknown_usage": 0,
+        "metrics": {
+          "faithfulness": {
+            "mean": 1.0,
+            "evaluated_questions": 6
+          },
+          "answer_relevance": {
+            "mean": 1.0,
+            "evaluated_questions": 6
+          },
+          "answer_completeness": {
+            "mean": 1.0,
+            "evaluated_questions": 6
+          },
+          "citation_correctness": {
+            "mean": 1.0,
+            "evaluated_questions": 6
+          },
+          "citation_coverage": {
+            "mean": 1.0,
+            "evaluated_questions": 6
+          },
+          "context_relevance": {
+            "mean": 0.8,
+            "evaluated_questions": 6
+          }
+        }
+      }
+    },
+    "conditional": {
+      "operational": {
+        "question_count": 8,
+        "successes": 6,
+        "abstentions": 2,
+        "failed": 0,
+        "execution_errors": 0,
+        "status_match_rate": 1.0,
+        "mean_pipeline_ms": 3029.249,
+        "p95_pipeline_ms": 4292.944,
+        "rewrite": {
+          "observed_questions": 8,
+          "unobserved_questions": 0,
+          "statuses": {
+            "skipped": 8
+          },
+          "attempted_questions": 0,
+          "mean_attempted_latency_ms": null,
+          "p95_attempted_latency_ms": null,
+          "known_tokens": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0
+          },
+          "missing_usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        "retrieval_page_evidence": {
+          "evaluated_questions": 6,
+          "answerable_questions": 6,
+          "hit_rate": 1,
+          "mean_page_recall": 1.0,
+          "mean_reciprocal_rank": 1.0
+        },
+        "known_generation_input_tokens": 17895,
+        "known_generation_output_tokens": 1405,
+        "generation_attempts_with_unknown_usage": 0,
+        "reported_reranker_input_tokens": 21645,
+        "reported_reranker_output_tokens": 1220,
+        "actual_generator_models": [
+          "openai/gpt-oss-120b"
+        ]
+      },
+      "semantic_summary": {
+        "total_questions": 8,
+        "semantically_evaluated": 6,
+        "not_applicable": 2,
+        "evaluation_errors": 0,
+        "pending_questions": 0,
+        "expected_unanswerable_questions": 2,
+        "correct_abstentions": 2,
+        "abstention_accuracy": 1.0,
+        "answerable_success_rate": 1.0,
+        "average_judge_latency_ms": 5620.528,
+        "known_judge_total_tokens": 20340,
+        "evaluated_with_unknown_usage": 0,
+        "metrics": {
+          "faithfulness": {
+            "mean": 1.0,
+            "evaluated_questions": 6
+          },
+          "answer_relevance": {
+            "mean": 1.0,
+            "evaluated_questions": 6
+          },
+          "answer_completeness": {
+            "mean": 1.0,
+            "evaluated_questions": 6
+          },
+          "citation_correctness": {
+            "mean": 1.0,
+            "evaluated_questions": 6
+          },
+          "citation_coverage": {
+            "mean": 1.0,
+            "evaluated_questions": 6
+          },
+          "context_relevance": {
+            "mean": 0.8,
+            "evaluated_questions": 6
+          }
+        }
+      }
+    },
+    "always": {
+      "operational": {
+        "question_count": 8,
+        "successes": 6,
+        "abstentions": 2,
+        "failed": 0,
+        "execution_errors": 0,
+        "status_match_rate": 1.0,
+        "mean_pipeline_ms": 3978.94,
+        "p95_pipeline_ms": 5058.72,
+        "rewrite": {
+          "observed_questions": 8,
+          "unobserved_questions": 0,
+          "statuses": {
+            "rewritten": 2,
+            "kept": 6
+          },
+          "attempted_questions": 8,
+          "mean_attempted_latency_ms": 918.131,
+          "p95_attempted_latency_ms": 1184.449,
+          "known_tokens": {
+            "input_tokens": 2069,
+            "output_tokens": 1079,
+            "total_tokens": 3148
+          },
+          "missing_usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0
+          }
+        },
+        "retrieval_page_evidence": {
+          "evaluated_questions": 6,
+          "answerable_questions": 6,
+          "hit_rate": 1,
+          "mean_page_recall": 1.0,
+          "mean_reciprocal_rank": 1.0
+        },
+        "known_generation_input_tokens": 17800,
+        "known_generation_output_tokens": 1429,
+        "generation_attempts_with_unknown_usage": 0,
+        "reported_reranker_input_tokens": 23977,
+        "reported_reranker_output_tokens": 1295,
+        "actual_generator_models": [
+          "openai/gpt-oss-120b"
+        ]
+      },
+      "semantic_summary": {
+        "total_questions": 8,
+        "semantically_evaluated": 6,
+        "not_applicable": 2,
+        "evaluation_errors": 0,
+        "pending_questions": 0,
+        "expected_unanswerable_questions": 2,
+        "correct_abstentions": 2,
+        "abstention_accuracy": 1.0,
+        "answerable_success_rate": 1.0,
+        "average_judge_latency_ms": 5875.055,
+        "known_judge_total_tokens": 20138,
+        "evaluated_with_unknown_usage": 0,
+        "metrics": {
+          "faithfulness": {
+            "mean": 1.0,
+            "evaluated_questions": 6
+          },
+          "answer_relevance": {
+            "mean": 1.0,
+            "evaluated_questions": 6
+          },
+          "answer_completeness": {
+            "mean": 1.0,
+            "evaluated_questions": 6
+          },
+          "citation_correctness": {
+            "mean": 1.0,
+            "evaluated_questions": 6
+          },
+          "citation_coverage": {
+            "mean": 1.0,
+            "evaluated_questions": 6
+          },
+          "context_relevance": {
+            "mean": 0.7333,
+            "evaluated_questions": 6
+          }
+        }
+      }
+    }
+  },
+  "paired_successful_answers": {
+    "faithfulness": {
+      "n": 6,
+      "means": {
+        "off": 1.0,
+        "conditional": 1.0,
+        "always": 1.0
+      },
+      "delta_vs_off": {
+        "conditional": 0.0,
+        "always": 0.0
+      }
+    },
+    "answer_relevance": {
+      "n": 6,
+      "means": {
+        "off": 1.0,
+        "conditional": 1.0,
+        "always": 1.0
+      },
+      "delta_vs_off": {
+        "conditional": 0.0,
+        "always": 0.0
+      }
+    },
+    "answer_completeness": {
+      "n": 6,
+      "means": {
+        "off": 1.0,
+        "conditional": 1.0,
+        "always": 1.0
+      },
+      "delta_vs_off": {
+        "conditional": 0.0,
+        "always": 0.0
+      }
+    },
+    "citation_correctness": {
+      "n": 6,
+      "means": {
+        "off": 1.0,
+        "conditional": 1.0,
+        "always": 1.0
+      },
+      "delta_vs_off": {
+        "conditional": 0.0,
+        "always": 0.0
+      }
+    },
+    "citation_coverage": {
+      "n": 6,
+      "means": {
+        "off": 1.0,
+        "conditional": 1.0,
+        "always": 1.0
+      },
+      "delta_vs_off": {
+        "conditional": 0.0,
+        "always": 0.0
+      }
+    },
+    "context_relevance": {
+      "n": 6,
+      "means": {
+        "off": 0.8,
+        "conditional": 0.8,
+        "always": 0.7333
+      },
+      "delta_vs_off": {
+        "conditional": 0.0,
+        "always": -0.0667
+      }
+    }
+  },
+  "limitations": [
+    "Paired semantic metrics use only questions scored in all three modes; inspect failures and abstentions separately.",
+    "Generator/provider settings not fully fingerprinted by legacy trace; keep .env and code unchanged across runs.",
+    "Reported reranker zeros may conceal missing usage. No fabricated full billing totals; embedding usage unavailable.",
+    "Same questions and settings do not eliminate provider stochasticity or time-of-run effects."
+  ]
+}

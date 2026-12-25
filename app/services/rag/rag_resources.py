@@ -38,6 +38,7 @@ class RAGResources:
     reranker_model: str | None
     generation_config: Any
     providers: dict
+    guardrails: Any = None
     _lock: asyncio.Lock = field(default_factory=asyncio.Lock, init=False)
     _closing: bool = field(default=False, init=False)
 
@@ -129,12 +130,16 @@ async def open_rag_resources(retrieval_config, generation_config=None):
             stack.push_async_callback(provider.aclose)
             providers[route.provider] = provider
 
+        from app.services.guardrails.integration import build_guardrails
+
+        guardrails = build_guardrails()
         owner = RAGResources(
             embedder=embedder,
             reranker=reranker,
             reranker_model=reranker_model,
             generation_config=config,
             providers=providers,
+            guardrails=guardrails,
         )
         yield owner
     finally:

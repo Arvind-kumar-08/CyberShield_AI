@@ -6,6 +6,8 @@ from app.api.auth_dependencies import (
 )
 from app.schemas.auth import LoginRequest, LoginResponse, PublicUser, RegisterRequest, RefreshRequest
 from app.schemas.error import ErrorResponse
+from starlette.requests import Request
+from app.api.rate_limits import enforce_auth_limit
 from app.services.auth.auth_service import AuthService, DuplicateEmail, InvalidCredentials
 
 
@@ -15,10 +17,11 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 # The project central handlers sanitize the response details for all errors.
 @router.post(
     "/register", response_model=PublicUser, status_code=status.HTTP_201_CREATED,
-    responses={409: {"model": ErrorResponse}, 422: {"model": ErrorResponse},
+    responses={429: {"model": ErrorResponse}, 409: {"model": ErrorResponse}, 422: {"model": ErrorResponse},
                503: {"model": ErrorResponse}, 500: {"model": ErrorResponse}},
 )
-def register(payload: RegisterRequest, response: Response, service: AuthServiceDep) -> PublicUser:
+def register(request: Request, payload: RegisterRequest, response: Response, service: AuthServiceDep) -> PublicUser:
+    enforce_auth_limit(request, "register")
     response.headers["Cache-Control"] = "no-store"
     with auth_slot():
         try:
@@ -29,10 +32,11 @@ def register(payload: RegisterRequest, response: Response, service: AuthServiceD
 
 @router.post(
     "/login", response_model=LoginResponse,
-    responses={401: {"model": ErrorResponse}, 422: {"model": ErrorResponse},
+    responses={429: {"model": ErrorResponse}, 401: {"model": ErrorResponse}, 422: {"model": ErrorResponse},
                503: {"model": ErrorResponse}, 500: {"model": ErrorResponse}},
 )
-def login(payload: LoginRequest, response: Response, service: AuthServiceDep) -> LoginResponse:
+def login(request: Request, payload: LoginRequest, response: Response, service: AuthServiceDep) -> LoginResponse:
+    enforce_auth_limit(request, "login")
     response.headers["Cache-Control"] = "no-store"
     with auth_slot():
         try:
@@ -44,10 +48,11 @@ def login(payload: LoginRequest, response: Response, service: AuthServiceDep) ->
 
 @router.post(
     "/refresh", response_model=LoginResponse,
-    responses={401: {"model": ErrorResponse}, 422: {"model": ErrorResponse},
+    responses={429: {"model": ErrorResponse}, 401: {"model": ErrorResponse}, 422: {"model": ErrorResponse},
                503: {"model": ErrorResponse}, 500: {"model": ErrorResponse}},
 )
-def refresh(payload: RefreshRequest, response: Response, service: AuthServiceDep) -> LoginResponse:
+def refresh(request: Request, payload: RefreshRequest, response: Response, service: AuthServiceDep) -> LoginResponse:
+    enforce_auth_limit(request, "refresh")
     response.headers["Cache-Control"] = "no-store"
     with auth_slot():
         try:

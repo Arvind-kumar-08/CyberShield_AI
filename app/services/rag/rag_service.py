@@ -411,7 +411,29 @@ async def open_rag_service(
             # Stage 10: Central RAG Pipeline
             # -------------------------------------------------
 
+            from app.services.query_rewriting.query_rewriter import (
+                QueryRewriter, RewriteSettings, open_query_rewriter,
+            )
+
+            rewrite_config = RewriteSettings()
+            query_rewriter = None
+            if rewrite_config.mode != "off":
+                try:
+                    query_rewriter = await resources.enter_async_context(
+                        open_query_rewriter(rewrite_config)
+                    )
+                except Exception:
+                    # Provider setup failure: preserve normal retrieval; no
+                    # credentials or provider error details in the logs.
+                    query_rewriter = QueryRewriter(rewrite_config)
+
+            if getattr(owner, "guardrails", None) is None:
+                raise RuntimeError("RAG guardrails are not initialized")
             pipeline = RAGPipeline(
+                guardrails=owner.guardrails,
+                answer_cache_enabled=answer_cache is not None,
+
+                query_rewriter=query_rewriter,
 
                 retrieval_orchestrator=(
                     retrieval_orchestrator

@@ -8,7 +8,7 @@ from enum import Enum
 import re
 
 from app.services.observability.telemetry_schemas import (
-    CacheObservation, GenerationAttemptMetric, RAGMetrics,
+    CacheObservation, GenerationAttemptMetric, RAGMetrics, QueryRewriteMetric,
 )
 
 _MISSING = object()
@@ -81,6 +81,37 @@ def _attempt(raw):
     )
 
 
+_REWRITE_REASONS = frozenset({
+    "mode_off", "well_formed_question", "chain_unavailable", "timeout",
+    "provider_error", "invalid_output", "keep_mismatch", "model_kept",
+    "unchanged", "protected_term_changed", "validated_format",
+})
+
+
+def _rewrite_metric(raw):
+    # Older events and malformed optional diagnostics do not lose the base
+    # request observation. Null is unknown, not zero or "disabled".
+    if not raw:
+        return None
+    try:
+        reason = _get(raw, "reason")
+        usage = _get(raw, "usage")
+        attempted = _get(raw, "attempted")
+        return QueryRewriteMetric(
+            status=_get(raw, "status"),
+            reason=reason if isinstance(reason, str) and reason in _REWRITE_REASONS else "other",
+            attempted=attempted,
+            latency_ms=_get(raw, "latency_ms"),
+            model=_model(_get(raw, "model")) if attempted is True else None,
+            prompt_version="rewrite-v1" if _get(raw, "prompt_version") == "rewrite-v1" else None,
+            input_tokens=_get(usage, "input_tokens") if attempted is True else None,
+            output_tokens=_get(usage, "output_tokens") if attempted is True else None,
+            total_tokens=_get(usage, "total_tokens") if attempted is True else None,
+        )
+    except (ValueError, TypeError):
+        return None
+
+
 def capture_rag_metrics(response, service) -> RAGMetrics:
     """Extract only internal RAGResponse and request-local cache counters.
 
@@ -127,4 +158,5 @@ def capture_rag_metrics(response, service) -> RAGMetrics:
         embedding_cache=_cache(service, "embedding_cache"),
         retrieval_cache=_cache(service, "retrieval_cache", _get(r, "cache_lookup_ms")),
         answer_cache=_cache(service, "answer_cache", _get(gd, "cache_lookup_ms")),
+        query_rewriting=_rewrite_metric(_get(d, "query_rewriting")),
     )

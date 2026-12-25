@@ -5,7 +5,7 @@ from uuid import UUID
 
 from pydantic import AwareDatetime, Field, StrictBool, model_validator
 from app.services.observability.telemetry_schemas import (
-    HTTPRequestMetric, MetricModel, UsageSummary, CacheState,
+    HTTPRequestMetric, MetricModel, UsageSummary, CacheState, QueryRewriteMetric, GuardrailMetric,
 )
 
 
@@ -39,6 +39,8 @@ class RequestSummary(MetricModel):
     embedding_cache: CacheState | None
     retrieval_cache: CacheState | None
     answer_cache: CacheState | None
+    query_rewriting: QueryRewriteMetric | None = None
+    guardrails: GuardrailMetric | None = None
 
     @classmethod
     def from_event(cls, event: RequestEvent):
@@ -57,6 +59,8 @@ class RequestSummary(MetricModel):
             embedding_cache=rag.embedding_cache.state if rag else None,
             retrieval_cache=rag.retrieval_cache.state if rag else None,
             answer_cache=rag.answer_cache.state if rag else None,
+            query_rewriting=rag.query_rewriting if rag else None,
+            guardrails=event.guardrails,
         )
 
 

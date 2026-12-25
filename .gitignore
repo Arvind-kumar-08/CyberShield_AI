@@ -27,3 +27,5 @@ data/processed/
 
 # Local benchmark artifacts
 data/evaluation/rag/benchmark_runs/
+/data/knowledge_base/uploads/
+/data/knowledge_base/processing/

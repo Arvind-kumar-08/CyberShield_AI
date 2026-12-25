@@ -11,6 +11,7 @@ from statistics import mean
 
 from dotenv import load_dotenv
 from google.genai import errors
+from scripts.rewrite_benchmark_contract import validate_rewrite, verify_manifest_trace
 
 from app.services.evaluation.gemini_judge import (
     DEFAULT_JUDGE_MODEL,
@@ -84,6 +85,7 @@ def validate_trace(
     row: dict,
     question: dict,
     corpus_scope: dict,
+    rewrite_config: dict | None = None,
 ):
 
     if trace["schema_version"] != "rag-trace-v1":
@@ -96,12 +98,13 @@ def validate_trace(
     if (
         trace["request"]["query"] != query
         or trace["context"]["query"] != query
-        or trace["retrieval"]["query"] != query
         or trace["response"]["query"] != query
     ):
         raise ValueError(
             "Question mismatch in trace"
         )
+
+    validate_rewrite(trace, query, rewrite_config)
 
     request_ids = [
         trace["retrieval"]["request_id"],
@@ -571,6 +574,8 @@ def main():
     # 3. Validate benchmark inputs
     # --------------------------------------------
 
+    rewrite_config = manifest["configuration"].get("query_rewriting")
+
     for row in manifest["results"]:
 
         question_id = row["question_id"]
@@ -652,8 +657,10 @@ def main():
                 row=row,
                 question=question,
                 corpus_scope=manifest["corpus_scope"],
+                rewrite_config=rewrite_config,
             )
 
+            verify_manifest_trace(trace, row, question["question"], rewrite_config, trace_path)
             record["trace_file"] = str(trace_path)
 
             record["trace_sha256"] = file_sha256(

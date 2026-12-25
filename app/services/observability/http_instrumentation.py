@@ -10,7 +10,9 @@ from uuid import UUID
 from app.services.observability.logging_config import ObservabilityLoggingConfig
 from app.services.observability.metrics import capture_rag_metrics
 from app.services.observability.structured_logger import ObservabilityLogger
-from app.services.observability.telemetry_schemas import HTTPRequestMetric, RAGMetrics
+from app.services.observability.telemetry_schemas import HTTPRequestMetric, RAGMetrics, GuardrailMetric
+from app.services.observability.guardrail_metrics import capture_guardrails, project_guardrails
+from app.services.guardrails.integration import GuardrailRejected
 
 logger = logging.getLogger(__name__)
 _STATE = "_cybershield_rag_observation"
@@ -23,6 +25,7 @@ class _RequestObservation:
     user_id: UUID | None = None
     pipeline_state: str = "not_started"
     rag: RAGMetrics | None = None
+    guardrails: GuardrailMetric | None = None
     payload: tuple[str, str] | None = None
 
 
@@ -177,7 +180,7 @@ class RAGObservationMiddleware:
                     http_request_id=UUID(state["http_request_id"]),
                     started_at=started_at, user_id=obs.user_id, http_status=status,
                     duration_ms=(perf_counter() - started) * 1000,
-                    pipeline_state=obs.pipeline_state, rag=obs.rag,
+                    pipeline_state=obs.pipeline_state, rag=obs.rag, guardrails=obs.guardrails,
                 )
                 payload = obs.payload if complete and status == 200 else None
                 runtime.submit(metric, payload)
@@ -203,7 +206,20 @@ async def observe_rag_run(request, user, service, rag_request):
             obs.pipeline_state = "failed_without_result"
         except Exception:
             obs.pipeline_state = "unknown"
-    result = await service.run(rag_request)  # preserve original exceptions/cancellation
+    try:
+        result = await service.run(rag_request)
+    except GuardrailRejected as exc:
+        if obs is not None and obs.user_id is not None:
+            try:
+                obs.guardrails = project_guardrails(exc.diagnostics, exc.code, exc.stage)
+            except Exception:
+                pass  # Telemetry must not change the safety decision.
+        raise
+    if obs is not None and obs.user_id is not None:
+        try:
+            obs.guardrails = capture_guardrails(result)
+        except Exception:
+            pass  # Preserve the original RAG result.
     if obs is not None and obs.user_id is not None:
         try:
             obs.rag = capture_rag_metrics(result, service)

@@ -1,0 +1,16 @@
+# Generated from installed Docling packages; selected portable pins, not a full lock.
+docling==2.157.0
+docling-core==2.110.0
+docling-ibm-models==4.0.5
+docling-parse==7.29.0
+huggingface-hub==2.6.0
+numpy==2.5.5
+onnxruntime==1.32.0
+pillow==13.0.0
+pydantic==2.14.4
+pypdfium2==5.15.2
+rapidocr==3.10.1
+tokenizers==0.23.3
+torch==2.15.0
+torchvision==0.29.2
+transformers==5.27.0

@@ -15,6 +15,8 @@ from app.schemas.error import ErrorResponse
 from app.schemas.rag import AskRequest, AskResponse
 from app.services.rag.rag_schemas import RAGRequest
 from app.services.observability.http_instrumentation import observe_rag_run, observe_public_answer
+from app.services.guardrails.integration import GuardrailRejected
+from app.api.guardrail_errors import guardrail_error_response
 
 
 logger = logging.getLogger(__name__)
@@ -26,7 +28,7 @@ router = APIRouter(prefix="/rag", tags=["RAG"])
     response_model=AskResponse,
     status_code=status.HTTP_200_OK,
     summary="Ask a cybersecurity question",
-    responses={
+    responses={403: {"model": ErrorResponse, "description": "Request or answer blocked by safety policy"}, 429: {"model": ErrorResponse, "description": "Rate limit exceeded"}, 
         401: {"model": ErrorResponse, "description": "Authentication required"},
         422: {"model": ErrorResponse, "description": "Invalid request"},
         503: {"model": ErrorResponse, "description": "RAG service temporarily unavailable"},
@@ -50,7 +52,10 @@ async def ask(
     response.headers["Cache-Control"] = "no-store"
 
     try:
-        result = await observe_rag_run(request, user, service, RAGRequest(query=payload.query))
+        try:
+            result = await observe_rag_run(request, user, service, RAGRequest(query=payload.query))
+        except GuardrailRejected as exc:
+            return guardrail_error_response(request, exc)
         public_response = to_ask_response(result)
         observe_public_answer(request, payload.query, public_response)
 

@@ -84,6 +84,35 @@ class UsageSummary(MetricModel):
     attempts_missing_total: Count
 
 
+class QueryRewriteMetric(MetricModel):
+    """Current-request rewrite metadata only; no query or provider output."""
+    status: Literal["disabled", "skipped", "kept", "rewritten", "fallback"]
+    reason: Literal[
+        "mode_off", "well_formed_question", "chain_unavailable", "timeout",
+        "provider_error", "invalid_output", "keep_mismatch", "model_kept",
+        "unchanged", "protected_term_changed", "validated_format", "other",
+    ]
+    attempted: StrictBool
+    latency_ms: Duration
+    model: ModelName | None = None
+    prompt_version: Literal["rewrite-v1"] | None = None
+    input_tokens: Count | None = None
+    output_tokens: Count | None = None
+    total_tokens: Count | None = None
+
+    @model_validator(mode="after")
+    def consistent_attempt(self):
+        if self.status in {"disabled", "skipped"} and self.attempted:
+            raise ValueError("Disabled or skipped rewriting cannot attempt a model")
+        if self.status in {"kept", "rewritten"} and not self.attempted:
+            raise ValueError("Model result requires an attempt")
+        if not self.attempted and any(v is not None for v in (
+            self.model, self.input_tokens, self.output_tokens, self.total_tokens,
+        )):
+            raise ValueError("Unattempted rewriting cannot have model or usage")
+        return self
+
+
 class RAGMetrics(MetricModel):
     rag_request_id: UUID
     status: Literal["success", "abstained", "failed"]
@@ -116,6 +145,7 @@ class RAGMetrics(MetricModel):
     embedding_cache: CacheObservation
     retrieval_cache: CacheObservation
     answer_cache: CacheObservation
+    query_rewriting: QueryRewriteMetric | None = None
 
     @model_validator(mode="after")
     def check_consistency(self):
@@ -145,6 +175,25 @@ class RAGMetrics(MetricModel):
         )
 
 
+class GuardrailStageMetric(MetricModel):
+    status: Literal["not_run", "allowed", "blocked", "invalid_input", "invalid_output", "unavailable"]
+    reason: Literal["input_policy", "input_policy_passed", "output_policy", "output_policy_passed",
+                    "invalid_query", "invalid_question_context", "invalid_answer",
+                    "unknown_rail_status", "unverified_rail_result", "rail_timeout",
+                    "rail_execution_error", "generation_failed"] | None = None
+    attempted: StrictBool | None = None
+    latency_ms: Duration | None = None
+    model: Literal["openai/gpt-oss-20b", "gemini-3.5-flash-lite"] | None = None
+    policy_version: Literal["cybershield-input-v1", "cybershield-output-v1"] | None = None
+
+
+class GuardrailMetric(MetricModel):
+    input: GuardrailStageMetric
+    output: GuardrailStageMetric
+    error_code: Literal["rag_input_blocked", "rag_output_blocked", "rag_guardrail_unavailable", "rag_invalid_input"] | None = None
+    rejected_stage: Literal["input", "output"] | None = None
+
+
 class HTTPRequestMetric(MetricModel):
     """Future durable envelope for POST /rag/ask, including early rejection."""
     schema_version: Literal[1] = 1
@@ -156,6 +205,7 @@ class HTTPRequestMetric(MetricModel):
     duration_ms: Duration
     pipeline_state: Literal["not_started", "returned", "failed_without_result", "unknown"]
     rag: RAGMetrics | None = None
+    guardrails: GuardrailMetric | None = None
 
     @field_validator("started_at")
     @classmethod

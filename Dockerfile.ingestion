@@ -1,0 +1,28 @@
+# syntax=docker/dockerfile:1
+ARG API_IMAGE=cybershield-api:phase42.2
+FROM ${API_IMAGE} AS docling-builder
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential pkg-config \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /build-docling
+COPY requirements-docling-container.txt requirements-docling-torch-cpu.txt ./
+RUN /usr/local/bin/python -m venv /srv/cybershield/.venv-docling \
+    && /srv/cybershield/.venv-docling/bin/python -m pip install --no-cache-dir --no-deps \
+        --index-url https://download.pytorch.org/whl/cpu -r requirements-docling-torch-cpu.txt \
+    && /srv/cybershield/.venv-docling/bin/python -m pip install --no-cache-dir -r requirements-docling-container.txt \
+    && /srv/cybershield/.venv-docling/bin/python -m pip check
+
+FROM ${API_IMAGE} AS worker
+USER root
+WORKDIR /srv/cybershield
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 libglib2.0-0 libgomp1 libstdc++6 fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /home/cybershield/.cache \
+    && chown 10001:10001 /home/cybershield/.cache
+COPY --from=docling-builder /srv/cybershield/.venv-docling /srv/cybershield/.venv-docling
+COPY scripts/verify_worker_container.py ./scripts/verify_worker_container.py
+ENV HF_HOME=/home/cybershield/.cache/huggingface
+USER 10001:10001
+HEALTHCHECK NONE
+CMD ["python","-m","scripts.run_ingestion_worker","--threads","4"]

@@ -1,0 +1,7 @@
+**
+!Dockerfile.ingestion
+!Dockerfile.ingestion.dockerignore
+!requirements-docling-container.txt
+!requirements-docling-torch-cpu.txt
+!scripts/
+!scripts/verify_worker_container.py

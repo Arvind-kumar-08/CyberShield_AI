@@ -42,6 +42,9 @@ class RAGPipeline:
         retrieval_orchestrator: RetrievalOrchestrator,
         context_builder: ContextBuilder,
         llm_orchestrator: LLMOrchestrator,
+        query_rewriter=None,
+        guardrails=None,
+        answer_cache_enabled=False,
     ):
 
         self.retrieval_orchestrator = (
@@ -51,6 +54,9 @@ class RAGPipeline:
         self.context_builder = context_builder
 
         self.llm_orchestrator = llm_orchestrator
+        self.query_rewriter = query_rewriter
+        self.guardrails = guardrails
+        self.answer_cache_enabled = answer_cache_enabled
 
     @staticmethod
     def elapsed_ms(started: float) -> float:
@@ -112,6 +118,9 @@ class RAGPipeline:
     ]:
 
         pipeline_started = time.perf_counter()
+        guard_run = self.guardrails.new_request() if self.guardrails is not None else None
+        if guard_run is not None:
+            await guard_run.check_input(request.query)
 
         request_snapshot = (
             request.model_copy(deep=True)
@@ -120,13 +129,31 @@ class RAGPipeline:
         )
 
         # -------------------------------------------------
+        # Stage 0: Optional query rewriting (retrieval only)
+        # -------------------------------------------------
+
+        effective_query = request.query
+        rewrite_diagnostics = {
+            "status": "disabled", "reason": "mode_off",
+            "attempted": False, "latency_ms": 0.0,
+            "model": None, "prompt_version": None,
+            "usage": {"input_tokens": None, "output_tokens": None, "total_tokens": None},
+        }
+        if self.query_rewriter is not None:
+            rewrite = await self.query_rewriter.rewrite(request.query)
+            effective_query = rewrite.retrieval_query
+            rewrite_diagnostics = rewrite.model_dump(
+                mode="json", exclude={"original_query", "retrieval_query"}
+            )
+
+        # -------------------------------------------------
         # Stage 1: Retrieval
         # -------------------------------------------------
 
         retrieval_started = time.perf_counter()
 
         retrieval_request = RetrievalRequest(
-            query=request.query,
+            query=effective_query,
 
             enable_reranking=(
                 request.enable_reranking
@@ -158,9 +185,14 @@ class RAGPipeline:
 
         context_started = time.perf_counter()
 
-        context = self.context_builder.build(
-            retrieval_response
-        )
+        # Preserve raw retrieval response for the trace and cache. Generation
+        # receives the original question plus exactly the retrieved evidence.
+        generation_input = retrieval_response
+        if retrieval_response.query != request.query:
+            generation_input = retrieval_response.model_copy(
+                update={"query": request.query}
+            )
+        context = self.context_builder.build(generation_input)
 
         context_latency = self.elapsed_ms(
             context_started
@@ -181,11 +213,16 @@ class RAGPipeline:
 
         generation_started = time.perf_counter()
 
-        generation_response = (
-            await self.llm_orchestrator.generate(
-                context
+        if guard_run is not None and self.answer_cache_enabled:
+            async def validate_output(candidate):
+                await guard_run.check_generation(request.query, candidate)
+            generation_response = await self.llm_orchestrator.generate(
+                context, validate_output=validate_output
             )
-        )
+        else:
+            generation_response = await self.llm_orchestrator.generate(context)
+            if guard_run is not None:
+                await guard_run.check_generation(request.query, generation_response)
 
         generation_latency = self.elapsed_ms(
             generation_started
@@ -222,6 +259,9 @@ class RAGPipeline:
         # -------------------------------------------------
 
         diagnostics = RAGDiagnostics(
+
+            query_rewriting=rewrite_diagnostics,
+            guardrails=guard_run.diagnostics() if guard_run is not None else {},
 
             retrieval_latency_ms=retrieval_latency,
 
@@ -323,6 +363,13 @@ class RAGPipeline:
         # -------------------------------------------------
         # Stage 8: Structured logging
         # -------------------------------------------------
+
+        logger.info(
+            "query_rewrite_completed request_id=%s status=%s attempted=%s latency_ms=%s input_tokens=%s output_tokens=%s",
+            response.request_id, rewrite_diagnostics["status"], rewrite_diagnostics["attempted"],
+            rewrite_diagnostics["latency_ms"], rewrite_diagnostics["usage"]["input_tokens"],
+            rewrite_diagnostics["usage"]["output_tokens"],
+        )
 
         logger.info(
 
